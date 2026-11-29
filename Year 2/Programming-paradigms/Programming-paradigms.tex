@@ -3023,7 +3023,6 @@ Ogni classe estende implicitamente la classe \textbf{Object}, ricevendo metodi c
 \end{itemize}
 \paragraph{ATTENZIONE:} il metodo equals default non controlla i puntatori sulle stringhe, in quanto sono immutabili e ogni volta che le modifichiamo ci riferiamo ad un oggetto diverso.
 
-
 \subsection{Modello di memoria}
 Vediamo cosa succede nella memoria durante un'esecuzione di un programma, abbiamo:
 \begin{itemize}
@@ -3031,6 +3030,14 @@ Vediamo cosa succede nella memoria durante un'esecuzione di un programma, abbiam
   \item \textbf{Stack:} contiene i record di attivazione e le variabili locali
   \item \textbf{Heap:} contiene gli oggetti e le loro variabili d'istanza
 \end{itemize}
+
+\subsection{Decompilazione}
+Abbiamo visto all'inizio di questa sezione come funziona la compilazione di un programma Java, adesso vediamo come tornare indietro.\\
+La \textbf{decompilazione} (disassemblaggio) è il processo di traduzione del bytecode in un codice sorgente leggibile, di più alto livello.\\
+Mettiamo caso di avere un bytecode "\textbf{HelloWorld.class}", ecco come aprirlo come codice sorgente:
+\begin{center}
+  javap -c HelloWorld
+\end{center}
 
 \section{Altro}
 Il tipo dei comandi in OCaml è \textbf{unit}.
