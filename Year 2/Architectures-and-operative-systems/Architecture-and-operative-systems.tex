@@ -1612,6 +1612,79 @@ Speedup(m) = \frac{(t_g + t_f)m}{m(max{t_f, t_g})} \begin{cases}
 \]
 In pratica lo speedup calcola quanto è grande il miglioramento temporale, spesso pari alla quantità di entità utilizzate.
 
+\section{Micro-architetture}
+Adesso andiamo a vedere gli elementi che si trovano tra l'architettura e i componenti hardware: \textbf{micro-architetture}.\\
+\subsection{Architettura del processore}
+Il processore (CPU) lavora secondo il ciclo \textbf{fetch-decode-execute-writeback}:
+\begin{itemize}
+    \item \textbf{Fetch:} tramite il valore di PC si ricava dalla \textbf{memoria istruzioni} (MI) l'istruzione da eseguire.
+    \item \textbf{Decode:} bisogna capire in cosa consiste l'istruzione
+    \item \textbf{Execute:} utilizzare i componenti secondo un'ordine per eseguire le operazioni
+    \item \textbf{Write-back:} consolidamento risultati
+\end{itemize}
+Ci sarebbe in realtà un'ultimo passaggio legato alla gestione delle interruzioni, ma non andremo a vederlo nel dettaglio per ora.\\\\
+Per eseguire il \textbf{fetch}, bisogna prendere il valore di PC e trovare la corrispondente istruzione nella memoria istruzioni.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/fetch1.png}
+    \caption{Fetch dell'istruzione dalla memoria istruzioni}
+    \label{fig:fetch1}
+\end{figure}
+Una volta restituita l'istruzione, da questa vengono estrapolate tutte le informazioni e inoltrate ai vari componenti appositi.\\
+Per esempio, nella fase di fetch ci dobbiamo occupare di caricare i registri sorgente e destinazione, specificati relativamente dai campi $R_n$ e $R_d$ dell'istruzione.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/fetch2.png}
+    \caption{LDR del registro sorgente (fase di fetch)}
+    \label{fig:fetch2}
+\end{figure}
+Il campo \textbf{Src2} come sappiamo contiene la seconda sorgente dell'operazione, il quale però è a 11 bit, formato incompatibile con ALU che lavora a 32 bit. Per questo serve un modulo \textbf{Estensione} che estende il valore a 32 bit (con zeri dato che è unsigned).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/fetch3.png}
+    \caption{Estensione dell'immediato con zeri}
+    \label{fig:fetch3}
+\end{figure}
+A questo si aggiunge un ALU per svolgere le operazioni tra i due operandi \textbf{SrcA} e \textbf{SrcB}.\\
+Come sappiamo, l'ALU può svolgere varie operazioni, per questo abbiamo un segnale di controllo \textbf{ALUControl} che porta in input questa informazione, vedremo dopo da dove arriva questo segnale.\\
+Il risultato è a 32 bit e si chiama \textbf{ALUResult}.\\
+Nel caso di LDR, ALUControl sarebbe "00". L'ALU salva quindi i risultati nella \textbf{memoria dati}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/execute.png}
+    \caption{ALU svolge le operazioni}
+    \label{fig:execute1}
+\end{figure}
+Adesso andiamo a collegare un dato letto dalla memoria dati chiamato \textbf{ReadData} e lo portiamo come input della porta di scrittura \textbf{WD3} del banco di registri.\\
+Il WE associato a questa porta si chiama \textbf{WE3} e il suo input è un segnale rinominato \textbf{RegWrite}.\\
+Aggiungendo queste cose abbiamo implementato il \textbf{writeback}.\\
+La scrittura avviene in fronte di salita del clock alla fine del ciclo.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/writeback.png}
+    \caption{Implementazione del writeback}
+    \label{fig:writeback1}
+\end{figure}
+Mentre l'istruzione eseguita, il processore deve calcolare l'operazione successiva incrementando il PC con $PC = PC + 4$, dato che un'istruzione è di 32 bit (4 byte).\\
+Per fare questo, si utilizza un sommatore che scrive il risultato nel PC in corrispondenza del prossimo fronte di salita del clock.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/PCupdate.png}
+    \caption{Calcolo della prossima istruzione da eseguire}
+    \label{fig:PCUpdate}
+\end{figure}
+Quando restituiamo il valore di R15 (PC) nell'architettura ARM si ottiene $PC + 8$, quindi è necessario un ulteriore sommatore che fa la somma $PC + 4$ e che poi salva il risultato in R15.\\
+Se si aggiorna R15, si aggiorna anche PC.\\
+Il valore di PC può provenire anche dal risultato dell'istruzione (ReadData) invece che da PCPlus4, serve quindi un multiplexer per scegliere tra i due casi che utilizza \textbf{PCSrc} come segnale di controllo.\\
+Tale segnale è "0" se dobbiamo usare PCPlus4, 1 se dobbiamo selezionare ReadData.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/PCplus8.png}
+    \caption{Scrittura in R15, aggiornamento PC da ReadData}
+    \label{fig:PCplus8}
+\end{figure}
+
+
 \section{Altro}
 \paragraph{Rete combinatoria:} il comportamento dipende solo dagli ingressi attuali.
 \paragraph{Rete sequenziale:} memorizza dati e il comportamento è influenzato dallo stato precedente, spesso il risultato torna in input o viene rimandato ai dati in input per essere elaborato e formare quindi un input composto.
