@@ -3060,8 +3060,58 @@ Vediamo ora la regola della dichiarazione e inizializzazione per cui definiamo c
 \[
 \frac{\Gamma \vdash_e e\ :\ T}{\Gamma \vdash_c T\ x\ =\ e}
 \]
+Vediamo anche la proprietà transitiva tra i tipi:
+\[
+\frac{T_1 <: T_2, T_2 <: T_3}{T_1 <: T_3}
+\]
+Ora menzioniamo dei teoremi importanti, per cui:
+\[
+S <:_n T \implies membri_pubblici(T) \subseteq membri_pubblici(S)
+\]
+E che lo structural subtyping è una relazione più debole del nominal subtyping:
+\[
+S <:_n T \implies S <:_s T
+\]
+\[
+S <:_s T \nRightarrow S <:_n T
+\]
+Una classe può avere una struttura compatibile con una superclasse o addirittura uguale, ma non ne sarà mai sottotipo se non dichiarato in modo esplicito.\\
 
-
+\subsection{Overloading}
+Quando invochiamo un metodo su un oggetto:
+\begin{itemize}
+  \item \textbf{Controllo statico (compile time)}: svolto dal compilatore, per vedere se la chiamata è valida (se tale oggetto ha veramente tale metodo).
+  \item \textbf{Selezione dinamica (run time) dell'implementazione}: fatto dalla JVM per decidere quale versione del metodo sarà eseguita davvero. 
+\end{itemize}
+In particolare, il metodo chiamato deve essere presente nella classe che descrive il tipo apparente dell'oggetto e i parametri formali devono essere compatibili con il tipo dei parametri formali del metodo.\\
+Una volta superati questi controlli statici, la JVM sceglie quale implementazione eseguire.\\
+Detto questo, bisogna sapere che in Java si possono definire più metodi con lo stesso nome a patto che abbiano \textbf{firme diverse}:
+\begin{itemize}
+  \item Parametri di tipo diverso
+  \item Diversa quantità di parametri formali
+  \item Entrambi
+\end{itemize}
+Questa tecnica si chiama \textbf{overloading}.\\
+La firma deve essere diversa tra metodi messi in overloading per permettere al compilatore di distinguerli e capire quindi quale metodo chiamare.\\
+Andiamo a vedere come verificare che una chiamata di metodo sia ben tipata: $obj.m(e_1, ..., e_n)$ è ben tipata se:
+\begin{enumerate}
+  \item Gli argomenti hanno i tipi richiesti dai parametri formali
+  \[
+  \Gamma \vdash_e e_i : T_i
+  \]
+  \item L'espressione ricevente ha tipo S
+  \[
+  \Gamma \vdash_e obj : S
+  \]
+  \item Il metodo m è disponibile nel tipo S
+  \[
+  m : (T_1, ..., T_n) \rightarrow T
+  \]
+\end{enumerate}
+Con questo possiamo concludere che l'invocazione è ben tipata e ha tipo T:
+\[
+\Gamma \vdash_e obj.m(e_1, ..., e_n) : T
+\]
 \subsection{Modello di memoria}
 Vediamo cosa succede nella memoria durante un'esecuzione di un programma, abbiamo:
 \begin{itemize}

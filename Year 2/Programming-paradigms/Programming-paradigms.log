@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.1)  30 NOV 2026 13:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.1)  30 NOV 2026 16:50
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1035,7 +1035,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [41]
-<images/macchinaAstratta.png, id=1569, 449.88075pt x 154.77824pt>
+<images/macchinaAstratta.png, id=1574, 449.88075pt x 154.77824pt>
 File: images/macchinaAstratta.png Graphic file (type png)
 <use images/macchinaAstratta.png>
 Package pdftex.def Info: images/macchinaAstratta.png  used on input line 1574.
@@ -1051,7 +1051,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [42
 
 ]
-<images/interprete.png, id=1575, 593.21625pt x 392.667pt>
+<images/interprete.png, id=1580, 593.21625pt x 392.667pt>
 File: images/interprete.png Graphic file (type png)
 <use images/interprete.png>
 Package pdftex.def Info: images/interprete.png  used on input line 1583.
@@ -1075,7 +1075,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) has
                                                   \__shipout_drop_firstpage_...
 l.1599 \subsubsection{Operazioni primitive}
                                             <./images/macchinaAstratta.png> <./images/interprete.png>]
-<images/Compilatore.png, id=1585, 536.0025pt x 289.08pt>
+<images/Compilatore.png, id=1590, 536.0025pt x 289.08pt>
 File: images/Compilatore.png Graphic file (type png)
 <use images/Compilatore.png>
 Package pdftex.def Info: images/Compilatore.png  used on input line 1629.
@@ -1089,7 +1089,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [44]
-<images/ParserTree.png, id=1590, 536.0025pt x 308.352pt>
+<images/ParserTree.png, id=1595, 536.0025pt x 308.352pt>
 File: images/ParserTree.png Graphic file (type png)
 <use images/ParserTree.png>
 Package pdftex.def Info: images/ParserTree.png  used on input line 1649.
@@ -1219,7 +1219,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [56]
-<images/MiniCamlStructure.png, id=1844, 502.87875pt x 223.43475pt>
+<images/MiniCamlStructure.png, id=1849, 502.87875pt x 223.43475pt>
 File: images/MiniCamlStructure.png Graphic file (type png)
 <use images/MiniCamlStructure.png>
 Package pdftex.def Info: images/MiniCamlStructure.png  used on input line 2123.
@@ -1533,6 +1533,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 3051--3055
  []
 
 
+Underfull \hbox (badness 10000) in paragraph at lines 3077--3079
+
+ []
+
+
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
 (fancyhdr)                \setlength{\headheight}{14.49998pt}.
@@ -1540,6 +1545,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [81]
+Overfull \hbox (14.674pt too wide) in paragraph at lines 3094--3097
+\OT1/cmr/m/n/12 Andiamo a vedere come ver-i-fi-care che una chia-mata di metodo sia ben tipata: $\OML/cmm/m/it/12 obj:m\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 e[]; :::; e[]\OT1/cmr/m/n/12 )$
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1547,9 +1556,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[82
-
-]
+[82]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1567,26 +1574,36 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[84] (Programming-paradigms.aux)
+[84
+
+]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[85] (Programming-paradigms.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `Programming-paradigms.out' has not changed.
-(rerunfilecheck)             Checksum: 9ECDEF36EF4732870D875C1EB3DC61B3;34583.
+(rerunfilecheck)             Checksum: 9166D44E781E6591C91F795F1B4B0B5B;34700.
  ) 
 Here is how much of TeX's memory you used:
- 35187 strings out of 467392
- 786559 string characters out of 5415745
+ 35193 strings out of 467392
+ 786621 string characters out of 5415745
  1989879 words of memory out of 5000000
- 62813 multiletter control sequences out of 15000+600000
+ 62814 multiletter control sequences out of 15000+600000
  636093 words of font info for 69 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  107i,12n,118p,800b,2058s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\Utente\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmitt10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on Programming-paradigms.pdf (84 pages, 1003978 bytes).
+ <C:\Users\Utente\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmitt10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on Programming-paradigms.pdf (85 pages, 1012357 bytes).
 PDF statistics:
- 2693 PDF objects out of 2984 (max. 8388607)
- 1236 named destinations out of 1440 (max. 500000)
- 1742 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 2712 PDF objects out of 2984 (max. 8388607)
+ 1241 named destinations out of 1440 (max. 500000)
+ 1750 words of extra memory for PDF output out of 10000 (max. 10000000)
 
