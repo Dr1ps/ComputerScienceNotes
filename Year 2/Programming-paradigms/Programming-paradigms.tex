@@ -3003,6 +3003,31 @@ Attributi e metodi possono essere:
 Un'attributo d'istanza è presente tante volte in memoria quanti sono gli oggetti, mentre un attributo d'istanza è presente una volta sola ancora prima che venga creata una qualsiasi istanza.\\
 Un metodo d'istanza è richiamato su un oggetto e può accedere sia alle variabili d'istanza che quelle statiche, mentre i metodi statici possono solo accedere alle variabili e metodi statici.
 
+\subsection{Classi astratte}
+Le \textbf{classi astratte} sono diverse dalle interfacce, in quanto non completamente astratte, ma parzialmente definite.\\
+Servono per condividere comportamenti comuni tra più classi.\\
+In pratica, una classe astratta non può essere istanziata direttamente.\\
+Contiene tipicamente almeno un metodo astratto (non implementato).\\
+Una classe astratta può essere estesa da una classe che ne implementa i metodi.\\
+La differenza principale tra classi astratte e interfacce quindi è che una classe astratta può avere implementazioni parziali (di alcuni metodi, purche almeno uno sia astratto) e variabili d'istanza.
+\begin{lstlisting}
+  public abstract class Solido {
+    // variabile d'istanza
+    private double pesoSpecifico ;
+    // costruttore
+    public Solido ( double ps ){
+    pesoSpecifico = ps;
+    }
+    // metodo implementato
+    public double peso (){
+    return volume () * pesoSpecifico ;
+    }
+    // metodi astratti
+    public abstract double volume ();
+    public abstract double superficie ();
+  }
+\end{lstlisting}
+
 \subsection{Ereditarietà}
 In Java si può realizzare un sistema gerarchico tra classi e interfacce tramite le keywords:
 \begin{itemize}
@@ -3016,12 +3041,26 @@ La struttura è:
 
   public class [nomeFiglia] implements [nomeInterfaccia] {...}
 \end{lstlisting}
+Java si basa su \textbf{ereditarietà singola} (o semplice): una classe può implementare più interfacce ma può estendere una sola super-classe.\\
 Ogni classe estende implicitamente la classe \textbf{Object}, ricevendo metodi come:
 \begin{itemize}
   \item toString(): rappresentazione testuale
-  \item equals(Object obj): restituisce vero se i due oggetti sono "uguali" (deciso dall'implementazione del metodo sovrascritto, il quale di default ritorna vero se i due oggetti puntano allo stesso spazio di memoria)
+  \item equals(obj): restituisce vero se i due oggetti sono "uguali" (deciso dall'implementazione del metodo sovrascritto, il quale di default ritorna vero se i due oggetti puntano allo stesso spazio di memoria)
+  \item clone(): crea una copia dell'oggetto
 \end{itemize}
-\paragraph{ATTENZIONE:} il metodo equals default non controlla i puntatori sulle stringhe, in quanto sono immutabili e ogni volta che le modifichiamo ci riferiamo ad un oggetto diverso.
+\paragraph{ATTENZIONE:} il metodo equals default non controlla i puntatori sulle stringhe, in quanto sono immutabili e ogni volta che le modifichiamo ci riferiamo ad un oggetto diverso (sono salvate nella \textbf{string constant pool}, zona speciale della memoria della JVM).\\\\
+Si possono realizzare quindi delle vere e proprie \textbf{gerarchie di classi} con radice la classe \textbf{Object}.\\
+Una sotto-classe ha una relazione di \textbf{sottotipo} $< :$ rispetto alla super classe.\\
+Ecco la regola di semantica di \textbf{subsumption} del sistema dei tipi che ci consente di ottenere un meccanismo di \textbf{polimorfismo per sottotipo}:
+\[
+\frac{\Gamma \vdash_e e\ :\ S, S <: T}{\Gamma \vdash_e e\ :\ T}
+\]
+Quindi un oggetto ha sia il tipo della classe da cui è istanziato e quello della classe padre della classe proprietaria.\\
+Vediamo ora la regola della dichiarazione e inizializzazione per cui definiamo che il tipo dell'espressione di dichiarazione deve coincidere col tipo della variabile:
+\[
+\frac{\Gamma \vdash_e e\ :\ T}{\Gamma \vdash_c T\ x\ =\ e}
+\]
+
 
 \subsection{Modello di memoria}
 Vediamo cosa succede nella memoria durante un'esecuzione di un programma, abbiamo:

@@ -220,21 +220,22 @@
 \contentsline {subsection}{\numberline {16.13}Interfacce}{78}{subsection.16.13}%
 \contentsline {subsection}{\numberline {16.14}Casting tra classi e interfacce}{79}{subsection.16.14}%
 \contentsline {subsection}{\numberline {16.15}Membri statici e d'istanza}{79}{subsection.16.15}%
-\contentsline {subsection}{\numberline {16.16}Ereditarietà}{80}{subsection.16.16}%
-\contentsline {paragraph}{ATTENZIONE:}{80}{lstnumber.-127.3}%
-\contentsline {subsection}{\numberline {16.17}Modello di memoria}{80}{subsection.16.17}%
-\contentsline {subsection}{\numberline {16.18}Decompilazione}{80}{subsection.16.18}%
-\contentsline {section}{\numberline {17}Altro}{81}{section.17}%
-\contentsline {section}{\numberline {18}Esercizi}{82}{section.18}%
-\contentsline {subsection}{\numberline {18.1}Esercizio 1}{82}{subsection.18.1}%
-\contentsline {paragraph}{Soluzione (non controllata):}{82}{Item.16}%
-\contentsline {subsection}{\numberline {18.2}Esercizio 2}{82}{subsection.18.2}%
-\contentsline {paragraph}{Soluzione}{82}{Item.22}%
-\contentsline {subsection}{\numberline {18.3}Esercizio 3}{82}{subsection.18.3}%
-\contentsline {paragraph}{Soluzione}{82}{Item.25}%
-\contentsline {subsection}{\numberline {18.4}Esercizio 4}{83}{subsection.18.4}%
-\contentsline {paragraph}{Soluzione}{83}{Item.33}%
-\contentsline {subsection}{\numberline {18.5}Esercizio 5}{83}{subsection.18.5}%
-\contentsline {paragraph}{Soluzione}{83}{subsection.18.5}%
-\contentsline {subsection}{\numberline {18.6}Esercizio 6}{83}{subsection.18.6}%
-\contentsline {paragraph}{Soluzione}{83}{Item.36}%
+\contentsline {subsection}{\numberline {16.16}Classi astratte}{80}{subsection.16.16}%
+\contentsline {subsection}{\numberline {16.17}Ereditarietà}{80}{subsection.16.17}%
+\contentsline {paragraph}{ATTENZIONE:}{81}{lstnumber.-128.3}%
+\contentsline {subsection}{\numberline {16.18}Modello di memoria}{81}{subsection.16.18}%
+\contentsline {subsection}{\numberline {16.19}Decompilazione}{81}{subsection.16.19}%
+\contentsline {section}{\numberline {17}Altro}{82}{section.17}%
+\contentsline {section}{\numberline {18}Esercizi}{83}{section.18}%
+\contentsline {subsection}{\numberline {18.1}Esercizio 1}{83}{subsection.18.1}%
+\contentsline {paragraph}{Soluzione (non controllata):}{83}{Item.16}%
+\contentsline {subsection}{\numberline {18.2}Esercizio 2}{83}{subsection.18.2}%
+\contentsline {paragraph}{Soluzione}{83}{Item.22}%
+\contentsline {subsection}{\numberline {18.3}Esercizio 3}{83}{subsection.18.3}%
+\contentsline {paragraph}{Soluzione}{83}{Item.25}%
+\contentsline {subsection}{\numberline {18.4}Esercizio 4}{84}{subsection.18.4}%
+\contentsline {paragraph}{Soluzione}{84}{Item.33}%
+\contentsline {subsection}{\numberline {18.5}Esercizio 5}{84}{subsection.18.5}%
+\contentsline {paragraph}{Soluzione}{84}{subsection.18.5}%
+\contentsline {subsection}{\numberline {18.6}Esercizio 6}{84}{subsection.18.6}%
+\contentsline {paragraph}{Soluzione}{84}{Item.36}%
