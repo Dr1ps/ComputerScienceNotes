@@ -2552,6 +2552,7 @@ Vediamo per esempio un oggetto che realizza una pila:
   end ;;
 \end{lstlisting}
 Non c'è bisogno di specificare \textbf{this} come in Java, è già noto.\\
+Nei metodi senza parametri non è necessario aggiungere le parentesi.\\
 Per accedere ad un oggetto c'è una regola importante:
 \begin{center}
 I campi di solito non sono accessibili direttamente (\textbf{information hiding})
@@ -2563,11 +2564,11 @@ Per accedere ad un campo o metodo si usa:
   s#push 9 ;;
   s#pop ;;
 \end{lstlisting}
-\paragraph{Type weakening:} se $v$ fosse inizializzata a lista vuota, il programma non potrebbe capire il tipo degli elementi della lista e quindi assegna \textbf{\'\_weak1}, un tipo che non indica polimorfismo, ma un tipo che diventerà un altro tipo al momento della prima inizializzazione non nulla.
-\subsection{Tramite funzioni}
-\begin{lstlisting}
+\paragraph{Type weakening:} se $v$ fosse inizializzata a lista vuota, il programma non potrebbe capire il tipo degli elementi della lista e quindi assegna \textbf{\'\_weak1}, un tipo che non indica polimorfismo, ma un tipo che diventerà un altro tipo al momento della prima inizializzazione non nulla. Una volta istanziata la variabile di tipo debole con un altro tipo concreto, il tipo non può più cambiare.
+\subsection{Oggetti tramite funzioni}
+\begin{lstlisting}[language=OCaml]
   let stack init = object
-    val mutable v = [0; 2]
+    val mutable v = init (*Valore iniziale, analogo all'utilizzo di un costruttore*)
 
     method pop = 
       match v with
@@ -2580,9 +2581,10 @@ Per accedere ad un campo o metodo si usa:
       v <- hd :: v
   end ;;
 \end{lstlisting}
+Questa funzione (oggetto) è \textbf{polimorfa}, il tipo dell'attributo non è specificato e può essere inizializzato a qualunque tipo.
 \subsection{Polimorfismo di oggetti}
-Quando si definisce una funzione che prende
-\begin{lstlisting}
+Quando si definisce una funzione che prende come un oggetto come parametro, il tipo dell'oggetto viene inferito dai metodi che la funzione chiama su di esso.
+\begin{lstlisting}[language=OCaml]
   let area sq = sq#width * sq#width ;;
   let minimize sq = sq#resize 1 ;; (*Resize non ancora definito*)
   let limit sq = if (area sq) > 100 then minimize sq ;;
@@ -2598,8 +2600,14 @@ Vedendo sq\#resize 1 si deduce che:
   \item sq deve avere un metodo resize applicabile a int, il cui risultato ha inizialmente un tipo generico.
   \item Minimize accetta qualunque oggetto che abbia almeno un metodo resize applicabile a un int.
 \end{itemize}
-Il seguente oggetto "quadrato" può essere passato a tutte le funzioni viste, poichè soddisfa i requisiti di tipo richiesti da ciascuna di queste funzioni. Infatti impementa i metod with e resize:
-\begin{lstlisting}
+Dopo aver visto la definizione di limit sq si deduce che:
+\begin{itemize}
+  \item minimize è utilizzata nel ramo then di un if senza else, che in OCaml deve avere tipo unit. Di conseguenza, anche il risultao di resize deve avere tipo unit, e quindi resize : int -$>$ unit
+  \item poichè limit utilizza anche area, il parametro sq deve offrire il metodo width, che restituisce un int
+\end{itemize}
+Possiamo quindi concludere che una funzione può operare su oggetti di tipi diversi a patto che soddisfino i requisiti di metodo.\\
+Il seguente oggetto "quadrato" può essere passato a tutte le funzioni viste, poichè soddisfa i requisiti di tipo richiesti da ciascuna di queste funzioni. Infatti impementa i metodi width e resize:
+\begin{lstlisting}[language=OCaml]
   let quadrato = object
     val w = ref 30
     method with = !w
@@ -2607,14 +2615,119 @@ Il seguente oggetto "quadrato" può essere passato a tutte le funzioni viste, po
     method resize n = w := n
   end ;;
 \end{lstlisting}
-\paragraph{Structural subtyping}: il sottotipaggio si basa sulla regola di inferenza seguente:\\
+In conclusione, le funzioni in OCaml possono accettare oggetti che offrono almeno i metodi richiesti a seconda dei loro tipi grazie anche alla notazione ".."
+\subsubsection{Structural subtyping}
+Il sottotipaggio si basa sulla regola di inferenza seguente:\\
+\[
+\frac{\Gamma \vdash e : S, S <: T}{\Gamma \vdash e : T}
+\]
+Questa regola consente di tipare un'espressione con un suo supertipo: se un'espressione ha tipo S e S è sottotipo di T, allora l'espressione può essere considerata di tipo T
 Il sottotipo è più esteso, ha più vincoli, è un estensione del supertipo.\\
-Per esempio:
-\begin{lstlisting}
-  area quadrato ;; (*calcola l'area del quadrato*) 
-  limit quadrato ;; (**)
-  area quadrato ;;
+Per esempio, se una funzione richiede un oggetto di tipo non specifico che però contenga un certo metodo, possiamo passargli sia un tipo che un suo sottotipo.\\
+\subsection{Coercion di tipi oggetto}
+Il subtyping si rende utile anche in altre occasioni.
+\begin{lstlisting}[language=OCaml]
+  type shape = < area : float >
+  type square = < area : float; width : int >
 \end{lstlisting}
+Sembrerebbe che square sia un sottotipo di shape e che possiamo usare un tipo square ovunque venga richiesto un tipo shape. Andiamo a fare quale esempio:
+\begin{lstlisting}[language=OCaml]
+(* costruttore di oggetti di tipo shape *)
+let shape (a:float): shape = object
+  method area = a
+end ;;
+
+(* costruttore di oggetti di tipo square *)
+let square (w:int): square = object
+  method area = (float_of_int) (w * w)
+  method width = w
+end ;;
+
+(*Proviamo ad aggiungere uno square a una lita di shape*)
+let lis1 = [shape 10.0; shape 20.0] ;;
+let lis2 = square 5 :: lis1 ;;
+\end{lstlisting}
+L'ultima operazione ritorna errore, serve una \textbf{type coercion} (conversione di tipo) tramite un operatore speciale:
+\begin{lstlisting}[language=OCaml]
+let lis2 = (square 5 :> shape) :: lis1 ;;
+\end{lstlisting}
+Abbiamo appena fatto un \textbf{upcast} per mettere un oggetto square (interpretato come shape, mantenendo la lista di tipo omogeneo shape) in una lista di shape.\\
+I \textbf{downcast} in OCaml non sono consentiti.
+\paragraph{ATTENZIONE:} il sottotipaggio tra tipi oggetto non viene esteso alle strutture dati come liste e array: square è sottotipo strutturale di shape, ma una lista di square non è sottotipo di una lista di shape e non può essere usata dove è richiesta una lista di shape.\\
+Le liste però sono \textbf{covarianti:}
+\[
+A <: B \implies A list <: B list
+\]
+Possiamo sfruttare questo aspetto:
+\begin{lstlisting}[language=OCaml]
+(*Genera errore*)
+let squares = [squares 2; square 3] ;;
+let mixed = (shape 10.0) :: squares ;;
+
+(*Non genera errore, converte la lista in shape list (shapes)*)
+let shapes: shape list = (squares :> shape list) ;;
+let mixed = (shape 10.0) :: shapes ;;
+\end{lstlisting}
+Per gli array invece questa regola non vale e non permette la coercion.
+\begin{lstlisting}[language=OCaml]
+  let square_array: square array = [| square 10; square 20|] ;;
+  let shape_array: shape array = (square_array :> shape array) ;;
+  (*Errore: Type square array is not a subtype of shape array*).
+\end{lstlisting}
+Le funzioni invece sono \textbf{controvarianti} rispetto al tipo dell'argomento e \textbf{covarianti} rispetto al tipo di risultato.\\
+In particolare:
+\begin{itemize}
+  \item Una funzione square -> string non può essere usata dove è richiesta shape -> string perchè il parametro potrebbe essere privo di width.
+  \item Una funzione shape -> string può essere usata dove è richiesta square -> string perche ogni square è anche uno shape.
+\end{itemize}
+\[
+\begin{cases}
+  A <: B\\
+  C <: D
+\end{cases} \implies (B \rightarrow C) <: (A \rightarrow D)
+\]
+
+\subsection{Classi}
+Possiamo definire classi in OCaml per implementare l'ereditarietà:
+\begin{lstlisting}[language=OCaml]
+class istack = object
+  val mutable v = [0; 2]
+
+  method pop =
+    match v with
+    | hd :: tl ->
+      v <- tl;
+      Some hd
+    | [] -> None
+  
+  method push hd =
+    v <- hd :: v
+end ;;
+\end{lstlisting}
+Si istanzia con \textbf{new}:
+\begin{lstlisting}[language=OCaml]
+let s = new istack ;;
+s#pop ;;
+\end{lstlisting}
+Una classe può prevedere parametri di:
+\begin{itemize}
+  \item Costruzione (init) da passare al momento dell'istanziazione per determinare lo stato
+  \item Tipo ('a) per determinare il tipo degli elementi utilizzati (per esempio in una pila)
+\end{itemize}
+\begin{lstlisting}[language=OCaml]
+class ['a] stack init = object (* classe polimorfa per stack *)
+  val mutable v : 'a list = init (* init e' parametro costruttore *)
+  method pop =
+    match v with
+    | hd :: tl ->
+      v <- tl;
+      Some hd
+    | [] -> None
+  method push hd =
+    v <- hd :: v
+end ;;
+\end{lstlisting}
+Questo rende la classe \textbf{parametrica} e \textbf{polimorfa}
 
 \section{Programmazione a oggetti in Java}
 \subsection{Introduzione a Java}
@@ -2866,7 +2979,7 @@ Una classe consiste di \textbf{variabili} e \textbf{metodi} e può prevedere uno
   }
 \end{lstlisting}
 Vediamo adesso un esempio di classe che implementa il metodo \textbf{main} per accedere ai servizi della classe ContoCorrente:
-\begin{lstlisting}
+\begin{lstlisting}[language=Java]
   public class Banca {
     public static void main(String[] args) {
       // Crea un conto inizializzato con 1000 euro
@@ -3010,7 +3123,7 @@ In pratica, una classe astratta non può essere istanziata direttamente.\\
 Contiene tipicamente almeno un metodo astratto (non implementato).\\
 Una classe astratta può essere estesa da una classe che ne implementa i metodi.\\
 La differenza principale tra classi astratte e interfacce quindi è che una classe astratta può avere implementazioni parziali (di alcuni metodi, purche almeno uno sia astratto) e variabili d'istanza.
-\begin{lstlisting}
+\begin{lstlisting}[language=Java]
   public abstract class Solido {
     // variabile d'istanza
     private double pesoSpecifico ;
@@ -3077,7 +3190,7 @@ S <:_s T \nRightarrow S <:_n T
 \]
 Una classe può avere una struttura compatibile con una superclasse o addirittura uguale, ma non ne sarà mai sottotipo se non dichiarato in modo esplicito.\\
 
-\subsection{Overloading}
+\subsection{Overloading e dynamic dispatch}
 Quando invochiamo un metodo su un oggetto:
 \begin{itemize}
   \item \textbf{Controllo statico (compile time)}: svolto dal compilatore, per vedere se la chiamata è valida (se tale oggetto ha veramente tale metodo).
@@ -3112,6 +3225,33 @@ Con questo possiamo concludere che l'invocazione è ben tipata e ha tipo T:
 \[
 \Gamma \vdash_e obj.m(e_1, ..., e_n) : T
 \]
+Ora, vediamo la regola per il controllo di tipo per l'invocazione:
+\[
+\frac{\forall i \in [1,n].\Gamma \vdash_e e_i : T_i, \Gamma \vdash_e obj : S, T m (T_1 x_1, ..., T_n x_n) C \in S}{\Gamma \vdash_e obj.m(e_1, ..., e_n) : T}
+\]
+Se il metodo non viene trovato si verifica un errore in fase di compilazione, ma può essere anche perche il controllo è effettuato sul tipo apparente che potrebbe non contenere tale metodo, si può applicare in questo caso un downcast esplicito.\\\\
+A tempo di esecuzione invece spetta alla JVM cercare il metodo: partendo dalla classe corrente, risale tutta la gerarchia delle classi fino a che non trova il metodo, fermandosi eventualmente alla radice (Object).\\
+Questo procedimento si chiama \textbf{dynamic dispatch}.\\
+Se si incontrano più metodi con la stessa firma in classi diverse (overriding) nel risalire la gerarchia allora la JVM considera solo il primo incontrato.\\
+Risalire l'albero ogni volta però è dispendioso, per questo esistono:
+\begin{itemize}
+  \item \textbf{Tabelle di metodi o virtuali (dispatch vector o vtable)}: una per ogni classe, strutture dati con puntatori al codice dei metodi.
+  \item \textbf{Sharing strutturale:} la tabella di una sottoclasse riprende la struttura della tabella della super-classe, aggiungendo righe per i nuovi metodi. I metodi ereditati occupano le stesse posizioni nella tabella della sottoclasse.
+\end{itemize}
+In pratica, il compilatore determina l'offset del metodo nella tabella in modo che poi la JVM acceda alla tabella con tale offset in \textbf{tempo costante} senza dover visitare l'albero gerarchico per trovare il metodo.\\
+In caso di overriding, il puntatore di un metodo nella tabella viene aggiornato a quello della sovrascrittura.\\
+In caso di metodo statico, non si usa il dynamic dispatch, bensì si va a cercare il metodo nella \textbf{constant pool}
+\subsection{Accesso alle variabili d'istanza - compilatore}
+Come fa un metodo non statico ad accedere alle variabili d'istanza?\\
+Il compilatore aggiunge \textbf{this} come parametro implicito al metodo ed effettua la compilazione:
+\begin{lstlisting}[language=Java]
+public String getMatricola() { return matricola;}
+
+public String getMatricola(Studente this) { return this.matricola;}
+\end{lstlisting}
+A tempo di esecuzione sarà passato come parametro il riferimento all'oggetto su cui è chiamato il metodo.\\
+I metodi statici non vengono trattati in questo modo in quanto non appartengono ad istanze.
+
 \subsection{Modello di memoria}
 Vediamo cosa succede nella memoria durante un'esecuzione di un programma, abbiamo:
 \begin{itemize}
