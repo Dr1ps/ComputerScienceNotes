@@ -1,93 +1,104 @@
-\contentsline {section}{\numberline {1}Introduzione}{4}{section.1}%
-\contentsline {paragraph}{Codice Teams:}{4}{section.1}%
-\contentsline {section}{\numberline {2}Il terminale UNIX}{5}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Comandi}{5}{subsection.2.1}%
-\contentsline {subsubsection}{\numberline {2.1.1}Struttura base comandi Linux}{5}{subsubsection.2.1.1}%
-\contentsline {subsubsection}{\numberline {2.1.2}--help e man}{5}{subsubsection.2.1.2}%
-\contentsline {subsubsection}{\numberline {2.1.3}pwd}{5}{subsubsection.2.1.3}%
-\contentsline {subsubsection}{\numberline {2.1.4}ls}{5}{subsubsection.2.1.4}%
-\contentsline {subsubsection}{\numberline {2.1.5}cd}{6}{subsubsection.2.1.5}%
-\contentsline {subsubsection}{\numberline {2.1.6}mkdir}{6}{subsubsection.2.1.6}%
-\contentsline {subsubsection}{\numberline {2.1.7}touch}{6}{subsubsection.2.1.7}%
-\contentsline {subsubsection}{\numberline {2.1.8}stat}{7}{subsubsection.2.1.8}%
-\contentsline {subsubsection}{\numberline {2.1.9}cp}{7}{subsubsection.2.1.9}%
-\contentsline {subsubsection}{\numberline {2.1.10}mv}{7}{subsubsection.2.1.10}%
-\contentsline {subsubsection}{\numberline {2.1.11}rm}{8}{subsubsection.2.1.11}%
-\contentsline {subsubsection}{\numberline {2.1.12}rmdir}{8}{subsubsection.2.1.12}%
-\contentsline {subsubsection}{\numberline {2.1.13}cat}{8}{subsubsection.2.1.13}%
-\contentsline {subsubsection}{\numberline {2.1.14}less}{8}{subsubsection.2.1.14}%
-\contentsline {subsubsection}{\numberline {2.1.15}more}{9}{subsubsection.2.1.15}%
-\contentsline {subsubsection}{\numberline {2.1.16}head}{9}{subsubsection.2.1.16}%
-\contentsline {subsubsection}{\numberline {2.1.17}tail}{10}{subsubsection.2.1.17}%
-\contentsline {subsubsection}{\numberline {2.1.18}wc}{10}{subsubsection.2.1.18}%
-\contentsline {subsection}{\numberline {2.2}Wildcards}{10}{subsection.2.2}%
-\contentsline {subsubsection}{\numberline {2.2.1}Asterisco (*)}{11}{subsubsection.2.2.1}%
-\contentsline {subsubsection}{\numberline {2.2.2}Punto Interrogativo (?)}{11}{subsubsection.2.2.2}%
-\contentsline {subsection}{\numberline {2.3}Reindirizzazione}{11}{subsection.2.3}%
-\contentsline {subsubsection}{\numberline {2.3.1}Reindirizzare l'output}{11}{subsubsection.2.3.1}%
-\contentsline {paragraph}{Attenzione:}{11}{lstnumber.-35.2}%
-\contentsline {subsubsection}{\numberline {2.3.2}Reindirizzare l'input}{11}{subsubsection.2.3.2}%
-\contentsline {subsubsection}{\numberline {2.3.3}Reindirizzare gli errori}{11}{subsubsection.2.3.3}%
-\contentsline {subsection}{\numberline {2.4}Pipe}{12}{subsection.2.4}%
-\contentsline {subsection}{\numberline {2.5}Virgolette}{12}{subsection.2.5}%
-\contentsline {section}{\numberline {3}Filesystem UNIX}{13}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Path}{13}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Marcature temporali}{13}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}File nascosti}{13}{subsection.3.3}%
-\contentsline {section}{\numberline {4}Programmi UNIX}{14}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Flussi standard}{14}{subsection.4.1}%
-\contentsline {section}{\numberline {5}Linguaggio C}{15}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Struttura generica}{15}{subsection.5.1}%
-\contentsline {paragraph}{ATTENZIONE:}{15}{Item.3}%
-\contentsline {subsection}{\numberline {5.2}Compilatore}{15}{subsection.5.2}%
-\contentsline {subsubsection}{\numberline {5.2.1}Warnings}{15}{subsubsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.3}Fasi di pre-esecuzione}{16}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Librerie}{16}{subsection.5.4}%
-\contentsline {subsection}{\numberline {5.5}Variabili}{17}{subsection.5.5}%
-\contentsline {subsubsection}{\numberline {5.5.1}Scoping}{17}{subsubsection.5.5.1}%
-\contentsline {subsection}{\numberline {5.6}printf}{17}{subsection.5.6}%
-\contentsline {subsubsection}{\numberline {5.6.1}Placeholders}{18}{subsubsection.5.6.1}%
-\contentsline {subsection}{\numberline {5.7}scanf}{18}{subsection.5.7}%
-\contentsline {subsection}{\numberline {5.8}Costanti}{18}{subsection.5.8}%
-\contentsline {subsection}{\numberline {5.9}Commenti}{19}{subsection.5.9}%
-\contentsline {subsection}{\numberline {5.10}Operatori in C}{19}{subsection.5.10}%
-\contentsline {subsection}{\numberline {5.11}sizeof}{20}{subsection.5.11}%
-\contentsline {subsection}{\numberline {5.12}If-Else}{20}{subsection.5.12}%
-\contentsline {subsection}{\numberline {5.13}While e do-while}{21}{subsection.5.13}%
-\contentsline {subsubsection}{\numberline {5.13.1}Break e continue}{21}{subsubsection.5.13.1}%
-\contentsline {subsection}{\numberline {5.14}Switch}{21}{subsection.5.14}%
-\contentsline {subsection}{\numberline {5.15}Casting}{22}{subsection.5.15}%
-\contentsline {subsection}{\numberline {5.16}Array}{22}{subsection.5.16}%
-\contentsline {subsection}{\numberline {5.17}Matrici}{22}{subsection.5.17}%
-\contentsline {subsection}{\numberline {5.18}Struct}{22}{subsection.5.18}%
-\contentsline {subsection}{\numberline {5.19}Enum}{23}{subsection.5.19}%
-\contentsline {subsection}{\numberline {5.20}typedef}{23}{subsection.5.20}%
-\contentsline {subsection}{\numberline {5.21}Funzioni}{23}{subsection.5.21}%
-\contentsline {subsection}{\numberline {5.22}Gestione della memoria}{24}{subsection.5.22}%
-\contentsline {subsubsection}{\numberline {5.22.1}Puntatori}{25}{subsubsection.5.22.1}%
-\contentsline {paragraph}{Attenzione:}{25}{lstnumber.-76.8}%
-\contentsline {subsubsection}{\numberline {5.22.2}Allocazione dinamica}{25}{subsubsection.5.22.2}%
-\contentsline {subsubsection}{\numberline {5.22.3}Liberare memoria}{26}{subsubsection.5.22.3}%
-\contentsline {paragraph}{Errori tipici:}{26}{lstnumber.-80.1}%
-\contentsline {subsubsection}{\numberline {5.22.4}Gestione di tipi complessi}{26}{subsubsection.5.22.4}%
-\contentsline {subsubsection}{\numberline {5.22.5}Puntatore generico}{27}{subsubsection.5.22.5}%
-\contentsline {subsection}{\numberline {5.23}Stringhe}{27}{subsection.5.23}%
-\contentsline {subsubsection}{\numberline {5.23.1}Copia di una stringa}{27}{subsubsection.5.23.1}%
-\contentsline {subsubsection}{\numberline {5.23.2}Operazioni sulle stringe}{28}{subsubsection.5.23.2}%
-\contentsline {subsubsection}{\numberline {5.23.3}Operazioni su caratteri}{28}{subsubsection.5.23.3}%
-\contentsline {subsection}{\numberline {5.24}Debugging}{29}{subsection.5.24}%
-\contentsline {subsubsection}{\numberline {5.24.1}Assert}{29}{subsubsection.5.24.1}%
-\contentsline {subsubsection}{\numberline {5.24.2}GDB e Valgrind}{30}{subsubsection.5.24.2}%
-\contentsline {subsection}{\numberline {5.25}Liste}{30}{subsection.5.25}%
-\contentsline {subsection}{\numberline {5.26}Gestione dei file}{31}{subsection.5.26}%
-\contentsline {subsubsection}{\numberline {5.26.1}Apertura file}{31}{subsubsection.5.26.1}%
-\contentsline {subsubsection}{\numberline {5.26.2}Leggere file}{32}{subsubsection.5.26.2}%
-\contentsline {subsubsection}{\numberline {5.26.3}Scrittura su file}{33}{subsubsection.5.26.3}%
-\contentsline {subsubsection}{\numberline {5.26.4}Chiusura file}{33}{subsubsection.5.26.4}%
-\contentsline {subsubsection}{\numberline {5.26.5}EOF e errori}{33}{subsubsection.5.26.5}%
-\contentsline {subsubsection}{\numberline {5.26.6}Altre funzioni per file}{34}{subsubsection.5.26.6}%
-\contentsline {section}{\numberline {6}Assembler ARMv7}{35}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Tools}{35}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Traduzione C to Assembly}{35}{subsection.6.2}%
-\contentsline {section}{\numberline {7}Esercizi}{37}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Esercizio 1}{37}{subsection.7.1}%
+\contentsline {section}{\numberline {1}Introduzione}{5}{section.1}%
+\contentsline {paragraph}{Codice Teams:}{5}{section.1}%
+\contentsline {section}{\numberline {2}Il terminale UNIX}{6}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Comandi}{6}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}Struttura base comandi Linux}{6}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.2}--help e man}{6}{subsubsection.2.1.2}%
+\contentsline {subsubsection}{\numberline {2.1.3}pwd}{6}{subsubsection.2.1.3}%
+\contentsline {subsubsection}{\numberline {2.1.4}ls}{6}{subsubsection.2.1.4}%
+\contentsline {subsubsection}{\numberline {2.1.5}cd}{7}{subsubsection.2.1.5}%
+\contentsline {subsubsection}{\numberline {2.1.6}mkdir}{7}{subsubsection.2.1.6}%
+\contentsline {subsubsection}{\numberline {2.1.7}touch}{7}{subsubsection.2.1.7}%
+\contentsline {subsubsection}{\numberline {2.1.8}stat}{8}{subsubsection.2.1.8}%
+\contentsline {subsubsection}{\numberline {2.1.9}cp}{8}{subsubsection.2.1.9}%
+\contentsline {subsubsection}{\numberline {2.1.10}mv}{8}{subsubsection.2.1.10}%
+\contentsline {subsubsection}{\numberline {2.1.11}rm}{9}{subsubsection.2.1.11}%
+\contentsline {subsubsection}{\numberline {2.1.12}rmdir}{9}{subsubsection.2.1.12}%
+\contentsline {subsubsection}{\numberline {2.1.13}cat}{9}{subsubsection.2.1.13}%
+\contentsline {subsubsection}{\numberline {2.1.14}less}{9}{subsubsection.2.1.14}%
+\contentsline {subsubsection}{\numberline {2.1.15}more}{10}{subsubsection.2.1.15}%
+\contentsline {subsubsection}{\numberline {2.1.16}head}{10}{subsubsection.2.1.16}%
+\contentsline {subsubsection}{\numberline {2.1.17}tail}{11}{subsubsection.2.1.17}%
+\contentsline {subsubsection}{\numberline {2.1.18}wc}{11}{subsubsection.2.1.18}%
+\contentsline {subsection}{\numberline {2.2}Wildcards}{11}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Asterisco (*)}{12}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Punto Interrogativo (?)}{12}{subsubsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.3}Reindirizzazione}{12}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Reindirizzare l'output}{12}{subsubsection.2.3.1}%
+\contentsline {paragraph}{Attenzione:}{12}{lstnumber.-35.2}%
+\contentsline {subsubsection}{\numberline {2.3.2}Reindirizzare l'input}{12}{subsubsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.3}Reindirizzare gli errori}{12}{subsubsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.4}Pipe}{13}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Virgolette}{13}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Filesystem UNIX}{14}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Path}{14}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Marcature temporali}{14}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}File nascosti}{14}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Programmi UNIX}{15}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Flussi standard}{15}{subsection.4.1}%
+\contentsline {section}{\numberline {5}Linguaggio C}{16}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Struttura generica}{16}{subsection.5.1}%
+\contentsline {paragraph}{ATTENZIONE:}{16}{Item.3}%
+\contentsline {subsection}{\numberline {5.2}Compilatore}{16}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.2.1}Warnings}{16}{subsubsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.3}Fasi di pre-esecuzione}{17}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Librerie}{17}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Variabili}{18}{subsection.5.5}%
+\contentsline {subsubsection}{\numberline {5.5.1}Scoping}{18}{subsubsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.6}printf}{18}{subsection.5.6}%
+\contentsline {subsubsection}{\numberline {5.6.1}Placeholders}{19}{subsubsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.7}scanf}{19}{subsection.5.7}%
+\contentsline {subsection}{\numberline {5.8}Costanti}{19}{subsection.5.8}%
+\contentsline {subsection}{\numberline {5.9}Commenti}{20}{subsection.5.9}%
+\contentsline {subsection}{\numberline {5.10}Operatori in C}{20}{subsection.5.10}%
+\contentsline {subsection}{\numberline {5.11}sizeof}{21}{subsection.5.11}%
+\contentsline {subsection}{\numberline {5.12}If-Else}{21}{subsection.5.12}%
+\contentsline {subsection}{\numberline {5.13}While e do-while}{22}{subsection.5.13}%
+\contentsline {subsubsection}{\numberline {5.13.1}Break e continue}{22}{subsubsection.5.13.1}%
+\contentsline {subsection}{\numberline {5.14}Switch}{22}{subsection.5.14}%
+\contentsline {subsection}{\numberline {5.15}Casting}{23}{subsection.5.15}%
+\contentsline {subsection}{\numberline {5.16}Array}{23}{subsection.5.16}%
+\contentsline {subsection}{\numberline {5.17}Matrici}{23}{subsection.5.17}%
+\contentsline {subsection}{\numberline {5.18}Struct}{23}{subsection.5.18}%
+\contentsline {subsection}{\numberline {5.19}Enum}{24}{subsection.5.19}%
+\contentsline {subsection}{\numberline {5.20}typedef}{24}{subsection.5.20}%
+\contentsline {subsection}{\numberline {5.21}Funzioni}{24}{subsection.5.21}%
+\contentsline {subsection}{\numberline {5.22}Gestione della memoria}{25}{subsection.5.22}%
+\contentsline {subsubsection}{\numberline {5.22.1}Puntatori}{26}{subsubsection.5.22.1}%
+\contentsline {paragraph}{Attenzione:}{26}{lstnumber.-76.8}%
+\contentsline {subsubsection}{\numberline {5.22.2}Allocazione dinamica}{26}{subsubsection.5.22.2}%
+\contentsline {subsubsection}{\numberline {5.22.3}Liberare memoria}{27}{subsubsection.5.22.3}%
+\contentsline {paragraph}{Errori tipici:}{27}{lstnumber.-80.1}%
+\contentsline {subsubsection}{\numberline {5.22.4}Gestione di tipi complessi}{27}{subsubsection.5.22.4}%
+\contentsline {subsubsection}{\numberline {5.22.5}Puntatore generico}{28}{subsubsection.5.22.5}%
+\contentsline {subsection}{\numberline {5.23}Stringhe}{28}{subsection.5.23}%
+\contentsline {subsubsection}{\numberline {5.23.1}Copia di una stringa}{28}{subsubsection.5.23.1}%
+\contentsline {subsubsection}{\numberline {5.23.2}Operazioni sulle stringe}{29}{subsubsection.5.23.2}%
+\contentsline {subsubsection}{\numberline {5.23.3}Operazioni su caratteri}{29}{subsubsection.5.23.3}%
+\contentsline {subsection}{\numberline {5.24}Debugging}{30}{subsection.5.24}%
+\contentsline {subsubsection}{\numberline {5.24.1}Assert}{30}{subsubsection.5.24.1}%
+\contentsline {subsubsection}{\numberline {5.24.2}GDB e Valgrind}{31}{subsubsection.5.24.2}%
+\contentsline {subsection}{\numberline {5.25}Liste}{31}{subsection.5.25}%
+\contentsline {subsection}{\numberline {5.26}Gestione dei file}{32}{subsection.5.26}%
+\contentsline {subsubsection}{\numberline {5.26.1}Apertura file}{32}{subsubsection.5.26.1}%
+\contentsline {subsubsection}{\numberline {5.26.2}Leggere file}{33}{subsubsection.5.26.2}%
+\contentsline {subsubsection}{\numberline {5.26.3}Scrittura su file}{34}{subsubsection.5.26.3}%
+\contentsline {subsubsection}{\numberline {5.26.4}Chiusura file}{34}{subsubsection.5.26.4}%
+\contentsline {subsubsection}{\numberline {5.26.5}EOF e errori}{34}{subsubsection.5.26.5}%
+\contentsline {subsubsection}{\numberline {5.26.6}Altre funzioni per file}{35}{subsubsection.5.26.6}%
+\contentsline {subsection}{\numberline {5.27}Interfaccia POSIX}{35}{subsection.5.27}%
+\contentsline {subsubsection}{\numberline {5.27.1}File descriptor}{36}{subsubsection.5.27.1}%
+\contentsline {subsubsection}{\numberline {5.27.2}Librerie}{36}{subsubsection.5.27.2}%
+\contentsline {subsubsection}{\numberline {5.27.3}Apertura file}{36}{subsubsection.5.27.3}%
+\contentsline {subsubsection}{\numberline {5.27.4}Modalità di accesso}{36}{subsubsection.5.27.4}%
+\contentsline {subsubsection}{\numberline {5.27.5}Creare file}{37}{subsubsection.5.27.5}%
+\contentsline {subsubsection}{\numberline {5.27.6}Azzerare la lunghezza}{37}{subsubsection.5.27.6}%
+\contentsline {subsubsection}{\numberline {5.27.7}Aprire in append}{37}{subsubsection.5.27.7}%
+\contentsline {subsubsection}{\numberline {5.27.8}Chiusura di un file descriptor}{37}{subsubsection.5.27.8}%
+\contentsline {subsubsection}{\numberline {5.27.9}Lettura file}{37}{subsubsection.5.27.9}%
+\contentsline {subsubsection}{\numberline {5.27.10}Scrittura in un file}{38}{subsubsection.5.27.10}%
+\contentsline {section}{\numberline {6}Assembler ARMv7}{39}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Tools}{39}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Traduzione C to Assembly}{39}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Esercizi}{41}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Esercizio 1}{41}{subsection.7.1}%

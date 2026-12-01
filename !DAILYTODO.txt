@@ -6,8 +6,6 @@
 Aggiungere tutti i tipi di OCaml (sezione)
 Aggiungere codice delle funzioni di eval dell'interprete in MiniCaml
 Controllare che la sezione MiniCaml abbia tutto (regole e tipi)
-Programmazione in OCaml a oggetti (cenni) = tutto (appunti da riguardare anche)
-Finire Ereditarietà e dynamic dispatch (controllare se quello che ho scritto è vero)
 
 ## AESO ##
 
@@ -19,7 +17,7 @@ Pagine quaderno e relative slide
 ## OPERATIONAL RESEARCH ##
 
 Tutto da grafi e reti di flusso
-
+come svolgere esercizi
 
 ## LABORATORY 2 ##
-
+POSIX - fino a dove si è arrivato (da write)
