@@ -1619,8 +1619,8 @@ Il processore (CPU) lavora secondo il ciclo \textbf{fetch-decode-execute-writeba
 \begin{itemize}
     \item \textbf{Fetch:} tramite il valore di PC si ricava dalla \textbf{memoria istruzioni} (MI) l'istruzione da eseguire.
     \item \textbf{Decode:} bisogna capire in cosa consiste l'istruzione
-    \item \textbf{Execute:} utilizzare i componenti secondo un'ordine per eseguire le operazioni
-    \item \textbf{Write-back:} consolidamento risultati
+    \item \textbf{Execute:} utilizzare i componenti secondo un'ordine per eseguire le operazioni (ALU)
+    \item \textbf{Write-back:} consolidamento risultati (scrittura nel Register File)
 \end{itemize}
 Ci sarebbe in realtà un'ultimo passaggio legato alla gestione delle interruzioni, ma non andremo a vederlo nel dettaglio per ora.\\\\
 Per eseguire il \textbf{fetch}, bisogna prendere il valore di PC e trovare la corrispondente istruzione nella memoria istruzioni.
@@ -1631,7 +1631,8 @@ Per eseguire il \textbf{fetch}, bisogna prendere il valore di PC e trovare la co
     \label{fig:fetch1}
 \end{figure}
 Una volta restituita l'istruzione, da questa vengono estrapolate tutte le informazioni e inoltrate ai vari componenti appositi.\\
-Per esempio, nella fase di fetch ci dobbiamo occupare di caricare i registri sorgente e destinazione, specificati relativamente dai campi $R_n$ e $R_d$ dell'istruzione.
+Per esempio, nella fase di fetch ci dobbiamo occupare di caricare i registri sorgente e destinazione, specificati relativamente dai campi $R_n$ e $R_d$ dell'istruzione.\\
+Il valore caricato dal registro sorgente esce dalla porta RD1.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\textwidth]{images/fetch2.png}
@@ -1656,6 +1657,7 @@ Nel caso di LDR, ALUControl sarebbe "00". L'ALU salva quindi i risultati nella \
     \label{fig:execute1}
 \end{figure}
 Adesso andiamo a collegare un dato letto dalla memoria dati chiamato \textbf{ReadData} e lo portiamo come input della porta di scrittura \textbf{WD3} del banco di registri.\\
+I dati verranno scritti nel registro $R_d$ (destinazione) portato in input in A3.\\
 Il WE associato a questa porta si chiama \textbf{WE3} e il suo input è un segnale rinominato \textbf{RegWrite}.\\
 Aggiungendo queste cose abbiamo implementato il \textbf{writeback}.\\
 La scrittura avviene in fronte di salita del clock alla fine del ciclo.
@@ -1683,7 +1685,58 @@ Tale segnale è "0" se dobbiamo usare PCPlus4, 1 se dobbiamo selezionare ReadDat
     \caption{Scrittura in R15, aggiornamento PC da ReadData}
     \label{fig:PCplus8}
 \end{figure}
-
+Ora implementiamo la funzione STR, per la quale si legge un registro dalla porta 1, si estende l'immediato per poi effettua il calcolo dell'indirizzo di memoria.\\
+L'istruzione prevede la lettura anche di un secondo registro dal banco che esce dalla porta RD2.\\
+Questo registro viene scritto nella memoria dati tramite la sua porta WD.\\
+Il registro in input in A2 corrisponde a $R_d$.\\
+L'abilitazione della scrittura della memoria dati è dovuta al segnale di controllo "MemWrite".\\
+In questo caso, ALUControl è "00" e RegWrite è "0" perche non si deve scrivere nulla nel banco di registri.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/aggiuntaSTR.png}
+    \caption{Aggiunta delle connessioni per fare STR}
+    \label{fig:aggiuntaSTR}
+\end{figure}
+Adesso modificheremo l'architettura in modo che possa eseguire le operazioni come ADD, SUB, AND e ORR.\\
+In realtà, l'architettura supporta già queste operazioni: gli operandi vengono passati attraverso la porta A1 e il modulo per gli immediati.\\
+Per realizzare le diverse operazioni, basta cambiare ALUControl.\\
+Una differenza importante è che queste operazioni utilizzano immediati da 8 bit invece che a 12 e quindi l'estensione richiede più zeri, per questo serve un segnale di controllo aggiuntivo che indica il tipo di immediato chiamato \textbf{ImmSrc}.\\
+Queste operazioni non necessitano del risultato ReadData uscente dalla memoria dati, bensì il risultato della ALU, ovvero ALUResult.\\
+Per garantire questo, si uniscono i due risultati con un multiplexer con segnale di controllo chiamato \textbf{MemtoReg} e valore uscente chiamato \textbf{Result}.\\
+MemtoReg vale $1$ se bisogna selezionare ReadData, $0$ se ALUResult.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/aggiuntaOperative.png}
+    \caption{Adattamento per le istruzioni di elaborazione dati}
+    \label{fig:aggiuntaOperative}
+\end{figure}
+Le istruzioni di elaborazione dati con indirizzamento a registro ricevono il secondo operando sorgente da $R_m$, indicato dai bit $Instr_{3:0}$ invece che dall'immediato.\\
+Servono quindi ulteriori multiplexer agli ingressi del banco di registri e dell'ALU per decidere quale utilizzare tra immediato e questo nuovo registro sorgente.\\
+Il segnale di controllo per il multiplexer prima del banco di registri si chiama \textbf{RegSrc} e decide se usare $R_m$ oppure $R_d$, il segnale di controllo al multiplexer prima dell'ALU invece seleziona se usare il registro selezionato in precedenza da RegSrc oppure l'immediato.\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/rm.png}
+    \caption{Aggiunta dei multiplexer per passare il secondo operando (Rm)}
+    \label{fig:aggiuntaRM}
+\end{figure}
+Adesso, si estende il percorso dati per gestire l'istruzione di salto: l'istruzione somma un immediato a 24 bit a $PC + 8$ e scrive il risultato in PC.\\
+L'immediato deve essere moltiplicato per $4$ ed esteso con segno, infatti serve un'ulteriore modalità di estensione (con segno si estende utilizzando lo stesso valore del bit più significativo), per questo si aumenta la dimensione di ImmSrc a 2 bit.\\
+$PC + 8$ è letto da A1, quindi serve un multiplexer per selezionare R15, il quale riceve come segnale di controllo \textbf{RegSrc} che è stato aumentato a 2 bit.\\
+In questo caso, MemtoReg è $0$ e PCSrc è $1$.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/gestioneSalti.png}
+    \caption{gestione dei salti}
+    \label{fig:gestioneSalti}
+\end{figure}
+Adesso il processore è completo e può eseguire le operazioni di base, non composte o complesse.\\
+Vediamo lo schema completo aggiungendo anche il modulo che genera tutti i segnali di controllo usati finora, la \textbf{Control Unit}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/cpuBase.png}
+    \caption{Processore a ciclo singolo completo}
+    \label{fig:cpuBase}
+\end{figure}
 
 \section{Altro}
 \paragraph{Rete combinatoria:} il comportamento dipende solo dagli ingressi attuali.
