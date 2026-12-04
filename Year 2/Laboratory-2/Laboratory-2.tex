@@ -1149,7 +1149,51 @@ Questo però è inefficiente, utilizziamo un istanza singola:
         return count;
     }
 
+    /*Remove all dei nodi in testa che soddisfano una condizione, in questo caso con un valore specifico*/
+    Node *remove_all_heads(Node *head, int value) {
+        while (head != NULL && head -> value == value) {
+            Node *old = head;
+            head = head -> next;
+            free(old);
+        }
+    }
 
+    /*Applicazione del metodo soprastante (togliamo i nodi con valore 3)*/
+    remove_all_head(list, 3);
+
+    /*Remove all di nodi interni (tutti tranne head) per una condizione, in questo caso i nodi con specifico valore*/
+    Node *remove_all(Node *head, int value) {
+        /*Salviamo il nodo corrente*/
+        Node *current = head;
+        /*Mentre il nodo corrente e il suo prossimo esistono*/
+        while(current != NULL && current -> next != NULL) {
+            if(current -> next -> value == value) {
+                Node *old = current -> next;
+                current -> next = old -> next;
+                free(old);
+            } else {
+                current = current -> next;
+            }
+        }
+    }
+
+    /*Applicazione, togliamo i nodi con valore 7*/
+    remove_all(list,7)
+
+    /*Deallocazione lista*/
+    void free_list(Node *head) {
+        /*Caso base: lista vuota*/
+        if(!head) return;
+        /*Salvataggio del prossimo nodo*/
+        Node tempNode = head -> next;
+        /*Deallocazione del nodo corrente*/
+        free(head);
+        /*Chiamata ricorsiva*/
+        free_list(tempNode);
+    }
+
+    /*Deallocazione effettiva*/
+    free_list(list);
 \end{lstlisting}
 \subsection{Gestione dei file}
 I file permettono di riutilizzare dati in una successiva esecuzione.\\

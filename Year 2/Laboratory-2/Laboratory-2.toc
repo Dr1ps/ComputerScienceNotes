@@ -79,26 +79,26 @@
 \contentsline {subsubsection}{\numberline {5.24.1}Assert}{30}{subsubsection.5.24.1}%
 \contentsline {subsubsection}{\numberline {5.24.2}GDB e Valgrind}{31}{subsubsection.5.24.2}%
 \contentsline {subsection}{\numberline {5.25}Liste}{31}{subsection.5.25}%
-\contentsline {subsection}{\numberline {5.26}Gestione dei file}{32}{subsection.5.26}%
-\contentsline {subsubsection}{\numberline {5.26.1}Apertura file}{32}{subsubsection.5.26.1}%
-\contentsline {subsubsection}{\numberline {5.26.2}Leggere file}{33}{subsubsection.5.26.2}%
-\contentsline {subsubsection}{\numberline {5.26.3}Scrittura su file}{34}{subsubsection.5.26.3}%
-\contentsline {subsubsection}{\numberline {5.26.4}Chiusura file}{34}{subsubsection.5.26.4}%
-\contentsline {subsubsection}{\numberline {5.26.5}EOF e errori}{34}{subsubsection.5.26.5}%
-\contentsline {subsubsection}{\numberline {5.26.6}Altre funzioni per file}{35}{subsubsection.5.26.6}%
-\contentsline {subsection}{\numberline {5.27}Interfaccia POSIX}{35}{subsection.5.27}%
-\contentsline {subsubsection}{\numberline {5.27.1}File descriptor}{36}{subsubsection.5.27.1}%
-\contentsline {subsubsection}{\numberline {5.27.2}Librerie}{36}{subsubsection.5.27.2}%
-\contentsline {subsubsection}{\numberline {5.27.3}Apertura file}{36}{subsubsection.5.27.3}%
-\contentsline {subsubsection}{\numberline {5.27.4}Modalità di accesso}{36}{subsubsection.5.27.4}%
-\contentsline {subsubsection}{\numberline {5.27.5}Creare file}{37}{subsubsection.5.27.5}%
-\contentsline {subsubsection}{\numberline {5.27.6}Azzerare la lunghezza}{37}{subsubsection.5.27.6}%
-\contentsline {subsubsection}{\numberline {5.27.7}Aprire in append}{37}{subsubsection.5.27.7}%
-\contentsline {subsubsection}{\numberline {5.27.8}Chiusura di un file descriptor}{37}{subsubsection.5.27.8}%
-\contentsline {subsubsection}{\numberline {5.27.9}Lettura file}{37}{subsubsection.5.27.9}%
-\contentsline {subsubsection}{\numberline {5.27.10}Scrittura in un file}{38}{subsubsection.5.27.10}%
-\contentsline {section}{\numberline {6}Assembler ARMv7}{39}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Tools}{39}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Traduzione C to Assembly}{39}{subsection.6.2}%
-\contentsline {section}{\numberline {7}Esercizi}{41}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Esercizio 1}{41}{subsection.7.1}%
+\contentsline {subsection}{\numberline {5.26}Gestione dei file}{34}{subsection.5.26}%
+\contentsline {subsubsection}{\numberline {5.26.1}Apertura file}{34}{subsubsection.5.26.1}%
+\contentsline {subsubsection}{\numberline {5.26.2}Leggere file}{35}{subsubsection.5.26.2}%
+\contentsline {subsubsection}{\numberline {5.26.3}Scrittura su file}{35}{subsubsection.5.26.3}%
+\contentsline {subsubsection}{\numberline {5.26.4}Chiusura file}{36}{subsubsection.5.26.4}%
+\contentsline {subsubsection}{\numberline {5.26.5}EOF e errori}{36}{subsubsection.5.26.5}%
+\contentsline {subsubsection}{\numberline {5.26.6}Altre funzioni per file}{36}{subsubsection.5.26.6}%
+\contentsline {subsection}{\numberline {5.27}Interfaccia POSIX}{37}{subsection.5.27}%
+\contentsline {subsubsection}{\numberline {5.27.1}File descriptor}{37}{subsubsection.5.27.1}%
+\contentsline {subsubsection}{\numberline {5.27.2}Librerie}{38}{subsubsection.5.27.2}%
+\contentsline {subsubsection}{\numberline {5.27.3}Apertura file}{38}{subsubsection.5.27.3}%
+\contentsline {subsubsection}{\numberline {5.27.4}Modalità di accesso}{38}{subsubsection.5.27.4}%
+\contentsline {subsubsection}{\numberline {5.27.5}Creare file}{38}{subsubsection.5.27.5}%
+\contentsline {subsubsection}{\numberline {5.27.6}Azzerare la lunghezza}{38}{subsubsection.5.27.6}%
+\contentsline {subsubsection}{\numberline {5.27.7}Aprire in append}{38}{subsubsection.5.27.7}%
+\contentsline {subsubsection}{\numberline {5.27.8}Chiusura di un file descriptor}{39}{subsubsection.5.27.8}%
+\contentsline {subsubsection}{\numberline {5.27.9}Lettura file}{39}{subsubsection.5.27.9}%
+\contentsline {subsubsection}{\numberline {5.27.10}Scrittura in un file}{39}{subsubsection.5.27.10}%
+\contentsline {section}{\numberline {6}Assembler ARMv7}{40}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Tools}{40}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Traduzione C to Assembly}{40}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Esercizi}{42}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Esercizio 1}{42}{subsection.7.1}%

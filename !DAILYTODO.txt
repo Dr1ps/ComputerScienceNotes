@@ -26,6 +26,6 @@ come svolgere esercizi
 ## LABORATORY 2 ##
 Liste concatenate (probabile c'è, ma controlla)
 POSIX - fino a dove si è arrivato (da write), mancano dei metodi e anche gli stream standard
-Appunti da foto prese in classe sulle liste
+Appunti da foto prese in classe su file e POSIX
 CONTROLLARE ANCHE "in" che è un parametro di tipo file* (paragrafo perso? tipi di parametri strani?)
 
