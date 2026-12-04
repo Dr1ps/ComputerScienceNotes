@@ -1349,9 +1349,9 @@ I parametri di tale funzione sono:
 Il risultato ha tipo ssize\_t: un conteggio con segno.\\
 Se:
 \begin{itemize}
-    \item n > 0: letti esattamente n byte
+    \item n $>$ 0: letti esattamente n byte
     \item n == 0: fine del file, nel normale caso di lettura con esito positivo
-    \item n < 0: lettura con esito negativo
+    \item n $<$ 0: lettura con esito negativo
 \end{itemize}
 Read non aggiunge il terminatore nullo, infatti fare la prossima operazione senza preparare una stringa valida sarebbe scorretto:
 \begin{lstlisting}[language=C]

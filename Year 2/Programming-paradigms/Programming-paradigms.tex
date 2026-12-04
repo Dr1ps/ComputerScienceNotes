@@ -3097,7 +3097,17 @@ Una classe può implementare più interfacce:
   // Intefacce separate da virgola
   public class ContoCorrente implements BankAccount, DepositAccount {...}
 \end{lstlisting}
-
+A partire da Java 8 (2014) si possono realizzare delle implementazioni di default dei metodi di interfaccia tramite la keyword \textbf{default}:
+\begin{lstlisting}[language=Java]
+public interface Example {
+  public void a();
+  default public void b() {
+    System.out.println("Dimmi");
+  }
+}
+\end{lstlisting}
+Prima di Java 8, le interfacce potevano contenere solo metodi astratti che ogni classe doveva implementare, ma adesso possiamo decidere se utilizzare l'implementazione default.\\
+Inoltre, questo permette di aggiungere nuovi metodi astratti senza rendere tutte le implementazioni correnti incomplete.
 \subsection{Casting tra classi e interfacce}
 Il \textbf{cast} (coercion) tra classi, interfacce o classe/interfaccia si può fare se tra le due esiste una relazione di sottotipo, ovvero se una esplicitamente implementa / estende l'altra.\\
 La conversione da sottotipo a supertipo (\textbf{upcast}) è implicita, ma l'opposto (\textbf{downcast}) richiede un cast esplicito.
@@ -3179,7 +3189,7 @@ Vediamo anche la proprietà transitiva tra i tipi:
 \]
 Ora menzioniamo dei teoremi importanti, per cui:
 \[
-S <:_n T \implies membri_pubblici(T) \subseteq membri_pubblici(S)
+S <:_n T \implies membri\_pubblici(T) \subseteq membri\_pubblici(S)
 \]
 E che lo structural subtyping è una relazione più debole del nominal subtyping:
 \[
@@ -3268,9 +3278,141 @@ Mettiamo caso di avere un bytecode "\textbf{HelloWorld.class}", ecco come aprirl
   javap -c HelloWorld
 \end{center}
 
-\section{Altro}
-Il tipo dei comandi in OCaml è \textbf{unit}.
+\section{Ereditarietà multipla}
+\subsection{Concetto}
+In Java è possibile definire una classe come estensione di una singola altra classe esistente utilizzando la parola chiave extends, ma in alcuni casi sarebbe utile poterne estendere di più, per esempio in altri linguaggi (come C) l'ereditarietà multipla è possibile.\\
+Se troviamo comunque del codice duplicato in sottoclassi della stessa super classe, potremmo aver bisogno di un'ulteriore superclasse, questo però appunto implica la necessità di ereditarietà multipla.\\
+L'ereditarietà multipla è un problema perche apre la possibilità di ereditare implementazioni diverse dello stesso metodo:
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{images/ereditarietaMultipla.png}
+  \caption{Ambiguità di metodo}
+  \label{fig:ereditarietaMultipla}
+\end{figure}
+\begin{lstlisting}[language=Java]
+  C obj = new C();
+  obj.foo() //Errore: ambigua
+\end{lstlisting}
+\subsection{Diamond problem}
+Una classe che eredita da due classi distinte che hanno una superclasse in comune potrebbe ereditare attributi e metodi duplicati, ereditati da entrambe le classi estese.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{images/diamondProblem.png}
+  \caption{Diamond problem}
+  \label{fig:diamondProblem}
+\end{figure}
+In C questa cosa si può risolvere effettuando una disambiguazione, in Java però non esiste ereditarietà multipla.\\
+Python utilizza l'algoritmo C3, ovvero la linearizzazione della gerarchia di classi, mentre Dart e altri usano un procedimento chiamato \textbf{mixin} che consiste nel creare composizioni di classi invece che ereditarietà.\\
+In C, prima di creare un oggetto si creano degli oggetti delle superclassi estese.\\
+In C, entrambe le implementazioni di un metodo sono raggiungibili perche si creano più Vtable, una per classe estesa e si accede cosi:
+\begin{lstlisting}[language=C]
+  c.A::foo(); //Disambiguazione
+\end{lstlisting}
+Il diamond problem in C appunto crea ambiguità perche vogliamo essere in grado di chiamare tale metodo senza definire usare la notazione appena mostrata, per questo le classi intermedie estendono \textbf{virtualmente} la superclasse con la parola chiave \textbf{virtual} dopo ":".\\
+Questo crea una nuova Vtable esclusiva per la classe radice del diamond problem, in modo che non ci sia ambiguità.\\
+Con \textbf{l'eredità con replicazione} (non virtual) i tempi di accesso ai metodi avvengono in tempi costanti, ma con \textbf{l'ereditarietà con condivisione} (virtual) i tempi aumentano per via di un piccolo overhead.
+\subsection{Ereditarietà multipla in Java}
+Java invece, l'ereditarietà multipla non la supporta, solo l'implementazione multipla di interfacce è consentita.\\
+Come sappiamo, Java utilizza il dispatch vector che utilizza gli indici per determinare il metodo da utilizzare, però se implementiamo più interfacce questa cosa diventa ambigua:
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{images/interfacceDispatchVector.png}
+  \caption{Ambiguità dispatch vector}
+  \label{fig:dispatchVectorInterfacce}
+\end{figure}
+Per risolvere, Java utilizza una \textbf{tabella delle interfacce} (itable):
+\begin{itemize}
+  \item Ogni classe ha una itable con dentro i dispatch vectors di tutte le interfacce implementate
+  \item La itable contiene una copia dei link al codice dei metodi implementati
+  \item Ogni dispatch vector di interfaccia ha il suo layout indipendente.
+\end{itemize}
+Quindi:
+\begin{itemize}
+  \item Se il tipo apparente dell'oggeto è una classe allora la chiamata del metodo si svolge normalmente (invokevirtual nel bytecode). In pratica, si usa tranquillamente il dispatch vector.
+  \begin{lstlisting}
+    Blob x = new Blob();
+  \end{lstlisting}
+  \item Se invece è un interfaccia, allora il compilatore compila il codice in modo che venga raggiunto tramite la itable (invokeinterface nel bytecode). In pratica, il compilatore rende possibile l'accesso alla itable che poi viene scandita per trovare l'interfaccia richiesta, tecnica poco efficiente che viene migliorata negli accessi successivi con tecniche di caching.
+  \begin{lstlisting}
+    Color x = new Blob();
+  \end{lstlisting}
+\end{itemize}
+La soluzione di Java quindi, al contrario di quella di C, permette al programmatore di non sapere.\\
+Lo svantaggio principale è che Java non offre una soluzione alquanto flessibile ed è poco efficiente durante i primi accessi alle itables.\\
+Se pensiamo adesso al fatto che con Java 8 le interfacce permettono implementazioni default di metodi astratti, possiamo comunque realizzare una forma di ereditarietà multipla.\\
+Se però una classe implementa più interfacce indipendenti che implementano in modo diverso lo stesso metodo di default, si verifica un'ambiguità.\\
+In questo caso il compilatore è brutale, chiede proprio al programmatore di modificare il codice per risolvere l'errore.
+\subsection{Method Resolution Order}
+Se abbiamo invece un linguaggio interpretato non possiamo basarci su tabelle precostruite, dobbiamo risalire l'albero gerarchico, ma c'è ambiguità se abbiamo ereditarietà multipla.\\
+Il linguaggio Python utilizza il \textbf{Method Resolution Order}, il quale linearizza la gerarchia di classi per risolvere il problema del dispatching senza compilazione.\\
+L'MRO si basa sull'algoritmo C3, che garantisce:
+\begin{itemize}
+  \item \textbf{Determinismo:} unico ordinamento
+  \item \textbf{Conservazione dell'ordinamento locale:} se una classe estende $C_1, C_2, ..., C_n$ l'ordinamento calcolato dovrà prevedere queste classi in questo ordine
+  \item \textbf{Monotonia:} se $C_1$ è sottoclasse di $C_2$, nell'ordinamento calcolato $C_1$ deve venire prima di $C_2$
+\end{itemize}
+Un metodo invocato su un'istanza di una classe viene cercato nelle classi successive dell'ordine generato, utilizzando la prima implementazione trovata.\\
+Per visualizzare tale linearizzazione generata si usa questo metodo in Python:
+\begin{lstlisting}[language=Python]
+  print(M.mro());
+\end{lstlisting}
+Esistono alcune gerarchie non linearizzabili (errore a runtime) e il programmatore deve essere consapevole di quale metodo verrà utilizzato in base all'ordinamento.
+\subsection{Mixin}
+Un approccio concettualmente diverso al problema dell'ereditarietà multipla è quello rappresentato dai \textbf{mixin}: anzichè ereditare da altre classi, una classe potrebbe essere il risultato della \textbf{composizione} di altre classi.\\
+Un mixing è un componente (con i suoi comportamenti e funzionalità) che può essere mescolato (mixed-in) a una classe esistente.\\
+I mixin separano il comportamento in moduli riutilizzabili che possono essere applicati a classi diverse.\\
+In alcuni linguaggi (Scala) ci sono i \textbf{traits}, concetto simile.\\
+Molti linguaggi che prevedono ereditarietà multipla possono adottare o simulare i mixin come stile di programmazione.\\
+In pratica, questi mixing sono paragonabili a \textbf{plugin} o \textbf{funzionalità}: descrivono modalità, aspetti, proprietà, per esempio il concetto che un Auto è \textbf{rifornibile} e allora implementa un interfaccia con metodi per gestire il serbatoio.\\
+Una convenzione indica che tali mixin debbano essere rinominati come la proprietà offerta, spesso nella forma -able (Refillable, Purchasable, Restockable...).\\\\
+Riassumendo, l'ereditarietà multipla è una funzionalità utile ma complicata da realizzare.
 
+\section{Rust}
+\subsection{Memory Safety}
+Per parlare di Rust dobbiamo prima capire un concetto fondamentale: la \textbf{memory safety}.\\
+In Rust i puntatori alla memoria puntano sempre a una memoria valida (allocata e di tipo/dimensione corretta).\\
+La memory safety indica quindi \textbf{correttezza}: un programma memory unsafe può avere comportamenti errati e imprevedibili.\\
+Inoltre, la memory safety prevede \textbf{memory containment} (no memory leak): se un pezzo di memoria è allocato, o è raggiungibile dal root-set del programma o viene deallocato.\\
+Questo ultimo aspetto migliora la performance: un programma con leak di memoria potrebbe andare incontro a terminazione non corretta a causa di memoria insufficiente.
+\paragraph{Linguaggio di programmazione safe:} offre delle garanzie sul possibile comportamento dei programmi, che possono proteggere da vulnerabilità dovute a comportamenti indesiderati.\\
+\begin{itemize}
+  \item \textbf{C, C++:} memoria gestita manualmente, nessuna garbage collection, più controlli a basso livello, astrazioni di basso livello.
+  \item \textbf{Java, OCaml, C\# e altri:} safe con primitive per la sicurezza, gestione dedlla memoria tramite garbage collection, minori controlli a basso livello, astrazioni di alto livello.
+\end{itemize}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{images/programmiSafe.png}
+  \caption{Spectrum dei linguaggi safe}
+  \label{fig:safeLanguages}
+\end{figure}
+\subsection{Storia e caratteristiche di Rust}
+\textbf{Rust} nasce nel 2006 da un'idea di \textbf{Graydon Hoare}, principalmente sponsorizzato da \textbf{Mozilla} (2010).\\
+Il progetto è cambiato notevolmente dal 2006 ed è maturato dal 2015.\\
+Su \textbf{Stack Overflow} è il linguaggio di programmazione più apprezzato.\\
+Rust comprende:
+\begin{itemize}
+  \item Programmazione funzionale
+  \item OOP
+  \item Idee innovative per la ricerca
+  \item Low level control
+  \item \textbf{Type safety:} aspetto forte
+\end{itemize}
+Il type safety è realizzato \textbf{senza garbage collection}, con concorrenza e gestione manuale della memoria.\\
+Rust possiede molte buone caratteristiche:
+\begin{itemize}
+  \item Memory safety garantita da:
+  \begin{itemize}
+    \item \textbf{Ownership:} i dati sullo heap hanno un unico proprietario
+    \item \textbf{Lifetime:} l'essere \textbf{live} di un dato sullo heap viene determinato dal lifetime: un'allocazione rimane live fino a che l'ownership e i riferimenti lo permettono
+  \end{itemize}
+  \item \textbf{Traits:} (simile ai mixin) come modello Object Oriented.
+  \item \textbf{Immutability:} di default le variabili sono immutabili. Si usa \textbf{mut} per entità che non lo sono
+  \item \textbf{Tipi di dato:} i tipi sono controllati a tempo di compilazione, con regole stringenti
+  \item \textbf{Inferenza di tipo:} il compilatore prova a inferire i tipi
+  \item \textbf{Pattern matching:} come in ML
+  \item \textbf{Generici (polimorfismo parametrico):} si usa una versione delle type classes di Haskell
+  \item \textbf{Programmazione funzionale (first-class functions):} Rust è \textbf{expression-oriented} (come OCaml)
+\end{itemize}
 \section{Esercizi}
 \subsection{Esercizio 1}
 Sottolineare le variabili libere nelle seguenti espressioni:

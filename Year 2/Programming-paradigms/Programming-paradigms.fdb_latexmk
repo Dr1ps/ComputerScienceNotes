@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796117306.25385 "c:/VSCode/ComputerScienceNotes/Year 2/Programming-paradigms/Programming-paradigms.tex" "Programming-paradigms.pdf" "Programming-paradigms" 1796117312.17068 0
+["pdflatex"] 1796377504.47693 "c:/VSCode/ComputerScienceNotes/Year 2/Programming-paradigms/Programming-paradigms.tex" "Programming-paradigms.pdf" "Programming-paradigms" 1796377511.55289 0
   "C:/Program Files/MiKTeX/fonts/tfm/jknappen/ec/tcrm1200.tfm" 993062508 1444 95ffe0f19b974d50849790c8225c7ef7 ""
   "C:/Program Files/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1233951848 1004 54797486969f23fa377b128694d548df ""
   "C:/Program Files/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1233951848 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
@@ -205,16 +205,20 @@
   "C:/Users/Utente/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1790844141 80909 eab91d9745dd2edfd62a31d53cd5fe15 ""
   "C:/Users/Utente/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk" 1790844292 14064 392e3adc7376d7867a6a3e64a5e2ffb9 ""
   "C:/Users/Utente/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1790844159 13392607 04ee86f1c833b1a95773e16c677a8616 ""
-  "Programming-paradigms.aux" 1796117311 33002 3bcf17e88a64e82ebb3615162f832bd6 "pdflatex"
-  "Programming-paradigms.out" 1796117311 35609 b3fa7dd809a8db09924a387b8a8f5068 "pdflatex"
-  "Programming-paradigms.tex" 1796117304 135630 cc96a2dfae4d0a7285ab3b8289066110 ""
-  "Programming-paradigms.toc" 1796117311 21513 5e6ee37e9e0a096497275bdd0bc6ab08 "pdflatex"
-  "c:/VSCode/ComputerScienceNotes/Year 2/Programming-paradigms/Programming-paradigms.tex" 1796117304 135630 cc96a2dfae4d0a7285ab3b8289066110 ""
+  "Programming-paradigms.aux" 1796377510 34996 2832bdb233fbad65befb97c89bc45922 "pdflatex"
+  "Programming-paradigms.out" 1796377510 36849 77c43f45f42d728793a67f26dca97fc5 "pdflatex"
+  "Programming-paradigms.tex" 1796377495 146769 c0150e8c4e1e1507bdcc63932b0286f2 ""
+  "Programming-paradigms.toc" 1796377510 22287 ec9843beab274c99eae16dee3b9881da "pdflatex"
+  "c:/VSCode/ComputerScienceNotes/Year 2/Programming-paradigms/Programming-paradigms.tex" 1796377495 146769 c0150e8c4e1e1507bdcc63932b0286f2 ""
   "images/Compilatore.png" 1794300076 196306 f15753767947d9adaeeed9665edb1ff0 ""
   "images/MiniCamlStructure.png" 1795169469 57090 36dd7b49b1833e55e45a3f5ffaf12a87 ""
   "images/ParserTree.png" 1794300664 77763 560df24e40c3d6eb8b858c7a39949f7b ""
+  "images/diamondProblem.png" 1796370796 13821 c4b4c4bc1a34178bc0dd6e8af5b3701e ""
+  "images/ereditarietaMultipla.png" 1796370384 16700 f627543044c155048d9c5f843c00b813 ""
+  "images/interfacceDispatchVector.png" 1796372361 56348 f8e569da600d429d461f1d822d6cef47 ""
   "images/interprete.png" 1794222635 80346 b2cd3c3456e9a966b3309c0f483cf17e ""
   "images/macchinaAstratta.png" 1795169591 21172 5ba98b6c5b8541bf8e2680a0787fe5d6 ""
+  "images/programmiSafe.png" 1796376718 92726 4021d7e9da50081c9e65e7f888cc4ea6 ""
   (generated)
   "Programming-paradigms.aux"
   "Programming-paradigms.log"
