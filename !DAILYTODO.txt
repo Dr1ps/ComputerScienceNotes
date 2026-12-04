@@ -6,13 +6,17 @@
 Aggiungere tutti i tipi di OCaml (sezione)
 Aggiungere codice delle funzioni di eval dell'interprete in MiniCaml
 Controllare che la sezione MiniCaml abbia tutto (regole e tipi)
+Java Generics e collection
+Garbage collection
+Finire rust
+Vari esercizi (minicaml)
 
 ## AESO ##
 
 - add tester code to Verilog test, monitor (do better)
 FOR CODE REFERENCE CHECK SLIDES ON TEAMS (VERILOG) 
 (download or redo)
-Pagine quaderno e relative slide
+Pagine quaderno e relative slide (Da CU fino a ottimizzazione codice)
 
 ## OPERATIONAL RESEARCH ##
 
@@ -20,4 +24,8 @@ Tutto da grafi e reti di flusso
 come svolgere esercizi
 
 ## LABORATORY 2 ##
-POSIX - fino a dove si è arrivato (da write)
+Liste concatenate (probabile c'è, ma controlla)
+POSIX - fino a dove si è arrivato (da write), mancano dei metodi e anche gli stream standard
+Appunti da foto prese in classe sulle liste
+CONTROLLARE ANCHE "in" che è un parametro di tipo file* (paragrafo perso? tipi di parametri strani?)
+

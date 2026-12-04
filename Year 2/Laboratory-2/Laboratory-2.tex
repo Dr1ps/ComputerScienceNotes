@@ -428,7 +428,8 @@ Questi flussi possono essere reindirizzati altrove dal terminale.
 Il linguaggio \textbf{C} è un linguaggio compilato, pertanto, prima di eseguire un file bisogna convertirlo in binario.\\
 C è un linguaggio \textbf{strongly typed}, c'è un forte controllo dei tipi.\\
 Necessita ";" (semicolon) alla fine di ogni istruzione.\\
-Esistono diversi standard C: C89, C95, C99, C11, C17, C23.
+Esistono diversi standard C: C89, C95, C99, C11, C17, C23, noi andremo a vedere particolarmente \textbf{C11}.\\
+Il linguaggio C utilizza sempre un passaggio di parametri \textbf{per valore}, non per riferimento.
 \subsection{Struttura generica}
 Un programma C solitamente è composto da questi elementi in questo ordine:
 \begin{enumerate}
@@ -1078,11 +1079,11 @@ Normalmente, il debug si ferma alla prima istruzione eseguibile, ma possiamo mod
 C non ha un tipo specifico per realizzare liste, ci appoggiamo quindi all'utilizzo di \textbf{struct} e \textbf{puntatori}:
 \begin{lstlisting}[language=C]
     /*Definizione nodo*/
-    typedef struct n {
+    struct Node {
         int val;
         /*Variabile di tipo puntatore a struct n*/
         struct Node * next;
-    } Node;
+    };
     Node* head = NULL; /*Lista vuota*/
     
     Node elem;
@@ -1108,6 +1109,47 @@ C non ha un tipo specifico per realizzare liste, ci appoggiamo quindi all'utiliz
         printf("%d ", l->val);
         l = l -> next;
     }
+\end{lstlisting}
+Questo però è inefficiente, utilizziamo un istanza singola:
+\begin{lstlisting}[language=C]
+    struct List {
+        struct Nodo *head;
+        struct Nodo *tail;
+        /*Altri nodi di cui vogliamo tenere conto (max, min...)*/
+        ...
+        size_t size;
+    }
+    /*Istanziamento della lista*/
+    List list;
+
+    /*Inserimento in testa*/
+    Node *push_front(Node *head, int value) {
+        /*Allocazione dinamica di un oggetto Node vuoto*/
+        Node *node = malloc(sizeof *node);
+        /*Se fallisce, ritorna la lista invariata*/
+        if (node == NULL) return head;
+        /*Il valore del nuovo nodo assume il valore parametrico*/
+        node -> value = value;
+        /*Il nuovo nodo riferisce la testa*/
+        node -> next = head;
+        /*Si ritorna la nuova testa*/
+        return node;
+    }
+
+    /*Chiamata del metodo di inserimento in testa (valore 5)*/
+    list.head = push_front(list.head, 5);
+
+    /*Visitare la lista (nodi con val > limit)*/
+    int count_greater(const Node *p, int limit) {
+        int count = 0;
+        while(p != NULL) {
+            if(p -> val > limit) ++count; /*Prima si fa count++ e poi si utilizza il valore*/
+            p = p -> next
+        }
+        return count;
+    }
+
+
 \end{lstlisting}
 \subsection{Gestione dei file}
 I file permettono di riutilizzare dati in una successiva esecuzione.\\
