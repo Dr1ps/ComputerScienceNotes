@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.3.16)  5 DEC 2026 16:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.3.16)  5 DEC 2026 20:14
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1359,28 +1359,23 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.50}) ha
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.1774 \end{figure}
-                    <./images/CUciclosingolo.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 1775--1776
-
- []
-
-[59
+                    <./images/CUciclosingolo.png>] [59
 pdfTeX warning (ext4): destination with the same identifier (name{figure.51}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1778 \section
+l.1793 \section
                {Altro}
 pdfTeX warning (ext4): destination with the same identifier (name{figure.52}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1778 \section
+l.1793 \section
                {Altro} <./images/tabellaVeritaDecoderPrincipale.png> <./images/tabellaVeritaDecoderALU.png (PNG copy)>] [60
 
 ]
 <images/esercizio1rete.png, id=1147, 885.3075pt x 424.58624pt>
 File: images/esercizio1rete.png Graphic file (type png)
 <use images/esercizio1rete.png>
-Package pdftex.def Info: images/esercizio1rete.png  used on input line 1788.
+Package pdftex.def Info: images/esercizio1rete.png  used on input line 1803.
 (pdftex.def)             Requested size: 341.43307pt x 163.74803pt.
  [61
 
@@ -1388,20 +1383,20 @@ Package pdftex.def Info: images/esercizio1rete.png  used on input line 1788.
 pdfTeX warning (ext4): destination with the same identifier (name{figure.53}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1831 \]
+l.1846 \]
           <./images/esercizio1rete.png>]
 <images/timer.png, id=1157, 228.855pt x 365.365pt>
 File: images/timer.png Graphic file (type png)
 <use images/timer.png>
-Package pdftex.def Info: images/timer.png  used on input line 1837.
+Package pdftex.def Info: images/timer.png  used on input line 1852.
 (pdftex.def)             Requested size: 113.81102pt x 181.69527pt.
  [62
 pdfTeX warning (ext4): destination with the same identifier (name{figure.54}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1873 \]
+l.1888 \]
           <./images/timer.png>] [63]
-Underfull \hbox (badness 10000) in paragraph at lines 1928--1930
+Underfull \hbox (badness 10000) in paragraph at lines 1943--1945
 
  []
 
@@ -1426,7 +1421,7 @@ Here is how much of TeX's memory you used:
  1141 hyphenation exceptions out of 8191
  99i,12n,118p,866b,2030s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Perna\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on Architecture-and-operative-systems.pdf (64 pages, 4236149 bytes).
+Output written on Architecture-and-operative-systems.pdf (64 pages, 4237037 bytes).
 PDF statistics:
  1316 PDF objects out of 1440 (max. 8388607)
  464 named destinations out of 1000 (max. 500000)

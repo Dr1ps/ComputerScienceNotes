@@ -1773,7 +1773,22 @@ Il Decoder stesso è composto da:
     \label{fig:VTDA}
 \end{figure}
 Il Decoder invia i dati di controllo MemtoReg, ALUSrc, ImmSrc e RegSrc direttamente al percorso dati, mentre RegW e MemW devono passare alla Logica Condizionale, prima di diventare MemWrite e RegWrite.\\
-
+Il Decoder Principale genera anche:
+\begin{itemize}
+    \item \textbf{Branch:} usato per indicare se l'istruzione è B
+    \item \textbf{ALUOp:} usato per indicare se l'istruzione è di elaborazione dati
+\end{itemize}
+Il Decoder dell'ALU genera ALUControl che decide quale operazione va usata nell'ALU (ADD, SUB, AND od ORR) e attiva FlagW per aggiornare i flag di stato (parola di stato) se il bit S è "1".\\
+Siccome le operazioni ADD e SUB aggiornano tutti i flag ma AND e ORR solo i flag N e Z, allora servono 2 bit per FlagW:
+\begin{itemize}
+    \item FlagW$_1$ che indica se aggiornare N e Z
+    \item FlagW$_0$ che indica se aggiornare C e V
+\end{itemize}
+La Logica del PC controlla se l'istruzione è una scrittura di R15 o un salto, che implicano un aggiornamento del PC, ecco l'espressione:
+\[
+PC = ((R_d == 15) \&\& RegW) | Branch 
+\]
+PCS può essere quindi forzato a 0 della Logica Condizionale prima di essere inviato al percorso dati come PCSrc.
 
 \section{Altro}
 \paragraph{Rete combinatoria:} il comportamento dipende solo dagli ingressi attuali.
