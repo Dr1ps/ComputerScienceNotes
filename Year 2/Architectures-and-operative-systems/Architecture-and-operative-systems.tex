@@ -1737,6 +1737,43 @@ Vediamo lo schema completo aggiungendo anche il modulo che genera tutti i segnal
     \caption{Processore a ciclo singolo completo}
     \label{fig:cpuBase}
 \end{figure}
+\subsubsection{Control Unit}
+Il compito della Control Unit è quello di generare i segnali di controllo e decidere se svolgere le operazioni condizionali.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/CUciclosingolo.png}
+    \caption{Control Unit a ciclo singolo}
+    \label{fig:CUBase}
+\end{figure}
+La Control Unit (unità di controllo) genera i segnali di controllo sulla base dei campi:
+\begin{itemize}
+    \item $R_d$
+    \item op
+    \item cond
+    \item funct
+    \item AluFlags
+\end{itemize}
+Questo componente è diviso in due parti principali: il \textbf{Decoder} e la \textbf{Logica Condizionale}.\\
+Il Decoder stesso è composto da:
+\begin{itemize}
+    \item \textbf{Decoder principale:} genera la maggior parte dei segnali di controllo
+    \item \textbf{Decoder dell'ALU:} utilizza funct per determinare l'operazione aritmetica
+    \item \textbf{Logica del PC:} decide se il PC deve essere modificato per un'istruzione di salto o una scrittura in R15
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/tabellaVeritaDecoderPrincipale.png}
+    \caption{Tabella di verità Decoder Principale}
+    \label{fig:VTDP}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/tabellaVeritaDecoderALU.png}
+    \caption{Tabella di verità Decoder dell'ALU}
+    \label{fig:VTDA}
+\end{figure}
+Il Decoder invia i dati di controllo MemtoReg, ALUSrc, ImmSrc e RegSrc direttamente al percorso dati, mentre RegW e MemW devono passare alla Logica Condizionale, prima di diventare MemWrite e RegWrite.\\
+
 
 \section{Altro}
 \paragraph{Rete combinatoria:} il comportamento dipende solo dagli ingressi attuali.

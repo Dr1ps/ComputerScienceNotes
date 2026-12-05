@@ -1,9 +1,9 @@
 # Fdb version 4
-["pdflatex"] 1796261147.49776 "c:/Users/Perna/OneDrive/Documenti/Desktop/VSCode/ComputerScienceNotes/Year 2/Architectures-and-operative-systems/Architecture-and-operative-systems.tex" "Architecture-and-operative-systems.pdf" "Architecture-and-operative-systems" 1796261153.72586 0
-  "Architecture-and-operative-systems.aux" 1796261153 25801 96494b8ac92398411312ce83ec6b5e43 "pdflatex"
-  "Architecture-and-operative-systems.out" 1796261153 13241 ec8c6d42ef301c42a68236ae00e0f865 "pdflatex"
-  "Architecture-and-operative-systems.tex" 1796261139 81069 ff36d77679bde91bc114ed87c3671e82 ""
-  "Architecture-and-operative-systems.toc" 1796261153 9241 1c6b1e83832205d63a48565104a37aa6 "pdflatex"
+["pdflatex"] 1796483972.96689 "c:/Users/Perna/OneDrive/Documenti/Desktop/VSCode/ComputerScienceNotes/Year 2/Architectures-and-operative-systems/Architecture-and-operative-systems.tex" "Architecture-and-operative-systems.pdf" "Architecture-and-operative-systems" 1796483980.3498 0
+  "Architecture-and-operative-systems.aux" 1796483979 26612 f680714a2604912b7a2454b754813d81 "pdflatex"
+  "Architecture-and-operative-systems.out" 1796483979 13374 2b5c5d87605473410a2af76489c97c1c "pdflatex"
+  "Architecture-and-operative-systems.tex" 1796483962 82722 f523b0c0fe7bf9689e0a5c6b64d925a3 ""
+  "Architecture-and-operative-systems.toc" 1796483979 9332 74f05901ed47dbde4e4d764d76ad304b "pdflatex"
   "C:/Users/Perna/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1792436047 80909 eab91d9745dd2edfd62a31d53cd5fe15 ""
   "C:/Users/Perna/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk" 1773676418 14064 0755e81df0a3f44f7f1535cca21b2c26 ""
   "C:/Users/Perna/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1773675697 13333849 f127fb83bdd447a9c976cfbfaa462a32 ""
@@ -205,7 +205,8 @@
   "C:/Users/Perna/AppData/Local/Programs/MiKTeX/tex/latex/titling/titling.sty" 1252048308 7358 95ac619994bd30d405a74f3eca431c84 ""
   "C:/Users/Perna/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/Perna/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "c:/Users/Perna/OneDrive/Documenti/Desktop/VSCode/ComputerScienceNotes/Year 2/Architectures-and-operative-systems/Architecture-and-operative-systems.tex" 1796261139 81069 ff36d77679bde91bc114ed87c3671e82 ""
+  "c:/Users/Perna/OneDrive/Documenti/Desktop/VSCode/ComputerScienceNotes/Year 2/Architectures-and-operative-systems/Architecture-and-operative-systems.tex" 1796483962 82722 f523b0c0fe7bf9689e0a5c6b64d925a3 ""
+  "images/CUciclosingolo.png" 1796482523 70820 f39016c539131cfc535020ac49a07f04 ""
   "images/CircuitoSR.png" 1792164034 8707 6ece15150812faf03ae34a57144f4b45 ""
   "images/DLatch.png" 1792164034 1119 1310d7a2b190c826f8d0366e87b2a79b ""
   "images/Demultiplexer.png" 1792164034 4705 c5353a4e1acc41606c2bc1e2acf84de5 ""
@@ -255,6 +256,8 @@
   "images/registerfile.png" 1792587655 24843 13e32cf443b92c83a82f06ad2dcd757a ""
   "images/rm.png" 1796260211 32649 df6ab03a12076893fab8d10d43a7ddac ""
   "images/sommatore.png" 1792164034 12330 4e45ba1681b8c6699bbf10e1f598ef60 ""
+  "images/tabellaVeritaDecoderALU.png" 1796483454 18505 fd1d9e4881d9fd0384265d8969bba466 ""
+  "images/tabellaVeritaDecoderPrincipale.png" 1796483307 15838 bb3fb5c1109404be931daf4ba44cb384 ""
   "images/timer.png" 1792164034 3329 9cec4ad9212508555de61f21c82a4309 ""
   "images/writeback.png" 1795988919 39668 31937cbce15a800eef6ac202acf3dea2 ""
   (generated)
