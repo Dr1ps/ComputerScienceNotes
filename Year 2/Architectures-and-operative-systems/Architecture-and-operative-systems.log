@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.3.16)  5 DEC 2026 20:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.3.16)  6 DEC 2026 21:46
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -678,7 +678,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 123--125
 [9
 
 ] [10]
-<images/logicalCircuit.png, id=546, 1541.76pt x 1027.84pt>
+<images/logicalCircuit.png, id=551, 1541.76pt x 1027.84pt>
 File: images/logicalCircuit.png Graphic file (type png)
 <use images/logicalCircuit.png>
 Package pdftex.def Info: images/logicalCircuit.png  used on input line 234.
@@ -699,7 +699,7 @@ File: omscmr.fd 2024/11/19 v2.5n Standard LaTeX font definitions
 )
 LaTeX Font Info:    Font shape `OMS/cmr/m/n' in size <12> not available
 (Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 287.
-<images/evenOdd.png, id=564, 1541.76pt x 1027.84pt>
+<images/evenOdd.png, id=569, 1541.76pt x 1027.84pt>
 File: images/evenOdd.png Graphic file (type png)
 <use images/evenOdd.png>
 Package pdftex.def Info: images/evenOdd.png  used on input line 296.
@@ -744,7 +744,7 @@ Overfull \hbox (122.85489pt too wide) in paragraph at lines 444--445
  []
 
 [17]
-<images/sommatore.png, id=645, 896.34875pt x 128.48pt>
+<images/sommatore.png, id=650, 896.34875pt x 128.48pt>
 File: images/sommatore.png Graphic file (type png)
 <use images/sommatore.png>
 Package pdftex.def Info: images/sommatore.png  used on input line 473.
@@ -767,22 +767,22 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has 
                                                   \__shipout_drop_firstpage_...
 l.516 \paragraph{Tempo d'esecuzione:}
                                       $\Delta t$ (1 solo AND per ogni output) <./images/sommatore.png>]
-<images/Not.png, id=655, 362.35374pt x 38.1425pt>
+<images/Not.png, id=660, 362.35374pt x 38.1425pt>
 File: images/Not.png Graphic file (type png)
 <use images/Not.png>
 Package pdftex.def Info: images/Not.png  used on input line 524.
 (pdftex.def)             Requested size: 227.62206pt x 23.96063pt.
-<images/and.png, id=656, 362.35374pt x 118.4425pt>
+<images/and.png, id=661, 362.35374pt x 118.4425pt>
 File: images/and.png Graphic file (type png)
 <use images/and.png>
 Package pdftex.def Info: images/and.png  used on input line 531.
 (pdftex.def)             Requested size: 227.62206pt x 74.40408pt.
-<images/NAnd.png, id=657, 362.35374pt x 118.4425pt>
+<images/NAnd.png, id=662, 362.35374pt x 118.4425pt>
 File: images/NAnd.png Graphic file (type png)
 <use images/NAnd.png>
 Package pdftex.def Info: images/NAnd.png  used on input line 538.
 (pdftex.def)             Requested size: 227.62206pt x 74.40408pt.
-<images/Or.png, id=658, 362.35374pt x 118.4425pt>
+<images/Or.png, id=663, 362.35374pt x 118.4425pt>
 File: images/Or.png Graphic file (type png)
 <use images/Or.png>
 Package pdftex.def Info: images/Or.png  used on input line 545.
@@ -803,17 +803,17 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) has
                                                   \__shipout_drop_firstpage_...
 l.549     \item M
                  odulo NOR <./images/Not.png> <./images/and.png> <./images/NAnd.png>]
-<images/NOr.png, id=670, 362.35374pt x 118.4425pt>
+<images/NOr.png, id=675, 362.35374pt x 118.4425pt>
 File: images/NOr.png Graphic file (type png)
 <use images/NOr.png>
 Package pdftex.def Info: images/NOr.png  used on input line 552.
 (pdftex.def)             Requested size: 227.62206pt x 74.40408pt.
-<images/XOr.png, id=671, 362.35374pt x 118.4425pt>
+<images/XOr.png, id=676, 362.35374pt x 118.4425pt>
 File: images/XOr.png Graphic file (type png)
 <use images/XOr.png>
 Package pdftex.def Info: images/XOr.png  used on input line 559.
 (pdftex.def)             Requested size: 227.62206pt x 74.40408pt.
-<images/XNOr.png, id=672, 362.35374pt x 118.4425pt>
+<images/XNOr.png, id=677, 362.35374pt x 118.4425pt>
 File: images/XNOr.png Graphic file (type png)
 <use images/XNOr.png>
 Package pdftex.def Info: images/XNOr.png  used on input line 566.
@@ -839,17 +839,17 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.10}) ha
                                                   \__shipout_drop_firstpage_...
 l.579     \item H
                  a 1 riporto iniziale (anche nullo) <./images/Or.png> <./images/NOr.png> <./images/XOr.png> <./images/XNOr.png>]
-<images/FullAdder.png, id=685, 896.34875pt x 119.44624pt>
+<images/FullAdder.png, id=690, 896.34875pt x 119.44624pt>
 File: images/FullAdder.png Graphic file (type png)
 <use images/FullAdder.png>
 Package pdftex.def Info: images/FullAdder.png  used on input line 583.
 (pdftex.def)             Requested size: 341.43307pt x 45.49756pt.
-<images/FullAdderC2.png, id=686, 604.2575pt x 119.44624pt>
+<images/FullAdderC2.png, id=691, 604.2575pt x 119.44624pt>
 File: images/FullAdderC2.png Graphic file (type png)
 <use images/FullAdderC2.png>
 Package pdftex.def Info: images/FullAdderC2.png  used on input line 635.
 (pdftex.def)             Requested size: 227.62206pt x 44.99452pt.
-<images/Multiplexer.png, id=687, 434.62375pt x 178.6675pt>
+<images/Multiplexer.png, id=692, 434.62375pt x 178.6675pt>
 File: images/Multiplexer.png Graphic file (type png)
 <use images/Multiplexer.png>
 Package pdftex.def Info: images/Multiplexer.png  used on input line 644.
@@ -870,7 +870,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.12}) ha
                                                   \__shipout_drop_firstpage_...
 l.647     \end{figure}
                        <./images/FullAdder.png> <./images/FullAdderC2.png>]
-<images/Demultiplexer.png, id=697, 420.57124pt x 158.5925pt>
+<images/Demultiplexer.png, id=702, 420.57124pt x 158.5925pt>
 File: images/Demultiplexer.png Graphic file (type png)
 <use images/Demultiplexer.png>
 Package pdftex.def Info: images/Demultiplexer.png  used on input line 680.
@@ -901,12 +901,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.4}) has 
                                                   \__shipout_drop_firstpage_...
 l.711 \section
               {Memoria} <./images/Demultiplexer.png>]
-<images/register.png, id=712, 72.27pt x 90.3375pt>
+<images/register.png, id=717, 72.27pt x 90.3375pt>
 File: images/register.png Graphic file (type png)
 <use images/register.png>
 Package pdftex.def Info: images/register.png  used on input line 729.
 (pdftex.def)             Requested size: 113.81102pt x 142.27126pt.
-<images/SRLatch.png, id=713, 72.27pt x 70.2625pt>
+<images/SRLatch.png, id=718, 72.27pt x 70.2625pt>
 File: images/SRLatch.png Graphic file (type png)
 <use images/SRLatch.png>
 Package pdftex.def Info: images/SRLatch.png  used on input line 750.
@@ -919,12 +919,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.15}) ha
                                                   \__shipout_drop_firstpage_...
 l.754 P
        er realizzare questa cosa bisogna: <./images/register.png>]
-<images/CircuitoSR.png, id=720, 739.76375pt x 248.93pt>
+<images/CircuitoSR.png, id=725, 739.76375pt x 248.93pt>
 File: images/CircuitoSR.png Graphic file (type png)
 <use images/CircuitoSR.png>
 Package pdftex.def Info: images/CircuitoSR.png  used on input line 761.
 (pdftex.def)             Requested size: 227.62206pt x 76.59393pt.
-<images/internalDlatch.png, id=721, 605.26125pt x 218.8175pt>
+<images/internalDlatch.png, id=726, 605.26125pt x 218.8175pt>
 File: images/internalDlatch.png Graphic file (type png)
 <use images/internalDlatch.png>
 Package pdftex.def Info: images/internalDlatch.png  used on input line 794.
@@ -945,17 +945,17 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.5}) has 
                                                   \__shipout_drop_firstpage_...
 l.798 D
        i solito però viene rappresentato in questo modo: <./images/SRLatch.png> <./images/CircuitoSR.png>]
-<images/DLatch.png, id=732, 72.27pt x 70.2625pt>
+<images/DLatch.png, id=737, 72.27pt x 70.2625pt>
 File: images/DLatch.png Graphic file (type png)
 <use images/DLatch.png>
 Package pdftex.def Info: images/DLatch.png  used on input line 801.
 (pdftex.def)             Requested size: 113.81102pt x 110.65541pt.
-<images/MasterSlaveD.png, id=733, 454.69875pt x 139.52126pt>
+<images/MasterSlaveD.png, id=738, 454.69875pt x 139.52126pt>
 File: images/MasterSlaveD.png Graphic file (type png)
 <use images/MasterSlaveD.png>
 Package pdftex.def Info: images/MasterSlaveD.png  used on input line 811.
 (pdftex.def)             Requested size: 227.62206pt x 69.8456pt.
-<images/WEFlipFlopD.png, id=734, 374.39874pt x 139.52126pt>
+<images/WEFlipFlopD.png, id=739, 374.39874pt x 139.52126pt>
 File: images/WEFlipFlopD.png Graphic file (type png)
 <use images/WEFlipFlopD.png>
 Package pdftex.def Info: images/WEFlipFlopD.png  used on input line 821.
@@ -976,7 +976,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.20}) ha
                                                   \__shipout_drop_firstpage_...
 l.825 
        <./images/internalDlatch.png> <./images/DLatch.png> <./images/MasterSlaveD.png>]
-<images/automa1.png, id=745, 1541.76pt x 1027.84pt>
+<images/automa1.png, id=750, 1541.76pt x 1027.84pt>
 File: images/automa1.png Graphic file (type png)
 <use images/automa1.png>
 Package pdftex.def Info: images/automa1.png  used on input line 856.
@@ -992,7 +992,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.22}) ha
                                                   \__shipout_drop_firstpage_...
 l.869 \]
          <./images/WEFlipFlopD.png> <./images/automa1.png (PNG copy)>]
-<images/circuitoDigitaleAutoma.png, id=753, 865.2325pt x 390.45876pt>
+<images/circuitoDigitaleAutoma.png, id=758, 865.2325pt x 390.45876pt>
 File: images/circuitoDigitaleAutoma.png Graphic file (type png)
 <use images/circuitoDigitaleAutoma.png>
 Package pdftex.def Info: images/circuitoDigitaleAutoma.png  used on input line 888.
@@ -1003,12 +1003,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.23}) ha
                                                   \__shipout_drop_firstpage_...
 l.911 \begin{itemize}
                       <./images/circuitoDigitaleAutoma.png>]
-<images/registerfile.png, id=766, 771.88374pt x 424.58624pt>
+<images/registerfile.png, id=771, 771.88374pt x 424.58624pt>
 File: images/registerfile.png Graphic file (type png)
 <use images/registerfile.png>
 Package pdftex.def Info: images/registerfile.png  used on input line 933.
 (pdftex.def)             Requested size: 341.43307pt x 187.80975pt.
-<images/ramDinamica.png, id=767, 533.995pt x 565.11125pt>
+<images/ramDinamica.png, id=772, 533.995pt x 565.11125pt>
 File: images/ramDinamica.png Graphic file (type png)
 <use images/ramDinamica.png>
 Package pdftex.def Info: images/ramDinamica.png  used on input line 947.
@@ -1024,7 +1024,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.24}) ha
                                                   \__shipout_drop_firstpage_...
 l.950 \end{figure}
                    <./images/registerfile.png>]
-<images/RAMStatica.png, id=774, 533.995pt x 565.11125pt>
+<images/RAMStatica.png, id=779, 533.995pt x 565.11125pt>
 File: images/RAMStatica.png Graphic file (type png)
 <use images/RAMStatica.png>
 Package pdftex.def Info: images/RAMStatica.png  used on input line 964.
@@ -1040,12 +1040,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.26}) ha
                                                   \__shipout_drop_firstpage_...
 l.980     \item W
                  E in input. <./images/RAMStatica.png>]
-<images/memass.png, id=788, 777.90625pt x 519.9425pt>
+<images/memass.png, id=793, 777.90625pt x 519.9425pt>
 File: images/memass.png Graphic file (type png)
 <use images/memass.png>
 Package pdftex.def Info: images/memass.png  used on input line 988.
 (pdftex.def)             Requested size: 341.43307pt x 228.21211pt.
-<images/memMod.png, id=789, 486.81876pt x 399.4925pt>
+<images/memMod.png, id=794, 486.81876pt x 399.4925pt>
 File: images/memMod.png Graphic file (type png)
 <use images/memMod.png>
 Package pdftex.def Info: images/memMod.png  used on input line 1002.
@@ -1056,7 +1056,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.27}) ha
                                                   \__shipout_drop_firstpage_...
 l.1006 L
         'indirizzo come sappiamo sceglie un indirizzo fra molti da utilizzar... <./images/memass.png>]
-<images/frammentata.png, id=796, 531.9875pt x 519.9425pt>
+<images/frammentata.png, id=801, 531.9875pt x 519.9425pt>
 File: images/frammentata.png Graphic file (type png)
 <use images/frammentata.png>
 Package pdftex.def Info: images/frammentata.png  used on input line 1018.
@@ -1067,7 +1067,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.28}) ha
                                                   \__shipout_drop_firstpage_...
 l.1022 ...subsection{Organizzazione interlacciata}
                                                    <./images/memMod.png>]
-<images/interlacciata.png, id=803, 592.2125pt x 519.9425pt>
+<images/interlacciata.png, id=808, 592.2125pt x 519.9425pt>
 File: images/interlacciata.png Graphic file (type png)
 <use images/interlacciata.png>
 Package pdftex.def Info: images/interlacciata.png  used on input line 1027.
@@ -1085,7 +1085,7 @@ l.1032 \section
                {Assembler} <./images/frammentata.png> <./images/interlacciata.png>] [35
 
 ]
-<images/assembler.png, id=816, 717.68124pt x 409.53pt>
+<images/assembler.png, id=821, 717.68124pt x 409.53pt>
 File: images/assembler.png Graphic file (type png)
 <use images/assembler.png>
 Package pdftex.def Info: images/assembler.png  used on input line 1095.
@@ -1105,7 +1105,7 @@ Overfull \hbox (52.35501pt too wide) in paragraph at lines 1296--1297
 [][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][] 
  []
 
-<images/mnemonics.png, id=921, 492.84125pt x 408.52625pt>
+<images/mnemonics.png, id=926, 492.84125pt x 408.52625pt>
 File: images/mnemonics.png Graphic file (type png)
 <use images/mnemonics.png>
 Package pdftex.def Info: images/mnemonics.png  used on input line 1320.
@@ -1135,7 +1135,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1447--1448
 
  []
 
-<images/istruzioneOperativa.png, id=1017, 1092.08pt x 510.90875pt>
+<images/istruzioneOperativa.png, id=1022, 1092.08pt x 510.90875pt>
 File: images/istruzioneOperativa.png Graphic file (type png)
 <use images/istruzioneOperativa.png>
 Package pdftex.def Info: images/istruzioneOperativa.png  used on input line 1451.
@@ -1146,12 +1146,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.33}) ha
                                                   \__shipout_drop_firstpage_...
 l.1474         \item \textbf
                             {Rot:} valore intero (moltiplicato per 2) di qua... <./images/istruzioneOperativa.png>]
-<images/IstruzioneDiMemoria.png, id=1029, 636.3775pt x 52.195pt>
+<images/IstruzioneDiMemoria.png, id=1034, 636.3775pt x 52.195pt>
 File: images/IstruzioneDiMemoria.png Graphic file (type png)
 <use images/IstruzioneDiMemoria.png>
 Package pdftex.def Info: images/IstruzioneDiMemoria.png  used on input line 1485.
 (pdftex.def)             Requested size: 386.96027pt x 31.73775pt.
-<images/IstruzioneDiSalto.png, id=1030, 318.18875pt x 52.195pt>
+<images/IstruzioneDiSalto.png, id=1035, 318.18875pt x 52.195pt>
 File: images/IstruzioneDiSalto.png Graphic file (type png)
 <use images/IstruzioneDiSalto.png>
 Package pdftex.def Info: images/IstruzioneDiSalto.png  used on input line 1515.
@@ -1167,7 +1167,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.35}) ha
                                                   \__shipout_drop_firstpage_...
 l.1548 \section
                {Parallelismo} <./images/IstruzioneDiSalto.png>]
-<images/parallelismoSpaziale.png, id=1043, 387.4475pt x 207.77625pt>
+<images/parallelismoSpaziale.png, id=1048, 387.4475pt x 207.77625pt>
 File: images/parallelismoSpaziale.png Graphic file (type png)
 <use images/parallelismoSpaziale.png>
 Package pdftex.def Info: images/parallelismoSpaziale.png  used on input line 1565.
@@ -1180,7 +1180,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.36}) ha
                                                   \__shipout_drop_firstpage_...
 l.1576 \paragraph{Esempio:}
                             si devono cuocere delle torte con un forno, ma s... <./images/parallelismoSpaziale.png>]
-<images/parallelismoTemporale.png, id=1050, 483.8075pt x 310.15875pt>
+<images/parallelismoTemporale.png, id=1055, 483.8075pt x 310.15875pt>
 File: images/parallelismoTemporale.png Graphic file (type png)
 <use images/parallelismoTemporale.png>
 Package pdftex.def Info: images/parallelismoTemporale.png  used on input line 1580.
@@ -1195,7 +1195,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1616--1617
 
  []
 
-<images/fetch1.png, id=1062, 191.21437pt x 120.45pt>
+<images/fetch1.png, id=1067, 191.21437pt x 120.45pt>
 File: images/fetch1.png Graphic file (type png)
 <use images/fetch1.png>
 Package pdftex.def Info: images/fetch1.png  used on input line 1629.
@@ -1205,7 +1205,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1625--1632
 
  []
 
-<images/fetch2.png, id=1063, 381.67593pt x 158.84344pt>
+<images/fetch2.png, id=1068, 381.67593pt x 158.84344pt>
 File: images/fetch2.png Graphic file (type png)
 <use images/fetch2.png>
 Package pdftex.def Info: images/fetch2.png  used on input line 1638.
@@ -1218,12 +1218,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.38}) ha
                                                   \__shipout_drop_firstpage_...
 l.1642 I
         l campo \textbf{Src2} come sappiamo contiene la seconda sorgente del... <./images/fetch1.png>]
-<images/fetch3.png, id=1070, 395.22656pt x 194.22563pt>
+<images/fetch3.png, id=1075, 395.22656pt x 194.22563pt>
 File: images/fetch3.png Graphic file (type png)
 <use images/fetch3.png>
 Package pdftex.def Info: images/fetch3.png  used on input line 1645.
 (pdftex.def)             Requested size: 341.43307pt x 167.79242pt.
-<images/execute.png, id=1071, 587.19376pt x 209.28188pt>
+<images/execute.png, id=1076, 587.19376pt x 209.28188pt>
 File: images/execute.png Graphic file (type png)
 <use images/execute.png>
 Package pdftex.def Info: images/execute.png  used on input line 1655.
@@ -1239,12 +1239,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.40}) ha
                                                   \__shipout_drop_firstpage_...
 l.1659 A
         desso andiamo a collegare un dato letto dalla memoria dati chiamato ... <./images/fetch2.png> <./images/fetch3.png>]
-<images/writeback.png, id=1080, 617.30624pt x 208.52907pt>
+<images/writeback.png, id=1085, 617.30624pt x 208.52907pt>
 File: images/writeback.png Graphic file (type png)
 <use images/writeback.png>
 Package pdftex.def Info: images/writeback.png  used on input line 1666.
 (pdftex.def)             Requested size: 455.24411pt x 153.78725pt.
-<images/PCupdate.png, id=1081, 630.10406pt x 185.94469pt>
+<images/PCupdate.png, id=1086, 630.10406pt x 185.94469pt>
 File: images/PCupdate.png Graphic file (type png)
 <use images/PCupdate.png>
 Package pdftex.def Info: images/PCupdate.png  used on input line 1674.
@@ -1260,12 +1260,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.42}) ha
                                                   \__shipout_drop_firstpage_...
 l.1678 Q
         uando restituiamo il valore di R15 (PC) nell'architettura ARM si ott... <./images/execute.png> <./images/writeback.png>]
-<images/PCplus8.png, id=1090, 627.84563pt x 204.765pt>
+<images/PCplus8.png, id=1095, 627.84563pt x 204.765pt>
 File: images/PCplus8.png Graphic file (type png)
 <use images/PCplus8.png>
 Package pdftex.def Info: images/PCplus8.png  used on input line 1684.
 (pdftex.def)             Requested size: 455.24411pt x 148.47112pt.
-<images/aggiuntaSTR.png, id=1091, 613.54219pt x 201.00093pt>
+<images/aggiuntaSTR.png, id=1096, 613.54219pt x 201.00093pt>
 File: images/aggiuntaSTR.png Graphic file (type png)
 <use images/aggiuntaSTR.png>
 Package pdftex.def Info: images/aggiuntaSTR.png  used on input line 1696.
@@ -1286,12 +1286,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.44}) ha
                                                   \__shipout_drop_firstpage_...
 l.1700 A
         desso modificheremo l'architettura in modo che possa eseguire le ope... <./images/PCupdate.png> <./images/PCplus8.png>]
-<images/aggiuntaOperative.png, id=1100, 417.81094pt x 134.00063pt>
+<images/aggiuntaOperative.png, id=1105, 417.81094pt x 134.00063pt>
 File: images/aggiuntaOperative.png Graphic file (type png)
 <use images/aggiuntaOperative.png>
 Package pdftex.def Info: images/aggiuntaOperative.png  used on input line 1709.
 (pdftex.def)             Requested size: 455.24411pt x 146.01482pt.
-<images/rm.png, id=1101, 425.33907pt x 130.23656pt>
+<images/rm.png, id=1106, 425.33907pt x 130.23656pt>
 File: images/rm.png Graphic file (type png)
 <use images/rm.png>
 Package pdftex.def Info: images/rm.png  used on input line 1718.
@@ -1312,12 +1312,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.46}) ha
                                                   \__shipout_drop_firstpage_...
 l.1721 \end{figure}
                     <./images/aggiuntaSTR.png> <./images/aggiuntaOperative.png>]
-<images/gestioneSalti.png, id=1111, 420.06938pt x 135.50626pt>
+<images/gestioneSalti.png, id=1116, 420.06938pt x 135.50626pt>
 File: images/gestioneSalti.png Graphic file (type png)
 <use images/gestioneSalti.png>
 Package pdftex.def Info: images/gestioneSalti.png  used on input line 1728.
 (pdftex.def)             Requested size: 455.24411pt x 146.8532pt.
-<images/cpuBase.png, id=1112, 433.62pt x 229.60782pt>
+<images/cpuBase.png, id=1117, 433.62pt x 229.60782pt>
 File: images/cpuBase.png Graphic file (type png)
 <use images/cpuBase.png>
 Package pdftex.def Info: images/cpuBase.png  used on input line 1736.
@@ -1333,7 +1333,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.48}) ha
                                                   \__shipout_drop_firstpage_...
 l.1740 \subsubsection{Control Unit}
                                     <./images/rm.png> <./images/gestioneSalti.png>]
-<images/CUciclosingolo.png, id=1121, 403.5075pt x 353.06906pt>
+<images/CUciclosingolo.png, id=1126, 403.5075pt x 353.06906pt>
 File: images/CUciclosingolo.png Graphic file (type png)
 <use images/CUciclosingolo.png>
 Package pdftex.def Info: images/CUciclosingolo.png  used on input line 1744.
@@ -1344,12 +1344,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.49}) ha
                                                   \__shipout_drop_firstpage_...
 l.1748 L
         a Control Unit (unità di controllo) genera i segnali di controllo s... <./images/cpuBase.png>]
-<images/tabellaVeritaDecoderPrincipale.png, id=1128, 438.13687pt x 82.05656pt>
+<images/tabellaVeritaDecoderPrincipale.png, id=1133, 438.13687pt x 82.05656pt>
 File: images/tabellaVeritaDecoderPrincipale.png Graphic file (type png)
 <use images/tabellaVeritaDecoderPrincipale.png>
 Package pdftex.def Info: images/tabellaVeritaDecoderPrincipale.png  used on input line 1765.
 (pdftex.def)             Requested size: 341.43307pt x 63.94624pt.
-<images/tabellaVeritaDecoderALU.png, id=1129, 390.45876pt x 188.705pt>
+<images/tabellaVeritaDecoderALU.png, id=1134, 390.45876pt x 188.705pt>
 File: images/tabellaVeritaDecoderALU.png Graphic file (type png)
 <use images/tabellaVeritaDecoderALU.png>
 Package pdftex.def Info: images/tabellaVeritaDecoderALU.png  used on input line 1771.
@@ -1359,48 +1359,75 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.50}) ha
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.1774 \end{figure}
-                    <./images/CUciclosingolo.png>] [59
+                    <./images/CUciclosingolo.png>]
+<images/conditionCheck.png, id=1141, 766.865pt x 351.3125pt>
+File: images/conditionCheck.png Graphic file (type png)
+<use images/conditionCheck.png>
+Package pdftex.def Info: images/conditionCheck.png  used on input line 1798.
+(pdftex.def)             Requested size: 341.43307pt x 156.41666pt.
+ [59
 pdfTeX warning (ext4): destination with the same identifier (name{figure.51}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1793 \section
-               {Altro}
+l.1801 \end{figure}
+                   
 pdfTeX warning (ext4): destination with the same identifier (name{figure.52}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1793 \section
-               {Altro} <./images/tabellaVeritaDecoderPrincipale.png> <./images/tabellaVeritaDecoderALU.png (PNG copy)>] [60
+l.1801 \end{figure}
+                    <./images/tabellaVeritaDecoderPrincipale.png> <./images/tabellaVeritaDecoderALU.png (PNG copy)>]
+<images/noWriteinCU.png, id=1149, 415.5525pt x 365.86688pt>
+File: images/noWriteinCU.png Graphic file (type png)
+<use images/noWriteinCU.png>
+Package pdftex.def Info: images/noWriteinCU.png  used on input line 1806.
+(pdftex.def)             Requested size: 341.43307pt x 300.62129pt.
 
-]
-<images/esercizio1rete.png, id=1147, 885.3075pt x 424.58624pt>
-File: images/esercizio1rete.png Graphic file (type png)
-<use images/esercizio1rete.png>
-Package pdftex.def Info: images/esercizio1rete.png  used on input line 1803.
-(pdftex.def)             Requested size: 341.43307pt x 163.74803pt.
- [61
-
-
-pdfTeX warning (ext4): destination with the same identifier (name{figure.53}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.1846 \]
-          <./images/esercizio1rete.png>]
-<images/timer.png, id=1157, 228.855pt x 365.365pt>
-File: images/timer.png Graphic file (type png)
-<use images/timer.png>
-Package pdftex.def Info: images/timer.png  used on input line 1852.
-(pdftex.def)             Requested size: 113.81102pt x 181.69527pt.
- [62
-pdfTeX warning (ext4): destination with the same identifier (name{figure.54}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.1888 \]
-          <./images/timer.png>] [63]
-Underfull \hbox (badness 10000) in paragraph at lines 1943--1945
+Underfull \hbox (badness 10000) in paragraph at lines 1803--1809
 
  []
 
-[64] (Architecture-and-operative-systems.aux)
+[60
+pdfTeX warning (ext4): destination with the same identifier (name{figure.53}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.1810 L
+        'aggiunta di questo campo \textbf{NoWrite} <./images/conditionCheck.png>] [61
+pdfTeX warning (ext4): destination with the same identifier (name{figure.54}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.1812 \section
+               {Altro} <./images/noWriteinCU.png>] [62
+
+]
+<images/esercizio1rete.png, id=1167, 885.3075pt x 424.58624pt>
+File: images/esercizio1rete.png Graphic file (type png)
+<use images/esercizio1rete.png>
+Package pdftex.def Info: images/esercizio1rete.png  used on input line 1822.
+(pdftex.def)             Requested size: 341.43307pt x 163.74803pt.
+ [63
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{figure.55}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.1865 \]
+          <./images/esercizio1rete.png>]
+<images/timer.png, id=1176, 228.855pt x 365.365pt>
+File: images/timer.png Graphic file (type png)
+<use images/timer.png>
+Package pdftex.def Info: images/timer.png  used on input line 1871.
+(pdftex.def)             Requested size: 113.81102pt x 181.69527pt.
+ [64
+pdfTeX warning (ext4): destination with the same identifier (name{figure.56}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.1907 \]
+          <./images/timer.png>] [65]
+Underfull \hbox (badness 10000) in paragraph at lines 1962--1964
+
+ []
+
+[66] (Architecture-and-operative-systems.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1410,20 +1437,20 @@ L3 programming layer <2026-01-19>
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `Architecture-and-operative-systems.out' has not changed.
-(rerunfilecheck)             Checksum: 2B5C5D87605473410A2AF76489C97C1C;13374.
+(rerunfilecheck)             Checksum: 2E18EB421A8A44A6FD38CE721DA3416B;13692.
  ) 
 Here is how much of TeX's memory you used:
- 34020 strings out of 467867
- 778676 string characters out of 5418334
+ 34042 strings out of 467867
+ 779208 string characters out of 5418334
  1294894 words of memory out of 5000000
- 61940 multiletter control sequences out of 15000+600000
+ 61957 multiletter control sequences out of 15000+600000
  637466 words of font info for 78 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  99i,12n,118p,866b,2030s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Perna\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on Architecture-and-operative-systems.pdf (64 pages, 4237037 bytes).
+Output written on Architecture-and-operative-systems.pdf (66 pages, 4293832 bytes).
 PDF statistics:
- 1316 PDF objects out of 1440 (max. 8388607)
- 464 named destinations out of 1000 (max. 500000)
- 1051 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1337 PDF objects out of 1440 (max. 8388607)
+ 469 named destinations out of 1000 (max. 500000)
+ 1069 words of extra memory for PDF output out of 10000 (max. 10000000)
 

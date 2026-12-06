@@ -1788,7 +1788,26 @@ La Logica del PC controlla se l'istruzione è una scrittura di R15 o un salto, c
 \[
 PC = ((R_d == 15) \&\& RegW) | Branch 
 \]
-PCS può essere quindi forzato a 0 della Logica Condizionale prima di essere inviato al percorso dati come PCSrc.
+PCS può essere quindi forzato a 0 della Logica Condizionale prima di essere inviato al percorso dati come PCSrc.\\
+La Logica Condizionale determina se l'istruzione deve essere eseguita (CondEx) in base al campo cond dell'istruzione e alla parola di stato.\\
+Se l'istruzione non deve essere eseguita, le abilitazioni alla scrittura e PCSrc sono forzati a 0.\\
+La Logica Condizionale modifica anche alcuni o tutti i flag con i valori ALUFlags quando FlagW è attivtato dal Decoder dell'ALU e la condizione è soddisfatta (CondEX = 1).\\
+Per controllare la condizione viene utilizzato questo circuito:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/conditionCheck.png}
+    \caption{Condition Check}
+    \label{fig:conditionCheck}
+\end{figure}
+\subsubsection{Aggiunta del supporto per le ultime operazioni}
+Finora il processore supportava solo alcune funzioni base, ma adesso modificheremo la struttura per supportare anche altre funzioni, partiamo dalla funzione \textbf{CMP}.\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/noWriteinCU.png}
+    \caption{Aggiunta di NoWrite per supportare CMP}
+    \label{fig:noWrite}
+\end{figure}
+L'aggiunta di questo campo \textbf{NoWrite} 
 
 \section{Altro}
 \paragraph{Rete combinatoria:} il comportamento dipende solo dagli ingressi attuali.
