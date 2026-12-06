@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.3.16)  6 DEC 2026 21:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.3.16)  6 DEC 2026 22:42
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1379,10 +1379,10 @@ l.1801 \end{figure}
 <images/noWriteinCU.png, id=1149, 415.5525pt x 365.86688pt>
 File: images/noWriteinCU.png Graphic file (type png)
 <use images/noWriteinCU.png>
-Package pdftex.def Info: images/noWriteinCU.png  used on input line 1806.
+Package pdftex.def Info: images/noWriteinCU.png  used on input line 1807.
 (pdftex.def)             Requested size: 341.43307pt x 300.62129pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 1803--1809
+Underfull \hbox (badness 10000) in paragraph at lines 1804--1810
 
  []
 
@@ -1390,19 +1390,29 @@ Underfull \hbox (badness 10000) in paragraph at lines 1803--1809
 pdfTeX warning (ext4): destination with the same identifier (name{figure.53}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1810 L
-        'aggiunta di questo campo \textbf{NoWrite} <./images/conditionCheck.png>] [61
+l.1811 I
+        l percorso è gia in grado di effettuare la sottrazione tra i due re... <./images/conditionCheck.png>]
+Overfull \hbox (7.00507pt too wide) in paragraph at lines 1811--1813
+\OT1/cmr/m/n/12 L'aggiunta di questo campo \OT1/cmr/bx/n/12 NoWrite \OT1/cmr/m/n/12 per dis-abil-itare la scrit-tura di $\OML/cmm/m/it/12 R[]$ \OT1/cmr/m/n/12 du-rante l'esecuzione
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1811--1813
+
+ []
+
+[61
 pdfTeX warning (ext4): destination with the same identifier (name{figure.54}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1812 \section
+l.1814 \section
                {Altro} <./images/noWriteinCU.png>] [62
 
 ]
 <images/esercizio1rete.png, id=1167, 885.3075pt x 424.58624pt>
 File: images/esercizio1rete.png Graphic file (type png)
 <use images/esercizio1rete.png>
-Package pdftex.def Info: images/esercizio1rete.png  used on input line 1822.
+Package pdftex.def Info: images/esercizio1rete.png  used on input line 1824.
 (pdftex.def)             Requested size: 341.43307pt x 163.74803pt.
  [63
 
@@ -1410,20 +1420,20 @@ Package pdftex.def Info: images/esercizio1rete.png  used on input line 1822.
 pdfTeX warning (ext4): destination with the same identifier (name{figure.55}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1865 \]
+l.1867 \]
           <./images/esercizio1rete.png>]
 <images/timer.png, id=1176, 228.855pt x 365.365pt>
 File: images/timer.png Graphic file (type png)
 <use images/timer.png>
-Package pdftex.def Info: images/timer.png  used on input line 1871.
+Package pdftex.def Info: images/timer.png  used on input line 1873.
 (pdftex.def)             Requested size: 113.81102pt x 181.69527pt.
  [64
 pdfTeX warning (ext4): destination with the same identifier (name{figure.56}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1907 \]
+l.1909 \]
           <./images/timer.png>] [65]
-Underfull \hbox (badness 10000) in paragraph at lines 1962--1964
+Underfull \hbox (badness 10000) in paragraph at lines 1964--1966
 
  []
 
@@ -1448,7 +1458,7 @@ Here is how much of TeX's memory you used:
  1141 hyphenation exceptions out of 8191
  99i,12n,118p,866b,2030s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Perna\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on Architecture-and-operative-systems.pdf (66 pages, 4293832 bytes).
+Output written on Architecture-and-operative-systems.pdf (66 pages, 4294242 bytes).
 PDF statistics:
  1337 PDF objects out of 1440 (max. 8388607)
  469 named destinations out of 1000 (max. 500000)

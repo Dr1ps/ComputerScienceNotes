@@ -1799,6 +1799,7 @@ Per controllare la condizione viene utilizzato questo circuito:
     \caption{Condition Check}
     \label{fig:conditionCheck}
 \end{figure}
+Ogni condizione da controllare ha la sua formula da controllare, il campo "cond" fa da selettore per indicare quale condizione è necessaria.
 \subsubsection{Aggiunta del supporto per le ultime operazioni}
 Finora il processore supportava solo alcune funzioni base, ma adesso modificheremo la struttura per supportare anche altre funzioni, partiamo dalla funzione \textbf{CMP}.\\
 \begin{figure}[H]
@@ -1807,7 +1808,8 @@ Finora il processore supportava solo alcune funzioni base, ma adesso modifichere
     \caption{Aggiunta di NoWrite per supportare CMP}
     \label{fig:noWrite}
 \end{figure}
-L'aggiunta di questo campo \textbf{NoWrite} 
+Il percorso è gia in grado di effettuare la sottrazione tra i due registri su cui si usa il CMP.\\
+L'aggiunta di questo campo \textbf{NoWrite} per disabilitare la scrittura di $R_d$ durante l'esecuzione di CMP, intergrandolo nella CU come visto sopra.\\
 
 \section{Altro}
 \paragraph{Rete combinatoria:} il comportamento dipende solo dagli ingressi attuali.

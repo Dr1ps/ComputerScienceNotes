@@ -1,9 +1,9 @@
 # Fdb version 4
-["pdflatex"] 1796590006.75719 "c:/Users/Perna/OneDrive/Documenti/Desktop/VSCode/ComputerScienceNotes/Year 2/Architectures-and-operative-systems/Architecture-and-operative-systems.tex" "Architecture-and-operative-systems.pdf" "Architecture-and-operative-systems" 1796590016.69395 0
-  "Architecture-and-operative-systems.aux" 1796590015 27215 1f09d0ff3bbebe0e0ef1c48bafbd2a15 "pdflatex"
-  "Architecture-and-operative-systems.out" 1796590015 13692 2e18eb421a8a44a6fd38ce721da3416b "pdflatex"
-  "Architecture-and-operative-systems.tex" 1796589971 84849 6a8d55db1b1ebc8f074bcd65c957a444 ""
-  "Architecture-and-operative-systems.toc" 1796590015 9457 3e355ed0c093bb1dd2c7987138ce53b3 "pdflatex"
+["pdflatex"] 1796593324.84871 "c:/Users/Perna/OneDrive/Documenti/Desktop/VSCode/ComputerScienceNotes/Year 2/Architectures-and-operative-systems/Architecture-and-operative-systems.tex" "Architecture-and-operative-systems.pdf" "Architecture-and-operative-systems" 1796593345.52394 0
+  "Architecture-and-operative-systems.aux" 1796593343 27215 1f09d0ff3bbebe0e0ef1c48bafbd2a15 "pdflatex"
+  "Architecture-and-operative-systems.out" 1796593343 13692 2e18eb421a8a44a6fd38ce721da3416b "pdflatex"
+  "Architecture-and-operative-systems.tex" 1796593305 85203 51a918b4f11ac841efdf9f87873dad23 ""
+  "Architecture-and-operative-systems.toc" 1796593343 9457 3e355ed0c093bb1dd2c7987138ce53b3 "pdflatex"
   "C:/Users/Perna/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1792436047 80909 eab91d9745dd2edfd62a31d53cd5fe15 ""
   "C:/Users/Perna/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk" 1773676418 14064 0755e81df0a3f44f7f1535cca21b2c26 ""
   "C:/Users/Perna/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1773675697 13333849 f127fb83bdd447a9c976cfbfaa462a32 ""
@@ -205,7 +205,7 @@
   "C:/Users/Perna/AppData/Local/Programs/MiKTeX/tex/latex/titling/titling.sty" 1252048308 7358 95ac619994bd30d405a74f3eca431c84 ""
   "C:/Users/Perna/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/Perna/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "c:/Users/Perna/OneDrive/Documenti/Desktop/VSCode/ComputerScienceNotes/Year 2/Architectures-and-operative-systems/Architecture-and-operative-systems.tex" 1796589971 84849 6a8d55db1b1ebc8f074bcd65c957a444 ""
+  "c:/Users/Perna/OneDrive/Documenti/Desktop/VSCode/ComputerScienceNotes/Year 2/Architectures-and-operative-systems/Architecture-and-operative-systems.tex" 1796593305 85203 51a918b4f11ac841efdf9f87873dad23 ""
   "images/CUciclosingolo.png" 1796482523 70820 f39016c539131cfc535020ac49a07f04 ""
   "images/CircuitoSR.png" 1792164034 8707 6ece15150812faf03ae34a57144f4b45 ""
   "images/DLatch.png" 1792164034 1119 1310d7a2b190c826f8d0366e87b2a79b ""
