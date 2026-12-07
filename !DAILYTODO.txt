@@ -9,6 +9,7 @@ Controllare che la sezione MiniCaml abbia tutto (regole e tipi)
 Java Generics e collection
 Garbage collection
 Finire rust
+Tutta la concorrenza
 Vari esercizi (minicaml)
 
 ## AESO ##

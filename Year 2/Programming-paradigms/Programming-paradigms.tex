@@ -3398,12 +3398,14 @@ Rust comprende:
   \item \textbf{Type safety:} aspetto forte
 \end{itemize}
 Il type safety è realizzato \textbf{senza garbage collection}, con concorrenza e gestione manuale della memoria.\\
+Il controllo dei tipi non permette \textbf{dangling references}, ovvero riferimenti a zone non logicamente esistenti. I pattern di programmazione "memory unsafe" non sono previsti a meno che non si richieda esplicitamente (tramite "unsafe").\\
 Rust possiede molte buone caratteristiche:
 \begin{itemize}
-  \item Memory safety garantita da:
+  \item Memory safety anche garantita da:
   \begin{itemize}
     \item \textbf{Ownership:} i dati sullo heap hanno un unico proprietario
     \item \textbf{Lifetime:} l'essere \textbf{live} di un dato sullo heap viene determinato dal lifetime: un'allocazione rimane live fino a che l'ownership e i riferimenti lo permettono
+    \item Quando una proprieta viene assegnata a un altra variabile, si trasferisce (\textbf{move semantics})
   \end{itemize}
   \item \textbf{Traits:} (simile ai mixin) come modello Object Oriented.
   \item \textbf{Immutability:} di default le variabili sono immutabili. Si usa \textbf{mut} per entità che non lo sono
@@ -3412,6 +3414,18 @@ Rust possiede molte buone caratteristiche:
   \item \textbf{Pattern matching:} come in ML
   \item \textbf{Generici (polimorfismo parametrico):} si usa una versione delle type classes di Haskell
   \item \textbf{Programmazione funzionale (first-class functions):} Rust è \textbf{expression-oriented} (come OCaml)
+\end{itemize}
+Rust inoltre utilizza lo \textbf{Stack} per la (de)allocazione automatica a tempo costante per avere parametri di funzione e locali di dimensione nota, e lo \textbf{Heap} per dati dimensionati dinamicamente.
+\subsection{Sintassi}
+La sintassi di Rust è simile a quella di C: il programma è scritto come un insieme di funzioni:
+\begin{itemize}
+  \item Funzione speciale \textbf{main} che esegue il programma quando invocata.
+  \item Funzioni generiche, ovvero blocchi di codice associati ad un nome
+  \begin{lstlisting}
+    fn nome(parametri) -> tipoRestituito
+  \end{lstlisting}
+  \item Blocchi di codice con $\{\}$
+  \item Le espressioni sono separate da ";"
 \end{itemize}
 \section{Esercizi}
 \subsection{Esercizio 1}

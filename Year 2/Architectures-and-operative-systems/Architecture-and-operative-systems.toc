@@ -99,18 +99,20 @@
 \contentsline {paragraph}{Esempio:}{49}{subsection.9.2}%
 \contentsline {subsubsection}{\numberline {9.2.1}Speedup}{50}{subsubsection.9.2.1}%
 \contentsline {section}{\numberline {10}Micro-architetture}{51}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Architettura del processore}{51}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.1}Architettura del processore a ciclo singolo}{51}{subsection.10.1}%
 \contentsline {subsubsection}{\numberline {10.1.1}Control Unit}{57}{subsubsection.10.1.1}%
 \contentsline {subsubsection}{\numberline {10.1.2}Aggiunta del supporto per le ultime operazioni}{60}{subsubsection.10.1.2}%
-\contentsline {section}{\numberline {11}Altro}{62}{section.11}%
-\contentsline {paragraph}{Rete combinatoria:}{62}{section.11}%
-\contentsline {paragraph}{Rete sequenziale:}{62}{section.11}%
-\contentsline {section}{\numberline {12}Esercizi}{63}{section.12}%
-\contentsline {subsection}{\numberline {12.1}Cosa calcola una rete}{63}{subsection.12.1}%
-\contentsline {subsubsection}{\numberline {12.1.1}Descrizione}{63}{subsubsection.12.1.1}%
-\contentsline {subsubsection}{\numberline {12.1.2}Soluzione}{63}{subsubsection.12.1.2}%
-\contentsline {paragraph}{Algebra booleana}{63}{subsubsection.12.1.2}%
-\contentsline {paragraph}{Mappe di Kernaugh}{64}{subsubsection.12.1.2}%
-\contentsline {subsection}{\numberline {12.2}Circuito di una sveglia}{64}{subsection.12.2}%
-\contentsline {subsubsection}{\numberline {12.2.1}Descrizione}{64}{subsubsection.12.2.1}%
-\contentsline {subsubsection}{\numberline {12.2.2}Soluzione}{64}{subsubsection.12.2.2}%
+\contentsline {subsection}{\numberline {10.2}Architettura del proessore multi ciclo}{61}{subsection.10.2}%
+\contentsline {subsubsection}{\numberline {10.2.1}Control Unit}{63}{subsubsection.10.2.1}%
+\contentsline {section}{\numberline {11}Altro}{64}{section.11}%
+\contentsline {paragraph}{Rete combinatoria:}{64}{section.11}%
+\contentsline {paragraph}{Rete sequenziale:}{64}{section.11}%
+\contentsline {section}{\numberline {12}Esercizi}{65}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Cosa calcola una rete}{65}{subsection.12.1}%
+\contentsline {subsubsection}{\numberline {12.1.1}Descrizione}{65}{subsubsection.12.1.1}%
+\contentsline {subsubsection}{\numberline {12.1.2}Soluzione}{65}{subsubsection.12.1.2}%
+\contentsline {paragraph}{Algebra booleana}{65}{subsubsection.12.1.2}%
+\contentsline {paragraph}{Mappe di Kernaugh}{66}{subsubsection.12.1.2}%
+\contentsline {subsection}{\numberline {12.2}Circuito di una sveglia}{66}{subsection.12.2}%
+\contentsline {subsubsection}{\numberline {12.2.1}Descrizione}{66}{subsubsection.12.2.1}%
+\contentsline {subsubsection}{\numberline {12.2.2}Soluzione}{66}{subsubsection.12.2.2}%

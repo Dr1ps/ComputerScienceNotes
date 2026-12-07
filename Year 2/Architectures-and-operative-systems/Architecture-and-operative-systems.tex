@@ -1614,7 +1614,8 @@ In pratica lo speedup calcola quanto è grande il miglioramento temporale, spess
 
 \section{Micro-architetture}
 Adesso andiamo a vedere gli elementi che si trovano tra l'architettura e i componenti hardware: \textbf{micro-architetture}.\\
-\subsection{Architettura del processore}
+\subsection{Architettura del processore a ciclo singolo}
+Il processore a ciclo singolo completa un'istruzione in un ciclo di clock, questo significa che il ciclo di clock deve essere grande almeno quanto l'istruzione più lenta.\\
 Il processore (CPU) lavora secondo il ciclo \textbf{fetch-decode-execute-writeback}:
 \begin{itemize}
     \item \textbf{Fetch:} tramite il valore di PC si ricava dalla \textbf{memoria istruzioni} (MI) l'istruzione da eseguire.
@@ -1810,6 +1811,35 @@ Finora il processore supportava solo alcune funzioni base, ma adesso modifichere
 \end{figure}
 Il percorso è gia in grado di effettuare la sottrazione tra i due registri su cui si usa il CMP.\\
 L'aggiunta di questo campo \textbf{NoWrite} per disabilitare la scrittura di $R_d$ durante l'esecuzione di CMP, intergrandolo nella CU come visto sopra.\\
+
+\subsection{Architettura del proessore multi ciclo}
+Il processore a ciclo multiplo aumenta i cicli di clock necessari per l'esecuzione di un'istruzione, ma permette di avere un sistema più conveniente: il clock non dipende piu dal tempo totale dell'istruzione piu lenta, ma dalla singola fase più lenta tra tutte quelle delle varie operazioni.\\
+Inoltre, un'istruzione può interrompersi ad una qualsiasi fase invece di aspettare la fine del procedimento come nel processore a ciclo singolo.\\
+La struttura è la medesima di quella del ciclo singolo ma con varie aggiunte:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/multiCycleCPU.png}
+    \caption{Processore multi ciclo completo}
+    \label{fig:multiCycleCPU}
+\end{figure}
+Inanzitutto, possiamo notare degli \textbf{stadi intermedi} tra le varie fasi di esecuzione che smebrano semplicemente blocchi vuoti con CLK e WE in input, questi sono proprio delle memorie che memorizzano lo stato di una istruzione e la rilasciano nel ciclo di clock successivo (al fronte di salita).\\
+Formalmente, questi stadi intermedi sono \textbf{registri non architetturali}, in particolare:
+\begin{itemize}
+    \item \textbf{Instruction Register (IR):} memorizza l'istruzione dopo che è stato eseguito il fetch, riceve un segnale di controllo IWrite.
+    \item \textbf{Data:} memorizza l'istruzione come IR.
+    \item \textbf{A:} posizionato dopo il banco dei registri, memorizza il contenuto del registro emesso su RD1
+    \item \textbf{WriteData:} posizionato dopo il banco dei registri, memorizza il contenuto del registro emesso su RD2, valore da scrivere in memoria secondo la funzione STR ($R_d$ di STR), inoltrando il segnale verso IM per essere scritto, la quale riceve un segnale di controllo MemWrite.
+    \item \textbf{ALUOut:} posizionato dopo l'ALU, memorizza ALUResult.
+\end{itemize}
+Ce n'è anche uno che memorizza PC prima di usarlo in IM, controllato da PCWrite.\\
+Inoltre vengono aggiunti:
+\begin{itemize}
+    \item Un multiplexer prima di IM per selezionare l'indirizzo in base a PC oppure ALUOut secondo il segnale di controllo AdrSrc.
+    \item Multiplexer in fondo ad destra che sceglie cosa mandare sul bus Result tra ALUOut, Data o ALUResult (questo serve per far uscire ALUOut un ciclo prima per aggiornare il PC in tempi opportuni), selezionato dal segnale di controllo ResultSrc a 2 bit.
+    \item Multiplexer prima di ALU.SrcA che sceglie se utilizzare il registro emesso dal RF oppure PC, selezionato dal segnale di controllo ALUSrcA (questo serve per aggiornare PC senza un sommatore separato utilizzando la ALU in fase di fetch che normalmente sarebbe inutilizzata)
+    \item Valore nel multiplexer prima di ALU.SrcB (4) che permette di fare la somma $PC + 4$, selezionato dal segnale di controllo ALUSrcB a 2 bit
+\end{itemize}
+\subsubsection{Control Unit}
 
 \section{Altro}
 \paragraph{Rete combinatoria:} il comportamento dipende solo dagli ingressi attuali.

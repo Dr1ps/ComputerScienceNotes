@@ -240,6 +240,7 @@
 \contentsline {subsection}{\numberline {18.1}Memory Safety}{94}{subsection.18.1}%
 \contentsline {paragraph}{Linguaggio di programmazione safe:}{94}{subsection.18.1}%
 \contentsline {subsection}{\numberline {18.2}Storia e caratteristiche di Rust}{94}{subsection.18.2}%
+\contentsline {subsection}{\numberline {18.3}Sintassi}{95}{subsection.18.3}%
 \contentsline {section}{\numberline {19}Esercizi}{96}{section.19}%
 \contentsline {subsection}{\numberline {19.1}Esercizio 1}{96}{subsection.19.1}%
 \contentsline {paragraph}{Soluzione (non controllata):}{96}{Item.19}%

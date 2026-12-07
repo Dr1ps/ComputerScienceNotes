@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796377504.47693 "c:/VSCode/ComputerScienceNotes/Year 2/Programming-paradigms/Programming-paradigms.tex" "Programming-paradigms.pdf" "Programming-paradigms" 1796377511.55289 0
+["pdflatex"] 1796635291.93344 "c:/VSCode/ComputerScienceNotes/Year 2/Programming-paradigms/Programming-paradigms.tex" "Programming-paradigms.pdf" "Programming-paradigms" 1796635303.00946 0
   "C:/Program Files/MiKTeX/fonts/tfm/jknappen/ec/tcrm1200.tfm" 993062508 1444 95ffe0f19b974d50849790c8225c7ef7 ""
   "C:/Program Files/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1233951848 1004 54797486969f23fa377b128694d548df ""
   "C:/Program Files/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1233951848 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
@@ -205,11 +205,11 @@
   "C:/Users/Utente/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1790844141 80909 eab91d9745dd2edfd62a31d53cd5fe15 ""
   "C:/Users/Utente/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk" 1790844292 14064 392e3adc7376d7867a6a3e64a5e2ffb9 ""
   "C:/Users/Utente/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1790844159 13392607 04ee86f1c833b1a95773e16c677a8616 ""
-  "Programming-paradigms.aux" 1796377510 34996 2832bdb233fbad65befb97c89bc45922 "pdflatex"
-  "Programming-paradigms.out" 1796377510 36849 77c43f45f42d728793a67f26dca97fc5 "pdflatex"
-  "Programming-paradigms.tex" 1796377495 146769 c0150e8c4e1e1507bdcc63932b0286f2 ""
-  "Programming-paradigms.toc" 1796377510 22287 ec9843beab274c99eae16dee3b9881da "pdflatex"
-  "c:/VSCode/ComputerScienceNotes/Year 2/Programming-paradigms/Programming-paradigms.tex" 1796377495 146769 c0150e8c4e1e1507bdcc63932b0286f2 ""
+  "Programming-paradigms.aux" 1796635302 35114 0e50f98076297be4093337c7dce671c5 "pdflatex"
+  "Programming-paradigms.out" 1796635302 36950 a58c7e0763e0cb13383c89644f9ad3c1 "pdflatex"
+  "Programming-paradigms.tex" 1796635289 147804 bd29f8c9b7317b0ee9bfafe8d2841a0f ""
+  "Programming-paradigms.toc" 1796635302 22364 e6b40c3f065bdd3b7c5922c977ebe0ee "pdflatex"
+  "c:/VSCode/ComputerScienceNotes/Year 2/Programming-paradigms/Programming-paradigms.tex" 1796635289 147804 bd29f8c9b7317b0ee9bfafe8d2841a0f ""
   "images/Compilatore.png" 1794300076 196306 f15753767947d9adaeeed9665edb1ff0 ""
   "images/MiniCamlStructure.png" 1795169469 57090 36dd7b49b1833e55e45a3f5ffaf12a87 ""
   "images/ParserTree.png" 1794300664 77763 560df24e40c3d6eb8b858c7a39949f7b ""
