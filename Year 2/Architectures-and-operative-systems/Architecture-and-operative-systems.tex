@@ -1812,7 +1812,7 @@ Finora il processore supportava solo alcune funzioni base, ma adesso modifichere
 Il percorso è gia in grado di effettuare la sottrazione tra i due registri su cui si usa il CMP.\\
 L'aggiunta di questo campo \textbf{NoWrite} per disabilitare la scrittura di $R_d$ durante l'esecuzione di CMP, intergrandolo nella CU come visto sopra.\\
 
-\subsection{Architettura del proessore multi ciclo}
+\subsection{Architettura del processore multi ciclo}
 Il processore a ciclo multiplo aumenta i cicli di clock necessari per l'esecuzione di un'istruzione, ma permette di avere un sistema più conveniente: il clock non dipende piu dal tempo totale dell'istruzione piu lenta, ma dalla singola fase più lenta tra tutte quelle delle varie operazioni.\\
 Inoltre, un'istruzione può interrompersi ad una qualsiasi fase invece di aspettare la fine del procedimento come nel processore a ciclo singolo.\\
 La struttura è la medesima di quella del ciclo singolo ma con varie aggiunte:
@@ -1840,6 +1840,77 @@ Inoltre vengono aggiunti:
     \item Valore nel multiplexer prima di ALU.SrcB (4) che permette di fare la somma $PC + 4$, selezionato dal segnale di controllo ALUSrcB a 2 bit
 \end{itemize}
 \subsubsection{Control Unit}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/CUMultiCycle.png}
+    \caption{Control Unit del processore multi ciclo}
+    \label{fig:multiCycleCU}
+\end{figure}
+Come nel processore a ciclo singolo, la CU genera i segnali di controllo necessari.\\
+Il Decoder principale nel processore multi ciclo viene sostituito da una \textbf{FSM Principale}, realizzata come macchina di Moore in modo che le sue uscite siano funzione solo dello stato presente.\\
+ImmSrc e RegSrc sono funzione di op e quindi viene usato un \textbf{Decoder Istruzioni} specifico.\\
+Il Decoder dell'ALU e la Logica del PC sono identici a quelli del processore a ciclo singolo.\\
+La Logica Condizionale è quasi uguale, si necessita di aggiungere il segnale NextPC per forzare una scrittura nel PC quando si calcola $PC + 4$.\\
+Si necessita anche di ritardare CondEx prima di inviare tale segnale a PCWrite, RegWrite e MemWrite in modo che le flag di condizione aggiornate non siano visibili fino al termine dell'istruzione corrente.\\
+\subsubsection{Regole del ciclo di clock}
+Prima di iniziare, il ciclo di clock sarà rappresentato da questo simbolo:
+\[
+\zeta
+\]
+Al posto di:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.15\textwidth]{images/cicloSimbolo.png}
+    \caption{Simbolo del ciclo di clock alternativo}
+    \label{fig:cicloClock}
+\end{figure}
+Come abbiamo già detto, il ciclo di clock per un processore a ciclo multiplo deve essere grande almeno quanto la fase più lenta di una qualsiasi operazione.\\
+Per essere chiari, un ciclo di clock corrisponde a questo:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/cicloClock.png}
+    \caption{Ciclo di clock}
+    \label{fig:cicloClock}
+\end{figure}
+Ogni singola fase di un operazione avviene in un ciclo di clock.\\
+Ecco i tempi di cui bisogna tenere conto:
+\begin{itemize}
+    \item $t_a$: tempo di accesso alla Instruction Memory o Data Memory
+    \item $t_{mux}$: tempo di utilizzo di un multiplexer (ce ne sono molti)
+    \item $t_{ext}$: tempo di estensione dell'immediato
+    \item $t_{reg}$: tempo di accesso al Register File
+    \item $t_{alu}$: tempo di utilizzo ALU
+    \item $t_{CU}$: tempo di utilizzo CU
+\end{itemize}
+Per semplificare i tempi in \textbf{tempi di fase}, stabiliamo:
+\begin{itemize}
+    \item $t_1 = t_a$
+    \item $t_2 = max\{t_{CU} + t_{mux} + t_{reg}, t_{CU} + t_{ext}\}$
+    \item $t_3 = t_{mux} + t_{alu}$
+    \item $t_4 = t_a$
+    \item $t_5 = t_{mux} + t_{mux}$
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/fasiClock.png}
+    \caption{tempi del processore a ciclo multiplo}
+    \label{fig:tempiCicloMultiplo}
+\end{figure}
+Come possiamo vedere, ogni tempo $t_k$ con $k = \{1,2,3,4,5\}$ corrisponde ad una fase del processore, le quali sono svolte in un ciclo di clock.\\
+Questo significa:
+\[
+\zeta = max\{t_1, t_2, t_3, t_4, t_5\}
+\]
+I tempi impiegati dalle varie istruzioni sono:
+\begin{itemize}
+    \item \textbf{OP:} $t_1 + t_2 + t_3 + t_5$
+    \item \textbf{LDR:} $t_1 + t_2 + t_3 + t_4 + t_5$
+    \item \textbf{STR:} $t_1 + t_2 + t_3 + t_4$
+    \item \textbf{Salto:} $t_1 + t_2 + t_3 + t_5$
+\end{itemize}
+
+\subsection{Architettura pipeline}
+Il \textbf{processore pipeline} adopera i vantaggi del processore a ciclo multiplo ma con l'aggiunta del \textbf{parallelismo temporale}.
 
 \section{Altro}
 \paragraph{Rete combinatoria:} il comportamento dipende solo dagli ingressi attuali.
