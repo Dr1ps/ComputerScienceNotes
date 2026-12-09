@@ -17,7 +17,8 @@ Vari esercizi (minicaml)
 - add tester code to Verilog test, monitor (do better)
 FOR CODE REFERENCE CHECK SLIDES ON TEAMS (VERILOG) 
 (download or redo)
-Pagine quaderno e relative slide (Da CU fino a ottimizzazione codice)
+Gestione dei salti in pipeline
+ottimizzazione codice assembler armv7
 
 ## OPERATIONAL RESEARCH ##
 
@@ -26,7 +27,7 @@ come svolgere esercizi
 
 ## LABORATORY 2 ##
 Liste concatenate (probabile c'è, ma controlla)
-POSIX - fino a dove si è arrivato (da write), mancano dei metodi e anche gli stream standard
+POSIX - fino a dove si è arrivato (da write), mancano dei metodi e anche gli stream standard (anche da foto di Nicolo Fadda)
 Appunti da foto prese in classe su file e POSIX
 CONTROLLARE ANCHE "in" che è un parametro di tipo file* (paragrafo perso? tipi di parametri strani?)
 

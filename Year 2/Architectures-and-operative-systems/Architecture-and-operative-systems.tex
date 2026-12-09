@@ -12,6 +12,33 @@
 \usepackage{float}
 \usepackage{titlesec}
 
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codeborder}{RGB}{210,210,210}
+\definecolor{codecomment}{RGB}{90,120,90}
+\definecolor{codekeyword}{RGB}{0,70,140}
+\definecolor{codestring}{RGB}{160,80,20}
+
+\lstset{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{codeborder},
+    framerule=0.5pt,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=8pt,
+    xleftmargin=2em,
+    framexleftmargin=1.5em,
+    keywordstyle=\color{codekeyword}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    showstringspaces=false,
+    tabsize=4,
+    keepspaces=true,
+    columns=fullflexible
+}
+
 \titleformat{\section}
   {\normalfont\Large\bfseries\centering}  % Format: font size, bold, centered
   {\thesection}{1em}{}
@@ -1805,7 +1832,7 @@ Ogni condizione da controllare ha la sua formula da controllare, il campo "cond"
 Finora il processore supportava solo alcune funzioni base, ma adesso modificheremo la struttura per supportare anche altre funzioni, partiamo dalla funzione \textbf{CMP}.\\
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{images/noWriteinCU.png}
+    \includegraphics[width=1\textwidth]{images/noWriteinCU.png}
     \caption{Aggiunta di NoWrite per supportare CMP}
     \label{fig:noWrite}
 \end{figure}
@@ -1818,7 +1845,7 @@ Inoltre, un'istruzione può interrompersi ad una qualsiasi fase invece di aspett
 La struttura è la medesima di quella del ciclo singolo ma con varie aggiunte:
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{images/multiCycleCPU.png}
+    \includegraphics[width=1\textwidth]{images/multiCycleCPU.png}
     \caption{Processore multi ciclo completo}
     \label{fig:multiCycleCPU}
 \end{figure}
@@ -1862,7 +1889,7 @@ Al posto di:
     \centering
     \includegraphics[width=0.15\textwidth]{images/cicloSimbolo.png}
     \caption{Simbolo del ciclo di clock alternativo}
-    \label{fig:cicloClock}
+    \label{fig:cicloSimboloClock}
 \end{figure}
 Come abbiamo già detto, il ciclo di clock per un processore a ciclo multiplo deve essere grande almeno quanto la fase più lenta di una qualsiasi operazione.\\
 Per essere chiari, un ciclo di clock corrisponde a questo:
@@ -1908,9 +1935,165 @@ I tempi impiegati dalle varie istruzioni sono:
     \item \textbf{STR:} $t_1 + t_2 + t_3 + t_4$
     \item \textbf{Salto:} $t_1 + t_2 + t_3 + t_5$
 \end{itemize}
-
 \subsection{Architettura pipeline}
-Il \textbf{processore pipeline} adopera i vantaggi del processore a ciclo multiplo ma con l'aggiunta del \textbf{parallelismo temporale}.
+Il \textbf{processore pipeline} adopera i vantaggi del processore a ciclo multiplo (suddivisione in fasi e ciclo di clock più piccolo ma NON lo stesso percorso dati, bensi usa quello del processore a ciclo singolo) ma con l'aggiunta del \textbf{parallelismo temporale} come mostrato:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/istruzioniInPipeline.png}
+    \caption{Istruzioni in pipeline}
+    \label{fig:istruzioniPipeline}
+\end{figure}
+Nel processore a ciclo multiplo, una fase completata rimaneva inutilizzata fino a che non terminava l'istruzione, nel processore pipeline invece si cerca di sfruttarla appena è libera per aumentare l'efficienza.\\
+In un processore pipeline dove non ci sono problemi di \textbf{dipendenze} (che vedremo tra poco), il tempo totale di elaborazione di $m$ istruzioni è:
+\[
+T = (n - 1)\zeta + \zeta m
+\]
+Ovvero la somma tra:
+\begin{itemize}
+    \item Unita di tempo pari alla quantità delle fasi che compongono il processore (5 totali in multi-cycle e pipeline) meno uno (raggiungimento pipeline completo)
+    \item Unita di tempo pari al numero delle istruzioni (ogni ciclo ne viene completata una)
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/tempiPipeline.png}
+    \caption{Grafico tempi di pipeline}
+    \label{fig:tempiPipeline}
+\end{figure}
+Per un $m$ abbastanza grande, il primo addendo diventa insignificante, per questo viene di solito omesso:
+\[
+T = \zeta m
+\]
+Vediamo adesso l'architetta: il percorso dati del processore pipeline non è altro che la suddivisione in 5 stadi (fetch-decode-execute-md-wb) del percorso dati del processore a ciclo singolo:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/suddivisioneCPUSingolo.png}
+    \caption{Suddivisione del percorso dati della CPU a ciclo singolo}
+    \label{fig:suddivisioneCPUSingolo}
+\end{figure}
+I nomi dei valori / segnali cambiano di fase in fase per specificare a quale fase appartengono.\\
+Le suddivisioni sono delimitate da 4 \textbf{registri pipeline}.\\
+In questa architettura il RF viene scritto in corrispondenza del fronte di discesa del clock invece che della salita per fare in modo che si possa scrivere un risultato nella prima metà del ciclo e rileggere lo stesso risultato nella seconda metà dello stesso ciclo (poco prima della risalita).\\
+Nell'immagine appena vista c'è in realtà un errore nella logica del RF: bisogna scrivere ResultW di un'istruzione, ovvero un segnale dello stadio WB, nel registro specificato da RA3D, un segnale dello stadio Decode. Si crea un problema: RA3D al momento della scrittura avrà assunto già un valore diverso, ovvero l'RA3D di 3 istruzioni avanti, facendo scrivere ResultW in un registro sbagliato.\\
+Per risolvere, si introduce un segnale \textbf{WA3} che attraversa la pipeline passando per gli stadi Execute, MD e WB in modo da rimanere sincronizzato con il resto dell'istruzione e cosi ResultW e WA3W sono inviati correttamente al RF per effettuare la scrittura correttamente.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/pipelineConWA3.png}
+    \caption{Pipeline con WA3W}
+    \label{fig:pipelineConWA3}
+\end{figure}
+Ora ottimizziamo il percorso dati per risparmiare un sommatore a 32 bit e un registro nella Logica del PC: il PC viene aggiornato sia da PCPlus4F che da PCPlus4D, però PCPlus4D viene scritto solo nel ciclo dopo e quindi i due valori sono identici, per questo basta propagare PCPlus4F direttamente verso RF senza passare dal registro pipeline:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/correzionePCPipeline.png}
+    \caption{Ottimizzazione del Pipeline}
+    \label{fig:OttimizzazionePipeline}
+\end{figure}
+Aggiungiamo ora l'unità di controllo, la quale è identica a quella del processore a ciclo singolo.\\
+I segnali devono rimanere sincronizzati con l'istruzione associata, per questo anch'essi attraversano i registri pipeline per attraversare i diversi stadi e raggiungere lo stadio in cui sono poi utilizzati.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/processorePipeline.png}
+    \caption{Processore pipeline con CU}
+    \label{fig:processorePipeline}
+\end{figure}
+\subsubsection{Problemi e dipendenze}
+Nel modello pipeline possono verificarsi diverse situazioni problematiche che devono essere gestite in modo opportuno.\\
+Per analizzarle e capirle svolgeremo un'\textbf{analisi data flow} con gli insiemi:
+\begin{itemize}
+    \item $R_i$: registri letti
+    \item $W_i$: registri scritti
+\end{itemize}
+Vediamo prima le \textbf{Dipendenze sui dati} (Data Dependencies):
+\paragraph{Dipendenza Read After Write (RAW):} detta anche \textbf{dipendenza di flusso / dei dati} (dipendeza vera); l'istruzione $i+1$ legge un dato dallo stesso registro in cui l'istruzione $i$ scrive: l'istruzione $i$ potrebbe non aggiornare il valore del registro in tempo prima che esso venga letto da $i+1$, causando risultati sbagliati per via di dati obsoleti.
+\begin{lstlisting}
+    i:   ADD R1, R2, R3
+    i+1: SUB R4, R5, R1     
+\end{lstlisting}  
+\[
+i: \begin{cases}
+    R_i = \{R2, R3\}\\
+    W_i = \{R1\}
+\end{cases}\ i+1: \begin{cases}
+    R_i = \{R5, R1\}
+    R_i = \{R4\}
+\end{cases}
+\]
+\[
+R_{i+1} \cap W_i \ne \emptyset
+\] 
+Quest'ultima condizione è quella che conferma la presenza della dipendenza, quindi generalmente una dipendenza RAW è presente tra $i$ e $i+1$ se:
+\[
+R_{i+1} \cap W_i \ne \emptyset
+\]
+Per risolvere questa dipendenza,
+\paragraph{Dipendenza Write After Read (WAR):} l'istruzione $i+1$ scrive in un registro precedentemente letto dall'istruzione $i$: l'istruzione $i+1$ potrebbe scrivere il registro che $i$ doveva leggere per ottenere un dato ormai eliminato. Questa in realtà non è una vera e propria dipendenza, bensì un'\textbf{antidipendenza}: in realtà non succede niente.\\
+WAR non causa problemi perchè la scrittura avviene sicuramente dopo la lettura, in quanto il write-back è l'ultima fase e si trova in fondo al procedimento.\\
+La presenza di una WAR è confermata da questa condizione:
+\[
+R_i \cap W_{i+1} \ne \emptyset
+\]
+\paragraph{Dipendenza Write After Write (WAW):} detta anche \textbf{dipendenza di output}; l'istruzione $i+1$ scrive nello stesso registro precedentemente scritto da $i$: l'ordine delle scritture potrebbe non essere rispettato, potrebbe scrivere prima $i+1$ di $i$\\
+Non ha impatti negativi veri e propri, solo di coerenza di output.\\
+La presenza di una WAW si può verificare tramite questa condizione:
+\[
+W_i \cap W_{i+1} \ne \emptyset
+\]
+\paragraph{Read After Read (RAR):} NON è una dipendenza in alcun modo e non ha nemmeno un nome.\\\\
+Le dipendenze sui dati appena viste si estendono al massimo tra $i$ e $i+2$, in quanto un'operazione necessita di un dato nello stadio Execute e al massimo quel dato può trovarsi nello stadio WB prima di essere scritto nel RF e reso disponibile.
+\paragraph{Condizioni di Bernstein:} se non ci sono dipendenze tra $i$ e $i+1$:
+\[
+RAW = WAR = WAW = False
+\]
+Allora l'ordine di esecuzione tra le due istruzioni non è importante e non altera i risultati.
+\paragraph{Control Dependency (dipendenza di controllo, salto):} si verifica quando la decisione di quale istruzione prelevare da MI non è ancora stata presa al momento del fetch. 
+\subsubsection{Risoluzione dipendenze}
+Conviene risolvere i problemi di dipendenza a livello hardware perche a livello software complicherebbero molto la programmazione.\\
+Per risolvere la \textbf{RAW} si una un \textbf{forwarding} (inoltro): si inoltra ALUResult di un'istruzione all'istruzione successiva in un nuovo multiplexer che sceglie il valore tra quello da RF e quello proveniente dagli stadi di MD o WB.\\
+I segnali necessari per effettuare queste scelte vengono generati dalla \textbf{hazard unit} (unità di gestione delle dipendenze)\\
+Tale unità riceve dal percorso dati dei segnali:
+\begin{itemize}
+    \item \textbf{Match:} composto da 4 segnali di uguaglianza che indicano se un registro sorgente nello stadio Execute è uguale al registro destinazione negli stadi MD o WB:
+    \begin{lstlisting}
+        Match_1E_M = (RA1E == WA3M)
+        Match_1E_W = (RA1E == WA3W)
+        Match_2E_M = (RA2E == WA3M)
+        Match_2E_W = (RA2E == WA3W)
+    \end{lstlisting}
+    \item \textbf{RegWrite:} entrambi i segnali RegWriteM e RegWriteW, rispettivamente dagli stadi MD e WB, per sapere se il registro destinazione verrà davvero modificato (STR e B non scrivono, quindi si evita il forwarding).
+\end{itemize}
+Nello schema, tali segnali sono collegati nominamente, senza confondere l'immagine con fili lunghissimi che vanno dalla control unit alla hazard unit.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/gestioneDipendenzeDati.png}
+    \caption{Forwarding dei segnali da MD e WB a Execute}
+    \label{fig:forwarding}
+\end{figure}
+Se entrambi gli stadi Memory e Writeback contengono dipendenze con l'istruzione in Execute, si da priorità a fare il forwarding dello stadio Memory, in quanto contiene il valore più recente.\\
+Questa soluzione risolve tutte le dipendenze RAW quando il risultato viene calcolato nello stadio Execute, ma non risolve i casi con \textbf{LDR} in quanto il risultato è generato solo alla fine della fase di Memory e l'operazione successiva necessita tale dato proprio all'inizio della fase di Memory (quasi allo stesso momento / istante), per questo non può essere inoltrato all'istruzione successiva in Execute.\\
+Per risolvere, si forza uno \textbf{stallo} fino all'arrivo del dato: per esempio un istruzione dipendente da un dato rimane nello stadio di decode senza entrare in execute per un ciclo aggiuntivo, facendo rimanere in stallo anche l'istruzione successiva che si trova in fetch.\\
+Questo effetto di propagazione di stallo di chiama \textbf{bubble}.\\
+Lo stallo di uno stadio viene effettuato disabilitando i registri pipeline in modo che lo stato corrente non sia modificato.\\
+Tutti gli stadi precedenti devono entrare in stallo a loro volta per non perdere istruzioni e lo stadio successivo a quello messo in stallo deve essere svuotato per evitare che l'istruzione non si ripeta (non viene eliminata fino a che non viene aggiornato il registro pipeline).\\
+La hazard unit esamina l'istruzione presente in Execute: se è LDR e il suo registro destinazione (WA3E) coincide con uno dei due registri sorgente nello stadio Decode (RA1D o RA2D) allora si deve mettere in stallo l'istruzione nello stadio Decode finche il dato sorgente non sia stato reso disponibile.\\
+Gli stalli sono realizzati aggiungendo ingressi di abilitazione, controllati dai segnali \textbf{StallF} e \textbf{StallD}, ai registri di pipeline degli stati Fetch e Decode e un ingresso di reset sincrono \textbf{CLR} al registro pipeline dello stadio Execute.\\
+Il segnale \textbf{FlushE} serve per svuotare il registro pipeline dello stadio Execute.\\
+Il segnale MemtoReg viene attivato per l'istruzione LDR.\\
+La logica quindi è:
+\begin{lstlisting}
+    Match_12D_E = (RA1D == WA3E) + (RA2D == WA3E)
+    LDRstall = Match_12D_E * MemtoRegE
+    StallF = StallD = FlushE = LDRstall     (se LDRstall e' vero, prepara tutti i segnali di stallo)
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/gestioneLDRPipeline.png}
+    \caption{Implementazione degli stalli per gestire LDR}
+    \label{fig:stalliPipeline}
+\end{figure}
+Adesso possiamo dire di aver risolto tutte le dipendenze RAW.\\
+Non bisogna implementare niente per risolvere le WAR, in quanto sono antidipendenze, però dobbiamo modificare l'architettura ancora una volta per gestire le \textbf{dipendenze di controllo} (salti).\\
+
+\subsection{Ottimizzazione codice assembler}
 
 \section{Altro}
 \paragraph{Rete combinatoria:} il comportamento dipende solo dagli ingressi attuali.
