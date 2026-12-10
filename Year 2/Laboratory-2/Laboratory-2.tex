@@ -1199,12 +1199,26 @@ Questo però è inefficiente, utilizziamo un istanza singola:
 I file permettono di riutilizzare dati in una successiva esecuzione.\\
 La libreria standard C offre funzioni per trasferire dati tra programma e file.\\
 Per riutilizzare le informazioni memorizzate in un file bisogna conoscerne il formato.\\
+Un file può essere \textbf{testuale} o \textbf{binario}, nel quale si può scrivere direttamente la rappresentazione in memoria di un oggetto.\\
 Il formato binario di un file non è necessariamente portabile tra compilatori diversi.\\
+Ecco alcuni concetti importanti legati alla gestione dei file:
+\begin{itemize}
+    \item \textbf{Persistenza:} i dati devono restare disponibili dopo la fine del programma
+    \item \textbf{Rappresentazione:} occorre scegliere come descrivere quei dati dentro un file
+    \item \textbf{Lettura:} un programma successivo deve interpretare la rappresentazione scelta
+\end{itemize}
+\subsubsection{Libreria necessaria}
+\begin{lstlisting}
+    #include <stdio.h>
+\end{lstlisting}
+La libreria standard offre FILE, un tipo che rappresenta un flusso di I/O.\\
+Il programma lavora col tipo "FILE *", ovvero un flusso gestito dalla libreria, non un array di caratteri: non si dereferenzia ne si usa con aritmetica dei puntatori.
 \subsubsection{Apertura file}
 Per aprire un file, si fa cosi:
 \begin{lstlisting}[language=C]
-    //Apertura file
-    FILE *fp = fopen("misure.txt")
+    /*Apertura file in modalita scrittura*/
+    /*fopen ritorna un puntatore utilizzabile o NULL se non si puo aprire il file*/
+    FILE *fp = fopen("misure.txt", "w");
 
     //Controllo errori
     if (fp == NULL) {
@@ -1227,38 +1241,68 @@ Eventuali errori nell'apertura dei file:
 \end{itemize}
 \textbf{Modalità di apertura file:}
 \begin{itemize}
-    \item \textbf{r}: solo lettura
-    \item \textbf{w}: solo scrittura (tronca il file)
-    \item \textbf{a}: solo scrittura in coda
-    \item \textbf{r+}: lettura e scrittura
-    \item \textbf{w+}: lettura e scrittura (tronca il file)
-    \item \textbf{a+}: lettura e scrittura
+    \item \textbf{r}: solo lettura, conserva il file
+    \item \textbf{w}: solo scrittura, elimina il contenuto del file all'apertura (tronca)
+    \item \textbf{a}: solo scrittura in coda, conserva il file
+    \item \textbf{r+}: lettura e scrittura, se il file è assente fa ritornare NULL, conserva il file
+    \item \textbf{w+}: lettura e scrittura, crea il file se assente, elimina il contenuto del file all'apertura (tronca)
+    \item \textbf{a+}: lettura e scrittura in coda, conserva il file
 \end{itemize}
+In pratica, r e r+ richiedono file esistenti, gli altri possono crearlo se manca.
 \begin{lstlisting}[language=C]
-    //Apre un file solo in scrittura
-    FILE *fp = fopen("misure.txt", "w")
+    /*Apre un file solo in scrittura*/
+    FILE *fp = fopen("misure.txt", "w");
+
+    /*Apre un file solo in lettura*/
+    FILE *fp = fopen("misure.txt", "r");
+
+    /*Apre un file solo in scrittura in coda*/
+    FILE *fp = fopen("misure.txt", "a");
+
+    /*Apre un file in lettura e scrittura, NULL se file assente*/
+    FILE *fp = fopen("misure.txt", "r");
+
+    /*Apre un file in lettura e scrittura, crea se assente*/
+    FILE *fp = fopen("misure.txt", "w+");
+
+    /*Apre un file in lettura e scrittura in coda*/
+    FILE *fp = fopen("misure.txt", "a+");
 \end{lstlisting}
 \subsubsection{Leggere file}
 Inanzitutto, per leggere un file bisogna aprirlo almeno in modalità di lettura.\\
+\begin{lstlisting}[language=C]
+    FILE *fp = fopen("misure.txt", "r");
+    
+    if (fp == NULL) {
+    perror("fopen");
+    return 1;
+    }
+\end{lstlisting}
 Per leggere una riga, si fa cosi:
 \begin{lstlisting}[language=C]
-    /*Buffer*/
+    /*Template della funzione chiave*/
+    fgets([buffer], [maxCaratteriDaLeggere], [fileOStreamDaCuiLeggere])
+
+    /*Buffer (array in cui salvare il contenuto letto)*/
     char riga[128];
 
     /*fgets legge una stringa da file*/
     while (fgets(riga, sizeof riga, fp) != NULL) {
+        /*Stampa del contenuto letto*/
         fputs(riga, stdout);
     }
 \end{lstlisting}
+Se il buffer non basta e si riempie prima di finire di leggere, la funzione fgets termina.\\
 Durante la lettura dobbiamo tenere conto che anche questi sono considerati caratteri:
 \begin{itemize}
     \item "$\backslash$0" terminatore
     \item "$\backslash$n" a capo
 \end{itemize}
-Se abbiamo un buffer di dimensione $k$, si ottengono solo $k-1$ caratteri effettivi, perche l'ultima posizione è riservata al terminatore nullo.\\
+In realtà quindi quando leggiamo "maxCaratteri" caratteri in realtà ne leggiamo uno in meno perchè l'ultimo posto è riservato al terminatore nullo.\\
+Lo stesso discorso viene applicato alle posizioni disponibili del buffer: se un buffer ha $k$ posizioni allora si possono leggere solo $k-1$ caratteri.\\
 Se vogliamo leggere un \textbf{carattere} per volta:
 \begin{lstlisting}[language=C]
-    /*Si usa int peche almeno puo assumere valori di errore di fgetc*/
+    /*Si usa int peche almeno puo assumere anche valori di errore di fgetc oltre ai valori dei char*/
     int c;
 
     /*fgetc legge un carattere da file*/
@@ -1272,25 +1316,39 @@ Per eseguire una lettura \textbf{formattata} si fa cosi:
     int id;
     double valore;
 
-    /*n viene settato a quante conversioni sono riuscite*/
+    /*n viene settato a quante conversioni sono riuscite, importante perche un input malformato puo' generare un risultato parziale senza generare errori*/
+    /*fscanf legge 2 caratteri, un intero e un double (non li cerca, legge dall'inizio) che usano come separator uno spazio, una tabulazione o una newline*/
     int n = fscanf(fp, "%d %if", &id, &valore);
     if(n==2) {
         /* Due conversioni riuscite */
     }
 \end{lstlisting}
+fscanf ritorna EOF se ci sono errori di input o finisce il file prima della prima conversione.
 \subsubsection{Scrittura su file}
 La funzione \textbf{fprintf} permette di scrivere qualcosa su file:
 \begin{lstlisting}[language=C]
+    /*Template*/
     fprintf([file],[stringa],[parametro1],[parametro2],...);
-    fprintf(fp, "%d %.2f\n", 102, 19.8);
+    
+    /*Esempio*/
+    fprintf(fp, "%d %.2f\n", 102, 19.8); /*Scrive "102 19.80"*/
 \end{lstlisting}
-Se la scrittura fallisce, questa ritorna un valore negativo (<0).\\
-La funzione \textbf{fputs} invece scrive direttamente una stringa:
+Se la scrittura fallisce, questa ritorna un valore negativo ($<$0) (di solito corrisponde al numero dei caratteri).\\
+La funzione \textbf{fputs} invece scrive direttamente una stringa (no parametri):
 \begin{lstlisting}[language=C]
+    /*Template*/
     fputs([stringa],[file]);
+
+    /*Esempio*/
     fputs("riga\n",fp);
 \end{lstlisting} 
-Se la scrittura fallisce, ritorna una \textbf{EndOfFileException} (EOF) in caso di errore, un valore non negativo altrimenti.
+Se la scrittura fallisce, ritorna una \textbf{EndOfFileException} (EOF) in caso di errore, un valore non negativo altrimenti.\\
+Queste operazioni di scrittura possono fallire per i seguenti motivi:
+\begin{itemize}
+    \item Problemi con il dispositivo o con lo spazio disponibile
+    \item Errori che emergono quando il buffer viene scaricato
+    \item Un flusso non più utilizzabile o operazioni non consentite
+\end{itemize}
 \subsubsection{Chiusura file}
 Una cosa molto importante da ricordarsi è di chiudere sempre i file con:
 \begin{lstlisting}[language=C]
@@ -1304,44 +1362,90 @@ Una cosa molto importante da ricordarsi è di chiudere sempre i file con:
 \end{lstlisting}
 Dopo la chiusura, non si deve più usare il vecchio puntatore.
 \subsubsection{EOF e errori}
+Esistono:
+\begin{itemize}
+    \item \textbf{EOF:} indica che il file è \textbf{finito}
+    \begin{lstlisting}
+        /*Ritorna un valore diverso da 0 (true) se fp e' "finito"*/
+        feof(fp);
+    \end{lstlisting}
+    \item \textbf{Errori di lettura:} errori generici di lettura
+    \begin{lstlisting}
+        /*Ritorna un valore diverso da 0 (true) se c'e' qualche errore*/
+        ferror(fp);
+    \end{lstlisting}
+\end{itemize}
 Quando è che il file è finito?
 \begin{itemize}
     \item Il programma legge l'ultimo carattere disponibile
-    \item La lettura successiva non ottiene un carattere e restituisce EOF
+    \item Alla lettura successiva non ottiene un carattere e restituisce EOF
 \end{itemize}
-Come si capisce se EOF è la semplice fine del file oppure un errore?
+La guardia di un ciclo deve agire su una \textbf{tentata lettura}, non su un controllo preventivo con feof:
 \begin{lstlisting}[language=C]
+    /*NO: non sappiamo ancora se la lettura fallira' */
+    while (!feof(fp)) {
+        /* ... lettura ... */
+    }
+
+    /*Ciclo corretto*/
     int c;
-    while((c = fgetc(fp)) != EOF) {
-        putchar(c);
+    while ((c = fgetc(fp)) != EOF) {
+        /* Usa c */
     }
 
+    /*Distingue la fine del file dall'interruzione per via di un errore*/
     if (ferror(fp)) {
-        /*Gestione dell'errore*/
+        perror("lettura");
+    } else if (feof(fp)) {
+        printf("File finito");
     }
+    /*Else if non serviva, era per gestire il caso di fine file, per completezza*/
 \end{lstlisting}
-\subsubsection{Altre funzioni per file}
-La funzione \textbf{fwrite} restituisce il numero di entità che sono state scritte, ovvero entità di una specifica grandezza:
+Per azzerare gli \textbf{indicatori di flusso} (che indicano se un file ha EOF o errori (vengono letti da feof(fp) e ferror(fp))) si usa:
 \begin{lstlisting}[language=C]
-    int numeri[3] = {10,20,30};
+    clearerr(fp);
+\end{lstlisting}
+\subsubsection{File binari}
+Possiamo aprire i file binari secondo le seguenti modalità:
+\begin{itemize}
+    \item \textbf{rb:} lettura binaria, conserva, necessita il file esistente
+    \item \textbf{wb:} scrittura binaria, crea se non esiste, tronca il file
+    \item \textbf{ab:} scrittura in coda binaria, crea se non esiste
+    \item \textbf{r+b:} lettura e scrittura binarie, necessita il file esistente, conserva
+    \item \textbf{w+b:} lettura e scrittura binarie, crea se non esiste, tronca il file
+    \item \textbf{a+b:} lettura e scrittura in coda binarie, crea se non esiste, conserva
+\end{itemize}
+Per scrivere in un file binario si usa \textbf{fwrite}, la quale scrive i byte dell'oggetto e ritorna un numero pari a quanti elementi sono stati scritti:
+\begin{lstlisting}[language=C]
+    /*Template*/
+    fwrite([oggetto], sizeof [elemento], [nElementiDaScrivere], [file])
 
-    size_t n = fwrite(numeri, sizeof numeri [0], 3, fp);
-
-    if (n != 3) { 
-        /*Scrittura incompleta*/
+    /*Esempio*/
+    int numeri[3] = {10, 20, 30};
+    size_t n = fwrite(&numeri, sizeof numeri[0], 1, fp);
+    if(n != 3) {
+        perror("Scrittura incompleta");
     }
 \end{lstlisting}
-La funzione \textbf{fread} è analoga:
+Per leggere la funzione è analoga:
 \begin{lstlisting}[language=C]
     int numeri[3];
 
-    size_t n = fread(numeri, sizeof numeri [0], 3, fp);
-
-    if (n != 3) {
-        /*Lettura incompleta*/
+    size_t n = fread(numeri, sizeof numeri[0], 3, fp);
+    if(n != 3) {
+        perror("Lettura incompleta");
     }
 \end{lstlisting}
-La funzione \textbf{rewind} sposta di nuovo la lettura all'inizio del file:
+Per leggere un file binario bisogna essere d'accordo sul formato: Lo stesso dato può essere rappresentato in maniera diversa su piattaforme diverse.\\
+Inoltre, dobbiamo fare attenzione quando salvare le \textbf{struct} perche anche per esse la rappresentazione in memoria non è un formato di scambio portatile, in quanto i byte prodotti dipendono da:
+\begin{itemize}
+    \item dimensioni e rappresentazione dei tipi
+    \item padding e allineamento
+    \item ordine dei byte (endianness)
+\end{itemize}
+
+\subsubsection{Altre funzioni per file}
+La funzione \textbf{rewind} sposta di nuovo la lettura all'inizio del file e azzera gli indicatori di EOF e di errore:
 \begin{lstlisting}[language=C]
     rewind(fp);
 \end{lstlisting}
@@ -1364,7 +1468,8 @@ int fd = open("file.txt", O_RDONLY);
 \subsubsection{File descriptor} 
 Numero intero non negativo usato da un processo per identificare un file aperto, significativo nel processo che lo usa, le operazioni POSIX utilizzano questo dato per capire su quale oggetto lavorare.\\
 Il file descriptor non contiene i dati del file e non è un puntatore.\\
-Il \textbf{file} è l'oggetto con i dati, mentre il \textbf{file descriptor} è la \textbf{finestra} chiamata \textbf{open file descriptor}, descrittiva del file.\\
+Il \textbf{file} è l'oggetto con i dati, mentre il \textbf{file descriptor} è l'identificatore di un file aperto all'interno di un processo.\\
+La \textbf{finestra} chiamata \textbf{open file description} contiene invece le informazioni relative all'apertura di un file.\\
 Tale finestra include:
 \begin{itemize}
     \item Il contenuto del file
@@ -1375,14 +1480,20 @@ Tale finestra include:
 Più file descriptor possono aprire un file contemporaneamente in posizioni diverse (con offset diversi).\\
 Le funzioni read e write operano su file descriptor.\\
 I file descriptor operano su file regolari, terminali, pipe e altro.
+Le letture in un file normale usano la posizione corrente associata all'apertura e, di lettura in lettura, la posizione avanza.\\
+Tale posizione appartiene alla open file description
 \subsubsection{Librerie}
 Queste sono le librerie necessarie da importare per usare l'interfaccia POSIX:
 \begin{lstlisting}[language=C]
+/*Dichiara open e i flag di apertura*/
 #include <fcntl.h> 
+/*Dichiara read, write e close*/
 #include <unistd.h>
-#include <stdlib.h>
+/*<sys/types.h> e altri header forniscono i tipi necessari secondo il contesto*/
+#include <stdio.h>
 \end{lstlisting}
 \subsubsection{Apertura file}
+La funzione per aprire un file in POSIX è \textbf{open}:
 \begin{lstlisting}[language=C]
 int fd = open("dati.txt", O_RDONLY)
 \end{lstlisting}
@@ -1404,26 +1515,37 @@ int fd = open("nuovo.txt", O_RDONLY | O_CREAT, 0644);
 \end{lstlisting}
 In questo caso apriamo un file in sola scrittura che viene creato se inesistente.\\
 Quando si usa \textbf{O\_CREAT} bisogna specificare l'argomento dei permessi (0644 qua).\\
+Se vogliamo fare in modo che l'apertura fallisca se il file esiste (quando vogliamo crearne uno senza sovrascriverne uno esistente), si usa \textbf{O\_EXCL} con O\_CREAT:
+\begin{lstlisting}[language=C]
+    int fd = open("nuovo.txt", O_WDONLY | O_CREAT | O_EXCL, 0644);
+\end{lstlisting}
 \subsubsection{Azzerare la lunghezza}
+Quello che serve è \textbf{O\_TRUNC}:
 \begin{lstlisting}[language=C]
 int fd = open("nuovo.txt", O_WRONLY | O_CREAT | O_TRUNC, 0644);
 \end{lstlisting}
 Se usato, azzera la lunghezza di un file, eliminando il contenuto
 \subsubsection{Aprire in append}
+Quello che serve è \textbf{O\_APPEND}:
 \begin{lstlisting}[language=C]
 int fd = open("nuovo.txt", O_WRONLY | O_CREAT | O_APPEND, 0644);
 \end{lstlisting}
 Questa modalità permette la scrittura in APPEND.
 \subsubsection{Chiusura di un file descriptor}
+Quando smettiamo di usare un file va chiuso con la funzione \textbf{close}:
 \begin{lstlisting}[language=C]
 if(close(fd) == -1) {
     perror("close");
 }
 \end{lstlisting}
-Se l'apertura fallisce, va chiuso il file.
+Se l'apertura fallisce, va chiuso il file.\\
+Inoltre, la funzione close ritorna -1 in caso di errore, altrimenti 0.\\
+Il descriptor viene rilasciato e può essere riutilizzato.
 \subsubsection{Lettura file}
 Per leggere dei byte da un file si usa la funzione \textbf{read}:
 \begin{lstlisting}[language=C]
+char buffer[32];
+/*ssize_t e' un size_t segnato (cosi da includere -1)*/
 ssize_t n = read(fd, buffer, sizeof buffer);
 \end{lstlisting}
 I parametri di tale funzione sono:
@@ -1437,7 +1559,7 @@ Se:
 \begin{itemize}
     \item n $>$ 0: letti esattamente n byte
     \item n == 0: fine del file, nel normale caso di lettura con esito positivo
-    \item n $<$ 0: lettura con esito negativo
+    \item n $<$ 0: errore, consultare errno
 \end{itemize}
 Read non aggiunge il terminatore nullo, infatti fare la prossima operazione senza preparare una stringa valida sarebbe scorretto:
 \begin{lstlisting}[language=C]
@@ -1455,11 +1577,167 @@ if(n == -1) perror("read")
 Vediamo un confronto con fgets:
 \begin{itemize}
     \item fgets: legge caratteri fino a newline, limite del buffer o fine file, produce una stringa C su successo
-    \item read: legge fino alla lunghezza richiesta e restituisce byte senza preoccuparsi di costruire stringhe
+    \item read: legge fino alla lunghezza richiesta e restituisce byte senza preoccuparsi di costruire stringhe o fermarsi a newline
 \end{itemize}
 \subsubsection{Scrittura in un file}
 Per scrivere in un file si usa la funzione \textbf{write}:
+\begin{lstlisting}[language=C]
+    ssize_t n = write(fd, buf, lunghezza);
+\end{lstlisting}
+Ecco i parametri:
+\begin{itemize}
+    \item \textbf{fd:} file descriptor destinazione
+    \item \textbf{buf:} indirizzo da cui prelevare byte
+    \item \textbf{lunghezza:} numero di byte da tentare di scrivere
+\end{itemize}
+Se:
+\begin{itemize}
+    \item $n >= 0$: numero di byte effettivamente scritti (può essere minore della richiesta)
+    \item $n == -1$: errore, consultarne errno
+\end{itemize}
+Per risolvere la scrittura parziale, bisogna ripartire dal punto in cui la funzione ha smesso di scrivere, ovvero da $n$ + byte gia scritti.
+\begin{lstlisting}[language=C]
+    /*Contatore dei bite scritti*/
+    size_t fatti = 0;
 
+    while (fatti < totale) {
+        ssize_t n = write(fd, buf + fatti , totale - fatti);
+        if (n <= 0) { /* errore o nessun progresso */ break; }
+        fatti += (size_t)n;
+    }
+\end{lstlisting}
+Confronto con fwrite:
+\begin{itemize}
+    \item \textbf{fwrite} opera su uno stream C e restituisce il numero di elementi completi scritti
+    \item \textbf{write} opera su un file descriptor e restituisce un conteggio di byte o -1 in caso di errore
+\end{itemize}
+\subsubsection{Errori POSIX}
+Tutte le chiamate appena viste (open, read, write, close) possono fallire ritornando -1.\\
+Quando una di queste fallisce, \textbf{errno} fornisce un codice per descrivere la causa.\\
+Non controlliamo errno per decidere se una chiamata riuscita sia fallita, prima semmai si controlla il valore restituito dalla funzione, se poi è negativo allora si controlla errno.\\
+errno è definito tramite:
+\begin{lstlisting}[language=C]
+    #include <errno.h>
+\end{lstlisting}
+Ecco alcune categorie di errore:
+\begin{itemize}
+    \item \textbf{ENOENT:} File o directory non esistente (No such file or directory (entry)).
+    \begin{lstlisting}[language=C]
+int fd = open("inesistente.txt", O_RDONLY);
+/* Fallisce: errno = ENOENT */
+    \end{lstlisting}
+
+    \item \textbf{EACCES:} Permessi insufficienti per accedere al file o alla directory (Permission denied).
+    \begin{lstlisting}[language=C]
+int fd = open("protetto.txt", O_WRONLY);
+/* Fallisce se non si hanno i permessi necessari */
+/* errno = EACCES */
+    \end{lstlisting}
+
+    \item \textbf{EEXIST:} Tipico dell'utilizzo di O\_CREAT insieme a O\_EXCL (File exists).
+    \begin{lstlisting}[language=C]
+int fd = open("dati.txt", O_CREAT | O_EXCL | O_WRONLY, 0644);
+/* Fallisce se dati.txt esiste gia' */
+/* errno = EEXIST */
+    \end{lstlisting}
+
+    \item \textbf{EMFILE:} Il processo ha raggiunto il limite di descrittori disponibili (Too many open files).
+    \begin{lstlisting}[language=C]
+int fd = open("dati.txt", O_RDONLY);
+/* Fallisce se il processo ha esaurito */
+/* i descrittori disponibili */
+/* errno = EMFILE */
+    \end{lstlisting}
+
+    \item \textbf{EBADF:} File descriptor non valido (Bad file descriptor), tipica di quando non si controlla se l'apertura è riuscita.
+    \begin{lstlisting}[language=C]
+int fd = -1; /* Da una lettura andata male */
+read(fd, buffer, sizeof(buffer));
+/* Fallisce: fd non e' valido */
+/* errno = EBADF */
+    \end{lstlisting}
+
+    \item \textbf{EAGAIN:} per operazioni non bloccanti (vanno avanti senza aspettare i dati non disponibili); si verifica quando la risorsa non è disponibile in questo momento, potrebbe però riuscire se riprovata più avanti (Resource temporarily unavailable).
+    \begin{lstlisting}[language=C]
+read()
+/* Fallisce perche non ha i suoi parametri */
+    \end{lstlisting}
+
+    \item \textbf{EWOULDBLOCK:} per operazioni non bloccanti; se l'istruzione viene eseguita il processo si bloccherebbe, per questo evita e restituisce questo errore (Operation would block).
+    \begin{lstlisting}[language=C]
+ssize_t n = read(fd, buffer, sizeof(buffer));
+/* In modalita' non bloccante, se la lettura */
+/* richiederebbe un'attesa: */
+/* n = -1 e errno = EWOULDBLOCK */
+    \end{lstlisting}
+
+    \item \textbf{EINTR:} Operazione interrotta da un segnale (Interrupted system call).
+    \begin{lstlisting}[language=C]
+ssize_t n = read(fd, buffer, sizeof(buffer));
+/* La read viene interrotta da un segnale */
+/* prima di leggere dati: */
+/* n = -1 e errno = EINTR */
+    \end{lstlisting}
+\end{itemize}
+perror produce un testo diagnostico utilizzando il codice corrente:
+\begin{lstlisting}[language=C]
+    if (fd == -1) {
+        perror("open");
+    }
+\end{lstlisting}
+Vediamo una semplice \textbf{retry per read} con EINTR:
+\begin{lstlisting}[language=C]
+    ssize_t n;
+    do {
+        n = read(fd, buf, sizeof buf);
+    } while (n == -1 && errno == EINTR);
+\end{lstlisting}
+\subsubsection{Rapporto con FILE *}
+FILE * è uno stream della libreria C, questo fornisce operazioni orientate a caratteri, righe e formati.\\
+La libreria può mantenere un buffer e propri indicatori di stato.\\
+Su un sistema POSIX, uno stream associato a un file può utilizzare un file descriptor sottostante.\\
+Il buffer del programma contiene i byte che vogliamo elaborare o scrivere, lo stream C può usare un buffer interno per rendere più efficienti alcune operazioni.\\
+La gestione di FILE * e quella di un descrittore non hanno automaticamente la stessa posizione osservabile in ogni momento.\\
+La funzione \textbf{fileno} ci permette di ottenere il file descriptor associato a uno stream:
+\begin{lstlisting}[language=C]
+    int fd = fileno(fp);
+\end{lstlisting}
+Non trasferisce la proprietà del descrittore al chiamante.\\
+POSIX fornisce \textbf{fdopen} per associare uno stream a un descrittore gia aperto:
+\begin{lstlisting}[language=C]
+    FILE *fp = fdopen(fd, "r");
+    if (fp == NULL) { /* gestire errore */ }
+\end{lstlisting}
+Il parametro d'accesso "mode" deve essere compatibile con le modalità di accesso del descrittore.\\
+Quando il descrittore viene chiuso, anche tutti i descrittori associati vengono chiusi.\\
+Non conviene mescolare chiamate di fgets e read perche potrebbero leggere da punti diversi del file (con diverso offset).\\
+In pratica dobbiamo usare l'interfaccia che conviene di più al momento:
+\begin{itemize}
+    \item fopen restituisce FILE *; open invece un int
+    \item fgets/fprintf interpretano righe/formati; read/write trattano byte
+    \item fclose gestisce lo stream; close gestisce il descrittore
+\end{itemize}
+
+
+\subsection{Standard 0, 1 e 2}
+All'avvio di molti programmi, il processo dispone dei descrittori $0$, $1$ e $2$.\\
+Per convenzione, questi sono rispettivamente:
+\begin{itemize}
+    \item Input standard (stdin)
+    \item Output standard (stdout)
+    \item Diagnostica standard (stderr)
+\end{itemize}
+Questi sono anche riferibili cosi per evitare di scrivere il numero ogni volta:
+\begin{lstlisting}[language=C]
+    STDIN_FILENO /* tipicamente 0 */
+    STDOUT_FILENO /* tipicamente 1 */
+    STDERR_FILENO /* tipicamente 2 */
+\end{lstlisting}
+Possiamo quindi trattarli come veri e propri file descriptor:
+\begin{lstlisting}
+    const char msg[] = "ciao\n";
+    write(STDOUT_FILENO , msg, sizeof msg - 1);
+\end{lstlisting}
 
 \section{Assembler ARMv7}
 \subsection{Tools}
