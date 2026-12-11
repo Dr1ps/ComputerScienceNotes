@@ -1450,6 +1450,70 @@ La funzione \textbf{rewind} sposta di nuovo la lettura all'inizio del file e azz
     rewind(fp);
 \end{lstlisting}
 I comandi \textbf{fseek} e \textbf{ftell} permettono di manipolare la posizione.
+
+\subsubsection{Riassunto valori d'errore}
+\begin{itemize}
+    \item \textbf{fopen()} : apre un file.
+    \begin{itemize}
+        \item Ritorna un puntatore \texttt{FILE*}.
+        \item In caso di errore ritorna \texttt{NULL}.
+    \end{itemize}
+
+    \item \textbf{fgets()} : legge una stringa da un file.
+    \begin{itemize}
+        \item Ritorna il puntatore alla stringa letta.
+        \item In caso di errore o EOF senza aver letto caratteri ritorna \texttt{NULL}.
+    \end{itemize}
+
+    \item \textbf{fgetc()} : legge un carattere da un file.
+    \begin{itemize}
+        \item Ritorna il carattere letto (come \texttt{int}).
+        \item In caso di errore o EOF ritorna \texttt{EOF}.
+    \end{itemize}
+
+    \item \textbf{fprintf()} : scrive dati formattati su un file.
+    \begin{itemize}
+        \item Ritorna il numero di caratteri scritti.
+        \item In caso di errore ritorna un valore negativo.
+    \end{itemize}
+
+    \item \textbf{fputs()} : scrive una stringa su un file.
+    \begin{itemize}
+        \item Ritorna un valore non negativo in caso di successo.
+        \item In caso di errore ritorna \texttt{EOF}.
+    \end{itemize}
+
+    \item \textbf{fputc()} : scrive un carattere su un file.
+    \begin{itemize}
+        \item Ritorna il carattere scritto (come \texttt{int}).
+        \item In caso di errore ritorna \texttt{EOF}.
+    \end{itemize}
+
+    \item \textbf{fscanf()} : legge dati formattati da un file.
+    \begin{itemize}
+        \item Ritorna il numero di elementi letti e assegnati.
+        \item In caso di errore di lettura prima di qualsiasi conversione, oppure EOF prima di qualsiasi conversione, ritorna \texttt{EOF}.
+    \end{itemize}
+
+    \item \textbf{fclose()} : chiude un file.
+    \begin{itemize}
+        \item Ritorna $0$ in caso di successo.
+        \item In caso di errore ritorna \texttt{EOF}.
+    \end{itemize}
+
+    \item \textbf{fwrite()} : scrive blocchi di dati su un file.
+    \begin{itemize}
+        \item Ritorna il numero di elementi scritti.
+        \item In caso di errore ritorna un numero minore del numero di elementi richiesti.
+    \end{itemize}
+
+    \item \textbf{fread()} : legge blocchi di dati da un file.
+    \begin{itemize}
+        \item Ritorna il numero di elementi letti.
+        \item In caso di errore o EOF ritorna un numero minore del numero di elementi richiesti (anche $0$).
+    \end{itemize}
+\end{itemize}
+
 \subsection{Interfaccia POSIX}
 Vediamo un altro modo per trattare i file, ovvero \textbf{POSIX}, un'interfaccia nata per sistemi portabili con sistema operativo UNIX.
 \begin{itemize}
@@ -1531,6 +1595,7 @@ Quello che serve è \textbf{O\_APPEND}:
 int fd = open("nuovo.txt", O_WRONLY | O_CREAT | O_APPEND, 0644);
 \end{lstlisting}
 Questa modalità permette la scrittura in APPEND.
+\paragraph{ATTENZIONE:} se si usa SOLO \textbf{O\_WRONLY} senza append o trunc allora la scrittura \textbf{sovrascrive} man mano che si scrive, per esempio se un file contiene "Ciao Mondo" e scriviamo "Ok", il risultato sarà "Okao Mondo".
 \subsubsection{Chiusura di un file descriptor}
 Quando smettiamo di usare un file va chiuso con la funzione \textbf{close}:
 \begin{lstlisting}[language=C]
@@ -1708,7 +1773,12 @@ POSIX fornisce \textbf{fdopen} per associare uno stream a un descrittore gia ape
     FILE *fp = fdopen(fd, "r");
     if (fp == NULL) { /* gestire errore */ }
 \end{lstlisting}
-Il parametro d'accesso "mode" deve essere compatibile con le modalità di accesso del descrittore.\\
+Il parametro d'accesso "mode" deve essere compatibile con le modalità di accesso del descrittore:
+\begin{itemize}
+    \item \texttt{O\_RDONLY} $\rightarrow$ \texttt{"r"}
+    \item \texttt{O\_WRONLY} $\rightarrow$ \texttt{"w"}, \texttt{"a"}
+    \item \texttt{O\_RDWR} $\rightarrow$ \texttt{"r"}, \texttt{"w"}, \texttt{"r+"}, \texttt{"w+"}, \texttt{"a"}, \texttt{"a+"}
+\end{itemize}
 Quando il descrittore viene chiuso, anche tutti i descrittori associati vengono chiusi.\\
 Non conviene mescolare chiamate di fgets e read perche potrebbero leggere da punti diversi del file (con diverso offset).\\
 In pratica dobbiamo usare l'interfaccia che conviene di più al momento:
