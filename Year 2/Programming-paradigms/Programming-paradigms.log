@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.1)  7 DEC 2026 10:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.1)  11 DEC 2026 13:59
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1043,7 +1043,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [42]
-<images/macchinaAstratta.png, id=1643, 449.88075pt x 154.77824pt>
+<images/macchinaAstratta.png, id=1653, 449.88075pt x 154.77824pt>
 File: images/macchinaAstratta.png Graphic file (type png)
 <use images/macchinaAstratta.png>
 Package pdftex.def Info: images/macchinaAstratta.png  used on input line 1574.
@@ -1059,7 +1059,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [43
 
 ]
-<images/interprete.png, id=1650, 593.21625pt x 392.667pt>
+<images/interprete.png, id=1660, 593.21625pt x 392.667pt>
 File: images/interprete.png Graphic file (type png)
 <use images/interprete.png>
 Package pdftex.def Info: images/interprete.png  used on input line 1583.
@@ -1083,7 +1083,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) has
                                                   \__shipout_drop_firstpage_...
 l.1599 \subsubsection{Operazioni primitive}
                                             <./images/macchinaAstratta.png> <./images/interprete.png>]
-<images/Compilatore.png, id=1659, 536.0025pt x 289.08pt>
+<images/Compilatore.png, id=1669, 536.0025pt x 289.08pt>
 File: images/Compilatore.png Graphic file (type png)
 <use images/Compilatore.png>
 Package pdftex.def Info: images/Compilatore.png  used on input line 1629.
@@ -1097,7 +1097,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [45]
-<images/ParserTree.png, id=1664, 536.0025pt x 308.352pt>
+<images/ParserTree.png, id=1674, 536.0025pt x 308.352pt>
 File: images/ParserTree.png Graphic file (type png)
 <use images/ParserTree.png>
 Package pdftex.def Info: images/ParserTree.png  used on input line 1649.
@@ -1227,7 +1227,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [57]
-<images/MiniCamlStructure.png, id=1918, 502.87875pt x 223.43475pt>
+<images/MiniCamlStructure.png, id=1928, 502.87875pt x 223.43475pt>
 File: images/MiniCamlStructure.png Graphic file (type png)
 <use images/MiniCamlStructure.png>
 Package pdftex.def Info: images/MiniCamlStructure.png  used on input line 2123.
@@ -1620,7 +1620,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [88]
-<images/ereditarietaMultipla.png, id=2522, 214.401pt x 148.1535pt>
+<images/ereditarietaMultipla.png, id=2532, 214.401pt x 148.1535pt>
 File: images/ereditarietaMultipla.png Graphic file (type png)
 <use images/ereditarietaMultipla.png>
 Package pdftex.def Info: images/ereditarietaMultipla.png  used on input line 3288.
@@ -1630,7 +1630,7 @@ Overfull \hbox (8.41913pt too wide) in paragraph at lines 3283--3291
 \OT1/cmr/m/n/12 Se tro-vi-amo co-munque del codice du-pli-cato in sot-to-classi della stessa su-per classe, potremmo
  []
 
-<images/diamondProblem.png, id=2523, 223.43475pt x 218.0145pt>
+<images/diamondProblem.png, id=2533, 223.43475pt x 218.0145pt>
 File: images/diamondProblem.png Graphic file (type png)
 <use images/diamondProblem.png>
 Package pdftex.def Info: images/diamondProblem.png  used on input line 3300.
@@ -1654,7 +1654,7 @@ File: lstlang1.sty 2025/11/14 1.11b listings language file
 ) (C:\Program Files\MiKTeX\tex/latex/listings\lstmisc.sty
 File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
 )
-<images/interfacceDispatchVector.png, id=2533, 314.3745pt x 216.81pt>
+<images/interfacceDispatchVector.png, id=2543, 314.3745pt x 216.81pt>
 File: images/interfacceDispatchVector.png Graphic file (type png)
 <use images/interfacceDispatchVector.png>
 Package pdftex.def Info: images/interfacceDispatchVector.png  used on input line 3319.
@@ -1717,7 +1717,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 3377--3378
 
  []
 
-<images/programmiSafe.png, id=2565, 508.90125pt x 130.68825pt>
+<images/programmiSafe.png, id=2575, 508.90125pt x 130.68825pt>
 File: images/programmiSafe.png Graphic file (type png)
 <use images/programmiSafe.png>
 Package pdftex.def Info: images/programmiSafe.png  used on input line 3384.
@@ -1766,26 +1766,36 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[97] (Programming-paradigms.aux)
+[97
+
+]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[98] (Programming-paradigms.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `Programming-paradigms.out' has not changed.
-(rerunfilecheck)             Checksum: A58C7E0763E0CB13383C89644F9AD3C1;36950.
+(rerunfilecheck)             Checksum: 0A6A84638763B8A47A8B973B3F2FD55F;37150.
  ) 
 Here is how much of TeX's memory you used:
- 35503 strings out of 467392
- 791607 string characters out of 5415745
- 1991920 words of memory out of 5000000
- 63005 multiletter control sequences out of 15000+600000
+ 35508 strings out of 467392
+ 791668 string characters out of 5415745
+ 1991923 words of memory out of 5000000
+ 63007 multiletter control sequences out of 15000+600000
  636093 words of font info for 69 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  107i,12n,118p,800b,2058s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Utente\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmitt10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on Programming-paradigms.pdf (97 pages, 1220155 bytes).
+Output written on Programming-paradigms.pdf (98 pages, 1222427 bytes).
 PDF statistics:
- 2948 PDF objects out of 2984 (max. 8388607)
- 1354 named destinations out of 1440 (max. 500000)
- 1874 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 2963 PDF objects out of 2984 (max. 8388607)
+ 1357 named destinations out of 1440 (max. 500000)
+ 1890 words of extra memory for PDF output out of 10000 (max. 10000000)
 

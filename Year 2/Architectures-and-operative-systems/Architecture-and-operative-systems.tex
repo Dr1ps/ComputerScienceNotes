@@ -2092,8 +2092,379 @@ La logica quindi è:
 \end{figure}
 Adesso possiamo dire di aver risolto tutte le dipendenze RAW.\\
 Non bisogna implementare niente per risolvere le WAR, in quanto sono antidipendenze, però dobbiamo modificare l'architettura ancora una volta per gestire le \textbf{dipendenze di controllo} (salti).\\
+Normalmente, il processore mette in pipeline le istruzioni dopo quella del salto condizionale senza sapere (o aver previsto erroneamente) se il salto verrà effettuato o no, questo può creare problemi perche se sono state caricate delle istruzioni in pipeline che in
+realtà non servivano allora vanno tolte.\\
+Nello stato attuale, il processore prevede che i salti non verranno effettuati e procede ad eseguire le istruzioni in sequenza finche non viene eventualmente generato PCSrcW per selezionare il prossimo PC da ResultW. Se ciò succede, ovvero il salto andava fatto, le 4 operazioni successive
+sono state svolte invano e va svuotata la pipeline, facendoci perdere 4 cicli di clock preziosi.\\
+Questa perdita si può ridurre a 2 cicli di clock con la gestione dei salti tramite \textbf{stalli}.\\
+La decisione del salto viene anticipata al ciclo 3 invece che al 5, le modifiche necessarie sono apportate nella foto seguente:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/gestioneSaltiPipeline.png}
+    \caption{Implementazione dei salti in processore pipeline}
+    \label{fig:gestioneSaltiPipeline}
+\end{figure}
+Si aggiunge un multiplexer di salto prima di PC per selezionare la destinazione di salto da ALUResultE e il segnale BranchTakenE che viene attivato quando il salto è effettuato.\\
+Quando un salto viene effettuato, i registri di pipeline che contengono le due istruzioni successive (Fetch e Decode) devono svuotarsi: la pipeline va quindi in stallo allo stadio Fetch (stallo = svuotamento dei registri dopo).\\
+Vediamo la logica:
+\begin{lstlisting}
+    // Attivato quando e' in corso una scrittura nel PC da parte di un istruzione che si trova in Decode, Execute o Memory
+    PCWrPendingF = PCSrcD + PCSrcE + PCSrcM;
 
-\subsection{Ottimizzazione codice assembler}
+    // Si blocca normalmente se ci sono dipendenze
+    StallD = LDRstall;
+
+    // Stadio di fetch entra in stall se e' in corso un aggiornamento oltre che qualche dipendenza
+    StallF = LDRstall + PCWrPendingF;
+
+    // Oltre al caso delle dipendenze, Pipeline Execute viene svuotato quando viene effettuato un salto
+    FlushE = LDRstall + BranchTakenE;
+
+    // Uguale per decode
+    FlushD = PCWrPendingF + PCSrcW + BranchTakenE;
+\end{lstlisting}
+\subsection{Ottimizzazione del codice Assembly}
+L'ottimizzazione del codice Assembly rappresenta un aspetto fondamentale
+nella progettazione e nell'analisi delle prestazioni delle microarchitetture.
+A parità di funzionalità svolta, differenti sequenze di istruzioni possono
+produrre tempi di esecuzione sensibilmente diversi, a causa delle modalità
+con cui il processore gestisce la pipeline, le dipendenze tra istruzioni,
+l'accesso alla memoria e la predizione dei salti.\\
+Nel caso dell'architettura ARMv7, l'ottimizzazione deve tenere conto sia
+delle caratteristiche dell'Instruction Set Architecture (ISA), sia delle
+specifiche della microarchitettura utilizzata. Infatti, processori differenti
+che implementano ARMv7 possono presentare latenze, profondità della pipeline
+e capacità di esecuzione diverse.\\
+L'obiettivo non consiste esclusivamente nel ridurre il numero di istruzioni
+eseguite, ma soprattutto nel migliorare il parallelismo a livello di
+istruzioni (Instruction Level Parallelism, ILP), riducendo i cicli di clock
+necessari per completare un determinato lavoro.
+
+\subsubsection{Costo delle istruzioni e cause degli stalli}
+Il tempo di esecuzione di un programma Assembly non dipende unicamente dal
+numero di istruzioni presenti, ma anche dal costo temporale delle singole
+operazioni e dalle dipendenze che si instaurano durante la loro esecuzione.\\
+Nelle microarchitetture ARMv7, alcune categorie di istruzioni possono
+introdurre latenze maggiori rispetto alle semplici operazioni aritmetiche.
+In particolare, è possibile individuare le seguenti situazioni:
+\begin{itemize}
+    \item \textbf{Salti condizionati (BNE, BEQ, BGT) e non:} possono interrompere
+    il flusso previsto dalla pipeline. Una predizione errata del salto
+    comporta il recupero del flusso corretto e lo scarto delle istruzioni
+    eventualmente già caricate. Si aggiungono \textbf{2 cicli di stallo}
+    \item \textbf{Dipendenze tra istruzioni:} quando un'istruzione necessita
+    del risultato prodotto da un'istruzione precedente, può essere
+    necessario attendere che il dato sia disponibile. Si aggiunge \textbf{1 ciclo di stallo}
+    \paragraph{ATTENZIONE:} anche questo corrisponde ad un salto:
+    \begin{lstlisting}
+        POP{PC}
+        @ oppure
+        MOV PC, LR
+    \end{lstlisting}
+\end{itemize}
+\subsubsection{Rapporto istruzioni/cicli: IPC e CPI}
+Un parametro fondamentale per valutare l'efficienza di una sequenza
+Assembly è il rapporto tra il numero di istruzioni completate e il numero
+di cicli di clock impiegati.
+Si definisce \textbf{Instructions Per Cycle} (IPC):
+\[
+IPC = \frac{N_{\text{istruzioni}}}{N_{\text{cicliClock}}}
+\]
+Il parametro inverso è il \textit{Cycles Per Instruction} (CPI):
+\[
+CPI = \frac{N_{\text{cicliClock}}}{N_{\text{istruzioni}}}
+\]
+Un IPC elevato indica che il processore riesce a completare un numero
+maggiore di istruzioni per ogni ciclo di clock. Viceversa, un CPI elevato
+indica una maggiore quantità di cicli necessari per completare ciascuna
+istruzione.\\
+I due parametri sono inversamente proporzionali:
+\[
+IPC = \frac{1}{CPI}
+\]
+Questa relazione vale quando si utilizzano le stesse definizioni di
+istruzioni e cicli per entrambe le misure.\\
+Vogliamo avvicinarci il più possibile a:
+\[
+IPC = 1/1 = 1
+\]
+Questo perchè è difficile avere più istruzioni che cicli di clock, a meno che non si usino multicore o componenti superscalari (piu operazioni contemporaneamente).\\
+Il numero di cicli può essere interpretato, in modo semplificato, come
+la somma dei cicli necessari all'esecuzione ideale (pari al numero delle istruzioni effettuate) e dei cicli aggiuntivi
+introdotti dalle condizioni che limitano il parallelismo:
+\[
+C_{\text{tot}} =
+C_{\text{ideali}} +
+C_{\text{stall}} +
+C_{\text{branch}} +
+C_{\text{memory}}
+\]
+Questa espressione rappresenta un modello concettuale: le diverse
+penalità possono sovrapporsi e non devono necessariamente essere
+sommate come quantità indipendenti.\\
+Per esempio, si considerino due implementazioni equivalenti di un
+algoritmo:
+\[
+\begin{array}{c|c|c|c}
+\text{Implementazione} & \text{Istruzioni} & \text{Cicli} & IPC \\
+\hline
+\text{Originale} & 100 & 150 & 0.67 \\
+\text{Ottimizzata} & 80 & 100 & 0.80
+\end{array}
+\]
+L'implementazione ottimizzata presenta un IPC superiore e richiede
+meno cicli per completare il lavoro.
+\paragraph{ATTENZIONE:} nel contare le istruzioni bisogna tenere di conto dei cicli: il totale delle istruzioni in un blocco di ciclo va moltiplicato per il numero totale di iterazioni.
+\subsubsection{Tecniche di ottimizzazione}
+Le tecniche di ottimizzazione Assembly permettono di ridurre il numero
+di istruzioni eseguite, limitare le dipendenze e migliorare l'utilizzo
+delle risorse interne del processore.\\
+Di seguito vengono presentate alcune delle tecniche più utilizzate,
+con particolare riferimento all'architettura ARMv7.
+\subsubsection{Loop Unrolling}
+Il \textbf{Loop Unrolling} consiste nell'espandere il corpo di un ciclo,
+ripetendo più volte le operazioni al suo interno e riducendo così il
+numero di salti condizionati e di istruzioni dedicate al controllo
+del ciclo.\\
+Questa tecnica permette inoltre di esporre maggiori opportunità di
+parallelismo tra istruzioni indipendenti.\\
+Si consideri il seguente ciclo, che somma gli elementi di un array:
+\begin{lstlisting}
+@ r0 = indirizzo array
+@ r1 = numero elementi
+@ r2 = accumulatore
+
+MOV r2, #0
+
+loop:
+    LDR r3, [r0], #4
+    ADD r2, r2, r3
+    SUBS r1, r1, #1
+    BNE loop
+\end{lstlisting}
+Una possibile versione ottimizzata utilizza un fattore di unrolling
+pari a quattro:
+\begin{lstlisting}
+@ Si assume che r1 sia multiplo di 4
+@ e che r0 sia opportunamente allineato.
+
+MOV r2, #0
+
+loop:
+    LDR  r3, [r0], #4
+    ADD  r2, r2, r3
+
+    LDR  r4, [r0], #4
+    ADD  r2, r2, r4
+
+    LDR  r5, [r0], #4
+    ADD  r2, r2, r5
+
+    LDR  r6, [r0], #4
+    ADD  r2, r2, r6
+
+    SUBS r1, r1, #4
+    BNE  loop
+\end{lstlisting}
+In questo caso, quattro iterazioni vengono eseguite all'interno di
+un singolo ciclo. Si riduce quindi il numero di istruzioni di controllo
+e di salti condizionati. In particolare, qua si evitano di fare:
+\[
+2_{tempiStalloDiSalto} \cdot (4_{indiceUnrolling} - 1) = 8\ cicli\ clock\ per\ ciclo\ while
+\]
+Un loop unrolling può essere:
+\begin{itemize}
+    \item \textbf{Partial:} parziale, come visto sopra
+    \item \textbf{Full:} si estende tutto il ciclo, togliendo i controlli di ciclo come salti e CMP (in questo caso SUB)
+\end{itemize}
+L'unrolling presenta anche alcuni svantaggi: aumenta la dimensione
+del codice, può incrementare la pressione sui registri e può peggiorare
+l'utilizzo della cache delle istruzioni.
+\subsubsection{Function Inlining}
+L'\textbf{inlining} consiste nel sostituire una chiamata a funzione
+con il codice corrispondente al suo corpo.\\
+Una chiamata a funzione può richiedere operazioni aggiuntive, come
+il salvataggio dei registri, la gestione del collegamento di ritorno
+e stalli legati a salti.\\
+Si consideri una funzione che esegue una semplice somma:
+\begin{lstlisting}
+@ Funzione somma
+somma:
+    ADD r0, r0, r1
+    MOV PC, LR
+
+@ Chiamata
+BL somma
+\end{lstlisting}
+Quando la funzione è molto semplice e viene richiamata frequentemente,
+il costo della chiamata può risultare significativo rispetto al lavoro
+effettivamente svolto.\\
+L'inlining elimina il trasferimento del controllo:
+\begin{lstlisting}
+@ Codice equivalente senza chiamata
+ADD r0, r0, r1
+\end{lstlisting}
+Questa tecnica può ridurre l'overhead delle chiamate e facilitare
+ulteriori ottimizzazioni, come la propagazione delle costanti e
+l'eliminazione di istruzioni ridondanti.
+Il principale svantaggio è l'aumento della dimensione del codice,
+che può influire negativamente sulla instruction cache.
+\subsubsection{Instruction Scheduling}
+L'\textbf{Instruction Scheduling} consiste nel riordinare le istruzioni
+in modo da ridurre le dipendenze e sfruttare meglio le unità funzionali
+del processore.\\
+Il riordinamento deve preservare le dipendenze necessarie a garantire
+la correttezza del programma.\\
+Si consideri il seguente esempio:
+\begin{lstlisting}
+LDR r0, [r1]
+ADD r2, r0, r3
+
+LDR r4, [r5]
+ADD r6, r4, r7
+\end{lstlisting}
+Le due operazioni di caricamento sono indipendenti, ma ciascuna
+istruzione ADD dipende dal rispettivo caricamento (RAW).
+Una sequenza alternativa permette di separare le istruzioni dipendenti:
+\begin{lstlisting}
+LDR r0, [r1]
+LDR r4, [r5]
+
+ADD r2, r0, r3
+ADD r6, r4, r7
+\end{lstlisting}
+In questo modo, il processore può sfruttare l'intervallo tra i
+caricamenti e il loro utilizzo per eseguire altre operazioni.\\
+La tecnica è particolarmente utile nelle pipeline in cui la latenza
+degli accessi alla memoria può causare stalli (delle dipendenze).
+\subsubsection{Strength Reduction}
+La \textbf{Strength Reduction} consiste nel sostituire operazioni
+computazionalmente più costose con operazioni equivalenti meno
+costose.\\
+Un esempio è rappresentato dalla sostituzione di una moltiplicazione
+per una potenza di due con uno shift.
+\begin{lstlisting}
+@ x = r0
+@ Risultato in r1
+
+MOV r2, #8
+MUL r1, r0, r2  @ x * 8
+\end{lstlisting}
+La stessa operazione può essere realizzata utilizzando uno
+spostamento a sinistra:
+\begin{lstlisting}
+LSL r1, r0, #3
+\end{lstlisting}
+Infatti:
+\[
+x \cdot 8 = x \cdot 2^3 = x \ll 3
+\]
+Questa sostituzione può risultare vantaggiosa in termini di latenza
+e utilizzo delle risorse, anche se il beneficio dipende dal processore
+e dalla possibilità di utilizzare lo shift direttamente all'interno
+di altre istruzioni ARM.
+La trasformazione deve inoltre preservare il comportamento rispetto
+all'overflow e alla rappresentazione dei dati.
+\subsubsection{Riduzione degli accessi alla memoria}
+Gli accessi alla memoria possono rappresentare una delle principali
+cause di rallentamento, soprattutto quando i dati non sono disponibili
+nella cache più vicina al processore.\\
+Una possibile ottimizzazione consiste nel riutilizzare i dati già
+caricati nei registri, evitando caricamenti ripetuti.\\
+Si consideri il seguente codice:
+\begin{lstlisting}
+LDR r0, [r1]
+ADD r2, r0, #1
+
+LDR r0, [r1]
+ADD r3, r0, #2
+\end{lstlisting}
+Entrambe le operazioni leggono lo stesso indirizzo di memoria.\\
+È possibile eliminare il secondo caricamento:
+\begin{lstlisting}
+LDR r0, [r1]
+ADD r2, r0, #1
+ADD r3, r0, #2
+\end{lstlisting}
+Il numero di accessi alla memoria viene ridotto e il dato viene
+riutilizzato direttamente dal registro.\\
+Questa tecnica è particolarmente efficace quando gli accessi
+ripetuti causano cache miss o quando la latenza della memoria
+è elevata.
+\subsubsection{Ottimizzazione dei salti condizionati}
+I salti condizionati possono influenzare significativamente
+le prestazioni delle pipeline dotate di branch prediction.\\
+Una predizione errata comporta lo svuotamento parziale o totale
+della pipeline e il successivo caricamento delle istruzioni
+appartenenti al percorso corretto.\\
+Quando possibile, è opportuno ridurre il numero di salti oppure
+organizzare il codice in modo da rendere più prevedibile il flusso
+di esecuzione.\\
+Un esempio è rappresentato dalla sostituzione di una struttura
+condizionale con istruzioni condizionali ARM:
+\begin{lstlisting}
+CMP r0, #0
+BEQ fine
+
+ADD r1, r1, #1
+
+fine:
+\end{lstlisting}
+Una possibile alternativa, in modalità ARM e con supporto
+all'esecuzione condizionale, è:
+\begin{lstlisting}
+CMP r0, #0
+ADDNE r1, r1, #1
+\end{lstlisting}
+In questo caso non viene eseguito un salto esplicito, ma l'istruzione
+ADD viene eseguita soltanto quando la condizione NE è verificata.\\
+La rimozione del salto può evitare una penalità di branch prediction (stalli).\\
+Tuttavia, l'esecuzione condizionale non è sempre più veloce:
+dipende dalla frequenza con cui la condizione è verificata,
+dalla microarchitettura e dalle caratteristiche della pipeline.
+\subsubsection{Ottimizzazione dell'utilizzo dei registri}
+L'utilizzo efficiente dei registri generali permette di ridurre
+il numero di caricamenti e salvataggi dalla memoria.\\
+Una buona organizzazione dei dati consente inoltre di diminuire
+le dipendenze tra istruzioni e di favorire il parallelismo.\\
+Si consideri un esempio nel quale un valore viene caricato e
+successivamente salvato in memoria:
+\begin{lstlisting}
+LDR r0, [r1]
+STR r0, [r2]
+
+LDR r0, [r3]
+ADD r4, r0, #1
+STR r4, [r3]
+\end{lstlisting}
+Quando la semantica del programma permette di mantenere il dato
+in un registro, è possibile evitare accessi non necessari alla memoria.\\
+Vediamo la soluzione ottimizzata:
+\begin{lstlisting}
+LDR r0, [r1]
+STR r0, [r2]
+
+ADD r0, r0, #1
+STR r0, [r3]
+\end{lstlisting}
+\subsubsection{Considerazioni finali}
+Le tecniche descritte dimostrano come l'ottimizzazione Assembly
+non debba essere limitata alla riduzione del numero di istruzioni.\\
+È necessario considerare anche il comportamento della pipeline,
+le dipendenze tra operazioni, la gerarchia di memoria e le capacità
+di esecuzione della specifica microarchitettura.\\
+In particolare, tecniche come loop unrolling e instruction scheduling
+permettono di aumentare il parallelismo a livello di istruzioni,
+mentre l'inlining e la strength reduction possono ridurre il costo
+computazionale e l'overhead del controllo del flusso.\\
+L'efficacia delle ottimizzazioni deve essere verificata sperimentalmente
+sul processore di destinazione, misurando il numero di cicli, le
+istruzioni completate e gli eventuali eventi di stall.\\
+Il confronto tra IPC, CPI e tempo di esecuzione permette infine
+di determinare se le modifiche apportate producono un miglioramento
+reale delle prestazioni, evitando di considerare automaticamente
+più efficiente una sequenza Assembly soltanto perché contiene
+un numero inferiore di istruzioni.
 
 \section{Altro}
 \paragraph{Rete combinatoria:} il comportamento dipende solo dagli ingressi attuali.

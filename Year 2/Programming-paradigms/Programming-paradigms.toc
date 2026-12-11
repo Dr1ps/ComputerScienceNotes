@@ -241,16 +241,18 @@
 \contentsline {paragraph}{Linguaggio di programmazione safe:}{94}{subsection.18.1}%
 \contentsline {subsection}{\numberline {18.2}Storia e caratteristiche di Rust}{94}{subsection.18.2}%
 \contentsline {subsection}{\numberline {18.3}Sintassi}{95}{subsection.18.3}%
-\contentsline {section}{\numberline {19}Esercizi}{96}{section.19}%
-\contentsline {subsection}{\numberline {19.1}Esercizio 1}{96}{subsection.19.1}%
-\contentsline {paragraph}{Soluzione (non controllata):}{96}{Item.19}%
-\contentsline {subsection}{\numberline {19.2}Esercizio 2}{96}{subsection.19.2}%
-\contentsline {paragraph}{Soluzione}{96}{Item.25}%
-\contentsline {subsection}{\numberline {19.3}Esercizio 3}{96}{subsection.19.3}%
-\contentsline {paragraph}{Soluzione}{96}{Item.28}%
-\contentsline {subsection}{\numberline {19.4}Esercizio 4}{97}{subsection.19.4}%
-\contentsline {paragraph}{Soluzione}{97}{Item.36}%
-\contentsline {subsection}{\numberline {19.5}Esercizio 5}{97}{subsection.19.5}%
-\contentsline {paragraph}{Soluzione}{97}{subsection.19.5}%
-\contentsline {subsection}{\numberline {19.6}Esercizio 6}{97}{subsection.19.6}%
-\contentsline {paragraph}{Soluzione}{97}{Item.39}%
+\contentsline {section}{\numberline {19}Altro}{96}{section.19}%
+\contentsline {subsection}{\numberline {19.1}Esame scritto}{96}{subsection.19.1}%
+\contentsline {section}{\numberline {20}Esercizi}{97}{section.20}%
+\contentsline {subsection}{\numberline {20.1}Esercizio 1}{97}{subsection.20.1}%
+\contentsline {paragraph}{Soluzione (non controllata):}{97}{Item.19}%
+\contentsline {subsection}{\numberline {20.2}Esercizio 2}{97}{subsection.20.2}%
+\contentsline {paragraph}{Soluzione}{97}{Item.25}%
+\contentsline {subsection}{\numberline {20.3}Esercizio 3}{97}{subsection.20.3}%
+\contentsline {paragraph}{Soluzione}{97}{Item.28}%
+\contentsline {subsection}{\numberline {20.4}Esercizio 4}{98}{subsection.20.4}%
+\contentsline {paragraph}{Soluzione}{98}{Item.36}%
+\contentsline {subsection}{\numberline {20.5}Esercizio 5}{98}{subsection.20.5}%
+\contentsline {paragraph}{Soluzione}{98}{subsection.20.5}%
+\contentsline {subsection}{\numberline {20.6}Esercizio 6}{98}{subsection.20.6}%
+\contentsline {paragraph}{Soluzione}{98}{Item.39}%

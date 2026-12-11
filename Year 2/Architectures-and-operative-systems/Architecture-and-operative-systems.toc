@@ -114,16 +114,29 @@
 \contentsline {paragraph}{Condizioni di Bernstein:}{70}{lstnumber.-42.2}%
 \contentsline {paragraph}{Control Dependency (dipendenza di controllo, salto):}{70}{lstnumber.-42.2}%
 \contentsline {subsubsection}{\numberline {10.3.2}Risoluzione dipendenze}{70}{subsubsection.10.3.2}%
-\contentsline {subsection}{\numberline {10.4}Ottimizzazione codice assembler}{72}{subsection.10.4}%
-\contentsline {section}{\numberline {11}Altro}{73}{section.11}%
-\contentsline {paragraph}{Rete combinatoria:}{73}{section.11}%
-\contentsline {paragraph}{Rete sequenziale:}{73}{section.11}%
-\contentsline {section}{\numberline {12}Esercizi}{74}{section.12}%
-\contentsline {subsection}{\numberline {12.1}Cosa calcola una rete}{74}{subsection.12.1}%
-\contentsline {subsubsection}{\numberline {12.1.1}Descrizione}{74}{subsubsection.12.1.1}%
-\contentsline {subsubsection}{\numberline {12.1.2}Soluzione}{74}{subsubsection.12.1.2}%
-\contentsline {paragraph}{Algebra booleana}{74}{subsubsection.12.1.2}%
-\contentsline {paragraph}{Mappe di Kernaugh}{75}{subsubsection.12.1.2}%
-\contentsline {subsection}{\numberline {12.2}Circuito di una sveglia}{75}{subsection.12.2}%
-\contentsline {subsubsection}{\numberline {12.2.1}Descrizione}{75}{subsubsection.12.2.1}%
-\contentsline {subsubsection}{\numberline {12.2.2}Soluzione}{75}{subsubsection.12.2.2}%
+\contentsline {subsection}{\numberline {10.4}Ottimizzazione del codice Assembly}{74}{subsection.10.4}%
+\contentsline {subsubsection}{\numberline {10.4.1}Costo delle istruzioni e cause degli stalli}{74}{subsubsection.10.4.1}%
+\contentsline {paragraph}{ATTENZIONE:}{74}{subsubsection.10.4.1}%
+\contentsline {subsubsection}{\numberline {10.4.2}Rapporto istruzioni/cicli: IPC e CPI}{74}{subsubsection.10.4.2}%
+\contentsline {paragraph}{ATTENZIONE:}{75}{subsubsection.10.4.2}%
+\contentsline {subsubsection}{\numberline {10.4.3}Tecniche di ottimizzazione}{75}{subsubsection.10.4.3}%
+\contentsline {subsubsection}{\numberline {10.4.4}Loop Unrolling}{75}{subsubsection.10.4.4}%
+\contentsline {subsubsection}{\numberline {10.4.5}Function Inlining}{77}{subsubsection.10.4.5}%
+\contentsline {subsubsection}{\numberline {10.4.6}Instruction Scheduling}{77}{subsubsection.10.4.6}%
+\contentsline {subsubsection}{\numberline {10.4.7}Strength Reduction}{78}{subsubsection.10.4.7}%
+\contentsline {subsubsection}{\numberline {10.4.8}Riduzione degli accessi alla memoria}{78}{subsubsection.10.4.8}%
+\contentsline {subsubsection}{\numberline {10.4.9}Ottimizzazione dei salti condizionati}{79}{subsubsection.10.4.9}%
+\contentsline {subsubsection}{\numberline {10.4.10}Ottimizzazione dell'utilizzo dei registri}{79}{subsubsection.10.4.10}%
+\contentsline {subsubsection}{\numberline {10.4.11}Considerazioni finali}{80}{subsubsection.10.4.11}%
+\contentsline {section}{\numberline {11}Altro}{81}{section.11}%
+\contentsline {paragraph}{Rete combinatoria:}{81}{section.11}%
+\contentsline {paragraph}{Rete sequenziale:}{81}{section.11}%
+\contentsline {section}{\numberline {12}Esercizi}{82}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Cosa calcola una rete}{82}{subsection.12.1}%
+\contentsline {subsubsection}{\numberline {12.1.1}Descrizione}{82}{subsubsection.12.1.1}%
+\contentsline {subsubsection}{\numberline {12.1.2}Soluzione}{82}{subsubsection.12.1.2}%
+\contentsline {paragraph}{Algebra booleana}{82}{subsubsection.12.1.2}%
+\contentsline {paragraph}{Mappe di Kernaugh}{83}{subsubsection.12.1.2}%
+\contentsline {subsection}{\numberline {12.2}Circuito di una sveglia}{83}{subsection.12.2}%
+\contentsline {subsubsection}{\numberline {12.2.1}Descrizione}{83}{subsubsection.12.2.1}%
+\contentsline {subsubsection}{\numberline {12.2.2}Soluzione}{83}{subsubsection.12.2.2}%
