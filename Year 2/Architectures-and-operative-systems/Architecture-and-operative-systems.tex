@@ -1470,9 +1470,9 @@ loop:
 \end{lstlisting}
 Qui, BNE controlla il flag $Z$, il quale è "1" se la contatore arriva a 0.
 
-\subsection{Formato delle istruzioni}
+\section{Formato delle istruzioni}
 Tutti questi comandi hanno delle strutture comuni tra loro per essere eseguiti, andiamole a vedere.\\
-\subsubsection{Istruzione operativa}
+\subsection{Istruzione operativa}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{images/istruzioneOperativa.png}
@@ -1506,7 +1506,7 @@ Tutti questi comandi hanno delle strutture comuni tra loro per essere eseguiti, 
         \item \textbf{Bit 4:} se è "$0$", allora abbiamo un register, altrimenti uno shifted register con bit7 = 0.
     \end{itemize}
 \end{itemize}
-\subsubsection{Istruzione di Memoria}
+\subsection{Istruzione di Memoria}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{images/IstruzioneDiMemoria.png}
@@ -1536,7 +1536,7 @@ Tutti questi comandi hanno delle strutture comuni tra loro per essere eseguiti, 
         \item Se $I = 0$, allora è register.
     \end{itemize}
 \end{itemize}
-\subsubsection{Istruzione di salto}
+\subsection{Istruzione di salto}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{images/IstruzioneDiSalto.png}
@@ -1559,7 +1559,7 @@ Tutti questi comandi hanno delle strutture comuni tra loro per essere eseguiti, 
     \end{itemize}
     \item \textbf{Imm24:} etichetta rappresentata in numero di istruzioni da saltare a partire da $PC + 8$, memorizzato in C2 in quanto può essere negativo per effettuare salti all'indietro.
 \end{itemize}
-\subsubsection{Opcode}
+\subsection{Opcode}
 L'opcode in assembly si trova accanto ad un'operazione ed indica varie cose:
 \[
 e0821003\ ADD\ R_1,\ R_2,\ R_3
