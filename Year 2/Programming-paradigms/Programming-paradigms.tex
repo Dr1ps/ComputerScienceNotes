@@ -226,16 +226,26 @@ Il lambda calculus utilizza questa segnatura:
   \item . = separa la variabile dal corpo
 \end{itemize}
 La legge di corrispondenza corrisponde a:
-\[
-f(x) = x
-\]
-Ovvero la funzione identità.\\
+\begin{lstlisting}
+  function f (x) = {
+    return x;
+  }
+\end{lstlisting}
+Ovvero la funzione identità.
 \subsubsection{Applicazione}
 Per attualizzare questa segnatura si fa cosi e si chiama \textbf{applicazione}:
 \[
 (\lambda x.x)z = z
 \]
 Con "z" come \textbf{parametro attuale}.
+\begin{lstlisting}
+  function f (x) = {
+    return x;
+  }
+
+  // Ritorna "z"
+  f(z);
+\end{lstlisting}
 \subsubsection{Funzione costante}
 Vediamo adesso un esempio di \textbf{funzione costante}:
 \[
@@ -245,15 +255,28 @@ Vediamo adesso un esempio di \textbf{funzione costante}:
 (\lambda x.y)z = y
 \]
 L'output non dipende dall'input (parametro formale).
-\subsubsection{Funzioni annidate}
+\begin{lstlisting}
+  function f (x) = {
+    return y;
+  }
+
+  // Ritorna "y"
+  f(z); 
+\end{lstlisting}
+\subsubsection{Funzioni con più parametri}
 Addirittura, esistono annidamenti di funzioni:
 \[
 \lambda x.\lambda y.x
 \]
 Questo aspetta due parametri in input e restituisce sempre il primo, corrisponde a:
-\[
-f(x,y) = x
-\]
+\begin{lstlisting}
+  function f (x, y) = {
+    return x;
+  }
+
+  // Ritorna "z"
+  f(z, w); 
+\end{lstlisting}
 \[
 ((\lambda x.\lambda y.x)z)w = (\lambda y.z)w = z
 \]
@@ -679,32 +702,27 @@ In "SUCC" la $n$ segna quante volte svolgere $s$ su $z$ (quindi potrebbe anche e
 \subsection{Sintassi}
 \[
 \begin{aligned}
-  E &= 
-\end{aligned}
-\]
-\[
-\begin{aligned}
-  E &= TRUE
-    &= FALSE
-    &= NV
-    &= if\ E\ then\ E\ else\ E
-    &= succ\ E
-    &= pred\ E
+  E &= TRUE\\
+    &= FALSE\\
+    &= NV\\
+    &= if\ E\ then\ E\ else\ E\\
+    &= succ\ E\\
+    &= pred\ E\\
     &= isZero\ E
 \end{aligned}
 \]
 \[
 \begin{aligned}
-  V &= TRUE
-    &= FALSE
+  V &= TRUE\\
+    &= FALSE\\
     &= NV
 \end{aligned}
 \]
 \[
 \begin{aligned}
-  NV &= 0
-     &= 1
-     &= 2
+  NV &= 0\\
+     &= 1\\
+     &= 2\\
      &= \dots
 \end{aligned}
 \]
