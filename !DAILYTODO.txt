@@ -3,7 +3,6 @@
 - do last exercises in pdf
 - esercizi: https://elearning.di.unipi.it/pluginfile.php/91861/course/section/7453/EsercizioLambdaEsploso.html
 (Copia esercizi su file)
-Aggiungere tutti i tipi di OCaml (sezione)
 Aggiungere codice delle funzioni di eval dell'interprete in MiniCaml
 Controllare che la sezione MiniCaml abbia tutto (regole e tipi)
 Java Generics e collection

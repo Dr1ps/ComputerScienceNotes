@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.3.16)  14 DEC 2026 17:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.3.16)  17 DEC 2026 14:09
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -658,6 +658,50 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [3]
+Overfull \hbox (4.17778pt too wide) detected at line 136
+\OT1/cmr/m/n/12 10.22.10 
+ []
+
+
+Overfull \hbox (4.17778pt too wide) detected at line 137
+\OT1/cmr/m/n/12 10.22.11 
+ []
+
+
+Overfull \hbox (4.17778pt too wide) detected at line 138
+\OT1/cmr/m/n/12 10.22.12 
+ []
+
+
+Overfull \hbox (4.17778pt too wide) detected at line 139
+\OT1/cmr/m/n/12 10.22.13 
+ []
+
+
+Overfull \hbox (4.17778pt too wide) detected at line 140
+\OT1/cmr/m/n/12 10.22.14 
+ []
+
+
+Overfull \hbox (4.17778pt too wide) detected at line 141
+\OT1/cmr/m/n/12 10.22.15 
+ []
+
+
+Overfull \hbox (4.17778pt too wide) detected at line 142
+\OT1/cmr/m/n/12 10.22.16 
+ []
+
+
+Overfull \hbox (4.17778pt too wide) detected at line 143
+\OT1/cmr/m/n/12 10.22.17 
+ []
+
+
+Overfull \hbox (4.17778pt too wide) detected at line 144
+\OT1/cmr/m/n/12 10.22.18 
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -666,6 +710,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [4]
+Overfull \hbox (4.17778pt too wide) detected at line 145
+\OT1/cmr/m/n/12 10.22.19 
+ []
+
+
+Overfull \hbox (4.17778pt too wide) detected at line 146
+\OT1/cmr/m/n/12 10.22.20 
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -992,10 +1045,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [37]
-Underfull \hbox (badness 10000) in paragraph at lines 1326--1328
-
- []
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1004,15 +1053,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [38]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[39]
-Underfull \hbox (badness 10000) in paragraph at lines 1416--1418
+Underfull \hbox (badness 10000) in paragraph at lines 1337--1339
 
  []
 
@@ -1023,7 +1064,19 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
+[39]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
 [40]
+Underfull \hbox (badness 10000) in paragraph at lines 1427--1429
+
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1044,7 +1097,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 Package amsmath Warning: Bracket group [[n] at formula start!
 (amsmath)                It could be a misspelled positional argument.
 (amsmath)                If it belongs to the formula add a \relax in
-(amsmath)                front to hide it on input line 1548.
+(amsmath)                front to hide it on input line 1558.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1054,11 +1107,22 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [43]
-<images/macchinaAstratta.png, id=1683, 449.88075pt x 154.77824pt>
-File: images/macchinaAstratta.png Graphic file (type png)
-<use images/macchinaAstratta.png>
-Package pdftex.def Info: images/macchinaAstratta.png  used on input line 1592.
-(pdftex.def)             Requested size: 341.43307pt x 117.46736pt.
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[44]
+Underfull \hbox (badness 10000) in paragraph at lines 1661--1663
+
+ []
+
+
+Overfull \hbox (19.69081pt too wide) in paragraph at lines 1663--1665
+[] []\OT1/cmr/bx/n/12 AT-TEN-ZIONE:[] \OT1/cmr/m/n/12 se ci sono piu tipi gener-ici, si in-iziano ad us-are le al-tre let-tere dell'alfabeto,
+ []
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1067,13 +1131,62 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[44
+[45]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[46]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[47]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[48]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[49]
+
+Package hyperref Warning: Difference (2) between bookmark levels is greater 
+(hyperref)                than one, level fixed on input line 1865.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[50
 
 ]
-<images/interprete.png, id=1689, 593.21625pt x 392.667pt>
+<images/macchinaAstratta.png, id=2049, 449.88075pt x 154.77824pt>
+File: images/macchinaAstratta.png Graphic file (type png)
+<use images/macchinaAstratta.png>
+Package pdftex.def Info: images/macchinaAstratta.png  used on input line 1905.
+(pdftex.def)             Requested size: 341.43307pt x 117.46736pt.
+<images/interprete.png, id=2051, 593.21625pt x 392.667pt>
 File: images/interprete.png Graphic file (type png)
 <use images/interprete.png>
-Package pdftex.def Info: images/interprete.png  used on input line 1601.
+Package pdftex.def Info: images/interprete.png  used on input line 1914.
 (pdftex.def)             Requested size: 341.43307pt x 226.00945pt.
 
 
@@ -1083,21 +1196,21 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[45
+[51
 pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1617 \subsubsection{Operazioni primitive}
-                                           
+l.1924   \item g
+                estire i thread
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1617 \subsubsection{Operazioni primitive}
-                                            <./images/macchinaAstratta.png> <./images/interprete.png>]
-<images/Compilatore.png, id=1698, 536.0025pt x 289.08pt>
+l.1924   \item g
+                estire i thread <./images/macchinaAstratta.png> <./images/interprete.png>]
+<images/Compilatore.png, id=2060, 536.0025pt x 289.08pt>
 File: images/Compilatore.png Graphic file (type png)
 <use images/Compilatore.png>
-Package pdftex.def Info: images/Compilatore.png  used on input line 1647.
+Package pdftex.def Info: images/Compilatore.png  used on input line 1960.
 (pdftex.def)             Requested size: 341.43307pt x 184.14159pt.
 
 
@@ -1107,11 +1220,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[46]
-<images/ParserTree.png, id=1703, 536.0025pt x 308.352pt>
+[52]
+<images/ParserTree.png, id=2065, 536.0025pt x 308.352pt>
 File: images/ParserTree.png Graphic file (type png)
 <use images/ParserTree.png>
-Package pdftex.def Info: images/ParserTree.png  used on input line 1667.
+Package pdftex.def Info: images/ParserTree.png  used on input line 1980.
 (pdftex.def)             Requested size: 341.43307pt x 196.4177pt.
 
 
@@ -1121,17 +1234,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[47
+[53
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1674   \item \textbf
-                      {Type Checking}
-pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.1674   \item \textbf
-                      {Type Checking} <./images/Compilatore.png> <./images/ParserTree.png>]
+l.1984 \end{itemize}
+                     <./images/Compilatore.png>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1139,8 +1247,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[48]
-Underfull \hbox (badness 10000) in paragraph at lines 1695--1696
+[54
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.1998 \section
+               {Sviluppo di interpreti} <./images/ParserTree.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 2008--2009
 
  []
 
@@ -1151,7 +1264,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[49
+[55
 
 ]
 
@@ -1161,67 +1274,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[50]
-Underfull \hbox (badness 10000) in paragraph at lines 1810--1813
-
- []
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[51]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[52]
-Underfull \hbox (badness 10000) in paragraph at lines 1894--1895
-
- []
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[53]
-Overfull \hbox (5.3511pt too wide) in paragraph at lines 1945--1946
-[]\OT1/cmr/m/n/12 Si ver-i-f-i-cano le pre-con-dizioni delle varie re-gole tramite chia-mate ri-cor-sive all'interprete
- []
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[54]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[55]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
 [56]
+Underfull \hbox (badness 10000) in paragraph at lines 2123--2126
+
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1238,11 +1295,9 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [58]
-<images/MiniCamlStructure.png, id=1957, 502.87875pt x 223.43475pt>
-File: images/MiniCamlStructure.png Graphic file (type png)
-<use images/MiniCamlStructure.png>
-Package pdftex.def Info: images/MiniCamlStructure.png  used on input line 2141.
-(pdftex.def)             Requested size: 341.43307pt x 151.70178pt.
+Underfull \hbox (badness 10000) in paragraph at lines 2207--2208
+
+ []
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1251,14 +1306,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[59
+[59]
+Overfull \hbox (5.3511pt too wide) in paragraph at lines 2258--2259
+[]\OT1/cmr/m/n/12 Si ver-i-f-i-cano le pre-con-dizioni delle varie re-gole tramite chia-mate ri-cor-sive all'interprete
+ []
 
-
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.2160  
-           | Not of exp                      (*Not logico*) <./images/MiniCamlStructure.png>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1267,10 +1319,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [60]
-Underfull \hbox (badness 10000) in paragraph at lines 2231--2232
-
- []
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1287,15 +1335,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [62]
-Underfull \hbox (badness 10000) in paragraph at lines 2304--2305
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 2319--2320
-
- []
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1304,15 +1343,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [63]
-Underfull \hbox (badness 10000) in paragraph at lines 2378--2380
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 2378--2380
-
- []
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1321,22 +1351,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [64]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[65]
-Underfull \hbox (badness 10000) in paragraph at lines 2420--2421
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 2450--2451
-
- []
+<images/MiniCamlStructure.png, id=2319, 502.87875pt x 223.43475pt>
+File: images/MiniCamlStructure.png Graphic file (type png)
+<use images/MiniCamlStructure.png>
+Package pdftex.def Info: images/MiniCamlStructure.png  used on input line 2454.
+(pdftex.def)             Requested size: 341.43307pt x 151.70178pt.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1345,13 +1364,22 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[66
+[65
 
-]
-Overfull \hbox (55.37906pt too wide) in paragraph at lines 2471--2472
-\OT1/cmr/m/n/12 Lo \OT1/cmr/bx/n/12 stato \OT1/cmr/m/n/12 di un oggetto ^^Re soli-ta-mente rap-p-re-sen-tato da un in-sieme di \OT1/cmr/bx/n/12 at-tributi/proprieta/variabili\OT1/cmr/m/n/12 . 
- []
 
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.2473  
+           | Not of exp                      (*Not logico*) <./images/MiniCamlStructure.png>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[66]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1360,8 +1388,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [67]
-Overfull \hbox (3.84973pt too wide) in paragraph at lines 2503--2508
-\OT1/cmr/m/n/12 Questo au-menta la flessibilit^^Ra e si pos-sono creare subito gli oggetti senza definire nient'altro,
+Underfull \hbox (badness 10000) in paragraph at lines 2555--2556
+
  []
 
 
@@ -1372,20 +1400,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [68]
-Underfull \hbox (badness 10000) in paragraph at lines 2527--2532
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 2527--2532
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 2527--2532
-
- []
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1394,6 +1408,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [69]
+Underfull \hbox (badness 10000) in paragraph at lines 2663--2664
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2678--2679
+
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1409,10 +1432,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[71
+[71]
+Underfull \hbox (badness 10000) in paragraph at lines 2737--2739
 
-]
-Underfull \hbox (badness 10000) in paragraph at lines 2615--2617
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2737--2739
 
  []
 
@@ -1424,12 +1450,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [72]
-Underfull \hbox (badness 10000) in paragraph at lines 2638--2639
+Underfull \hbox (badness 10000) in paragraph at lines 2779--2780
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2641--2645
+Underfull \hbox (badness 10000) in paragraph at lines 2809--2810
 
  []
 
@@ -1440,7 +1466,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[73]
+[73
+
+]
+Overfull \hbox (55.37906pt too wide) in paragraph at lines 2830--2831
+\OT1/cmr/m/n/12 Lo \OT1/cmr/bx/n/12 stato \OT1/cmr/m/n/12 di un oggetto ^^Re soli-ta-mente rap-p-re-sen-tato da un in-sieme di \OT1/cmr/bx/n/12 at-tributi/proprieta/variabili\OT1/cmr/m/n/12 . 
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1449,6 +1481,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [74]
+Overfull \hbox (3.84973pt too wide) in paragraph at lines 2862--2867
+\OT1/cmr/m/n/12 Questo au-menta la flessibilit^^Ra e si pos-sono creare subito gli oggetti senza definire nient'altro,
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1457,17 +1493,17 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [75]
-Underfull \hbox (badness 10000) in paragraph at lines 2766--2768
+Underfull \hbox (badness 10000) in paragraph at lines 2886--2891
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2769--2773
+Underfull \hbox (badness 10000) in paragraph at lines 2886--2891
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2769--2773
+Underfull \hbox (badness 10000) in paragraph at lines 2886--2891
 
  []
 
@@ -1478,15 +1514,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[76
-
-] (C:\Users\Perna\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
-File: lstlang1.sty 2025/11/14 1.11b listings language file
-)
-Underfull \hbox (badness 10000) in paragraph at lines 2790--2793
-
- []
-
+[76]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1495,7 +1523,17 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [77]
-Underfull \hbox (badness 10000) in paragraph at lines 2846--2847
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[78
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 2974--2976
 
  []
 
@@ -1506,20 +1544,16 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[78
-pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.2883  
-         } while(x > 0)]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
 [79]
+Underfull \hbox (badness 10000) in paragraph at lines 2997--2998
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3000--3004
+
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1536,10 +1570,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [81]
-Underfull \hbox (badness 10000) in paragraph at lines 3056--3062
-
- []
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1548,8 +1578,18 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [82]
-Overfull \hbox (38.44243pt too wide) in paragraph at lines 3081--3084
-\OT1/cmr/m/n/12 Una classe che im-ple-menta un'interfaccia si im-pegna a im-ple-mentare tutti i metodi dell'interfaccia. 
+Underfull \hbox (badness 10000) in paragraph at lines 3125--3127
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3128--3132
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3128--3132
+
  []
 
 
@@ -1559,7 +1599,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[83]
+[83
+
+] (C:\Users\Perna\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+)
+Underfull \hbox (badness 10000) in paragraph at lines 3149--3152
+
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1568,6 +1616,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [84]
+Underfull \hbox (badness 10000) in paragraph at lines 3205--3206
+
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1575,21 +1627,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[85]
-Overfull \hbox (12.2052pt too wide) in paragraph at lines 3189--3190
-[]\OT1/cmr/m/n/12 equals(obj): resti-tu-isce vero se i due oggetti sono "uguali" (de-ciso dall'implementazione
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 3192--3196
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 3218--3220
-
- []
-
+[85
+pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.3242  
+         } while(x > 0)]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1598,15 +1641,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [86]
-Overfull \hbox (14.674pt too wide) in paragraph at lines 3235--3238
-\OT1/cmr/m/n/12 Andiamo a vedere come ver-i-fi-care che una chia-mata di metodo sia ben tipata: $\OML/cmm/m/it/12 obj:m\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 e[]; :::; e[]\OT1/cmr/m/n/12 )$
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 3259--3265
-
- []
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1623,6 +1657,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [88]
+Underfull \hbox (badness 10000) in paragraph at lines 3415--3421
+
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1631,80 +1669,45 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [89]
-<images/ereditarietaMultipla.png, id=2561, 214.401pt x 148.1535pt>
-File: images/ereditarietaMultipla.png Graphic file (type png)
-<use images/ereditarietaMultipla.png>
-Package pdftex.def Info: images/ereditarietaMultipla.png  used on input line 3306.
-(pdftex.def)             Requested size: 341.43307pt x 235.96082pt.
-
-Overfull \hbox (8.41913pt too wide) in paragraph at lines 3301--3309
-\OT1/cmr/m/n/12 Se tro-vi-amo co-munque del codice du-pli-cato in sot-to-classi della stessa su-per classe, potremmo
- []
-
-<images/diamondProblem.png, id=2562, 223.43475pt x 218.0145pt>
-File: images/diamondProblem.png Graphic file (type png)
-<use images/diamondProblem.png>
-Package pdftex.def Info: images/diamondProblem.png  used on input line 3318.
-(pdftex.def)             Requested size: 341.43307pt x 333.1918pt.
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[90
-
-
-pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.3322 I
-        n C questa cosa si può risolvere effettuando una disambiguazione, i... <./images/ereditarietaMultipla.png>] (C:\Users\Perna\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
-File: lstlang1.sty 2025/11/14 1.11b listings language file
-) (C:\Users\Perna\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
-File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
-)
-<images/interfacceDispatchVector.png, id=2572, 314.3745pt x 216.81pt>
-File: images/interfacceDispatchVector.png Graphic file (type png)
-<use images/interfacceDispatchVector.png>
-Package pdftex.def Info: images/interfacceDispatchVector.png  used on input line 3337.
-(pdftex.def)             Requested size: 341.43307pt x 235.49115pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[91
-pdfTeX warning (ext4): destination with the same identifier (name{figure.7}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.3340 \end{figure}
-                    <./images/diamondProblem.png>]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[92
-pdfTeX warning (ext4): destination with the same identifier (name{figure.8}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.3363 \subsection{Method Resolution Order}
-                                            <./images/interfacceDispatchVector.png>] (C:\Users\Perna\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
-File: lstlang1.sty 2025/11/14 1.11b listings language file
-)
-Overfull \hbox (0.19115pt too wide) in paragraph at lines 3379--3387
-\OT1/cmr/m/n/12 In prat-ica, questi mix-ing sono parag-o-nabili a \OT1/cmr/bx/n/12 plu-gin \OT1/cmr/m/n/12 o \OT1/cmr/bx/n/12 fun-zion-alit^^Ra\OT1/cmr/m/n/12 : de-scrivono modalit^^Ra,
+Overfull \hbox (38.44243pt too wide) in paragraph at lines 3440--3443
+\OT1/cmr/m/n/12 Una classe che im-ple-menta un'interfaccia si im-pegna a im-ple-mentare tutti i metodi dell'interfaccia. 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 3379--3387
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[90]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[91]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[92]
+Overfull \hbox (12.2052pt too wide) in paragraph at lines 3548--3549
+[]\OT1/cmr/m/n/12 equals(obj): resti-tu-isce vero se i due oggetti sono "uguali" (de-ciso dall'implementazione
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3551--3555
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3577--3579
 
  []
 
@@ -1716,6 +1719,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [93]
+Overfull \hbox (14.674pt too wide) in paragraph at lines 3594--3597
+\OT1/cmr/m/n/12 Andiamo a vedere come ver-i-fi-care che una chia-mata di metodo sia ben tipata: $\OML/cmm/m/it/12 obj:m\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 e[]; :::; e[]\OT1/cmr/m/n/12 )$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3618--3624
+
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1724,14 +1736,123 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [94]
-Underfull \hbox (badness 10000) in paragraph at lines 3395--3396
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[95]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[96]
+<images/ereditarietaMultipla.png, id=2970, 214.401pt x 148.1535pt>
+File: images/ereditarietaMultipla.png Graphic file (type png)
+<use images/ereditarietaMultipla.png>
+Package pdftex.def Info: images/ereditarietaMultipla.png  used on input line 3665.
+(pdftex.def)             Requested size: 341.43307pt x 235.96082pt.
+
+Overfull \hbox (8.41913pt too wide) in paragraph at lines 3660--3668
+\OT1/cmr/m/n/12 Se tro-vi-amo co-munque del codice du-pli-cato in sot-to-classi della stessa su-per classe, potremmo
+ []
+
+<images/diamondProblem.png, id=2971, 223.43475pt x 218.0145pt>
+File: images/diamondProblem.png Graphic file (type png)
+<use images/diamondProblem.png>
+Package pdftex.def Info: images/diamondProblem.png  used on input line 3677.
+(pdftex.def)             Requested size: 341.43307pt x 333.1918pt.
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[97
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.3681 I
+        n C questa cosa si può risolvere effettuando una disambiguazione, i... <./images/ereditarietaMultipla.png>] (C:\Users\Perna\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (C:\Users\Perna\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+)
+<images/interfacceDispatchVector.png, id=2982, 314.3745pt x 216.81pt>
+File: images/interfacceDispatchVector.png Graphic file (type png)
+<use images/interfacceDispatchVector.png>
+Package pdftex.def Info: images/interfacceDispatchVector.png  used on input line 3696.
+(pdftex.def)             Requested size: 341.43307pt x 235.49115pt.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[98
+pdfTeX warning (ext4): destination with the same identifier (name{figure.7}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.3699 \end{figure}
+                    <./images/diamondProblem.png>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[99
+pdfTeX warning (ext4): destination with the same identifier (name{figure.8}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.3722 \subsection{Method Resolution Order}
+                                            <./images/interfacceDispatchVector.png>] (C:\Users\Perna\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+)
+Overfull \hbox (0.19115pt too wide) in paragraph at lines 3738--3746
+\OT1/cmr/m/n/12 In prat-ica, questi mix-ing sono parag-o-nabili a \OT1/cmr/bx/n/12 plu-gin \OT1/cmr/m/n/12 o \OT1/cmr/bx/n/12 fun-zion-alit^^Ra\OT1/cmr/m/n/12 : de-scrivono modalit^^Ra,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3738--3746
 
  []
 
-<images/programmiSafe.png, id=2604, 508.90125pt x 130.68825pt>
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[100]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[101]
+Underfull \hbox (badness 10000) in paragraph at lines 3754--3755
+
+ []
+
+<images/programmiSafe.png, id=3013, 508.90125pt x 130.68825pt>
 File: images/programmiSafe.png Graphic file (type png)
 <use images/programmiSafe.png>
-Package pdftex.def Info: images/programmiSafe.png  used on input line 3402.
+Package pdftex.def Info: images/programmiSafe.png  used on input line 3761.
 (pdftex.def)             Requested size: 341.43307pt x 87.6843pt.
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1740,15 +1861,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[95
+[102
 
 
 pdfTeX warning (ext4): destination with the same identifier (name{figure.9}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.3421 \begin{itemize}
+l.3780 \begin{itemize}
                        <./images/programmiSafe.png>]
-Overfull \hbox (18.47333pt too wide) in paragraph at lines 3434--3435
+Overfull \hbox (18.47333pt too wide) in paragraph at lines 3793--3794
 []\OT1/cmr/bx/n/12 Programmazione fun-zionale (first-class func-tions): \OT1/cmr/m/n/12 Rust ^^Re \OT1/cmr/bx/n/12 expression-oriented
  []
 
@@ -1759,7 +1880,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[96]
+[103]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1767,7 +1888,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[97
+[104
 
 ]
 
@@ -1777,7 +1898,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[98
+[105
 
 ]
 
@@ -1787,26 +1908,26 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[99] (Programming-paradigms.aux)
+[106] (Programming-paradigms.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `Programming-paradigms.out' has not changed.
-(rerunfilecheck)             Checksum: 35F555448D6E90776D31E37D5F613F56;37204.
+(rerunfilecheck)             Checksum: 8C7051293C618271E0D838B4BBABBD6F;40066.
  ) 
 Here is how much of TeX's memory you used:
- 35272 strings out of 467867
- 791827 string characters out of 5418334
- 1979089 words of memory out of 5000000
- 62273 multiletter control sequences out of 15000+600000
+ 35670 strings out of 467867
+ 798199 string characters out of 5418334
+ 2042099 words of memory out of 5000000
+ 62372 multiletter control sequences out of 15000+600000
  637626 words of font info for 79 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  99i,12n,118p,839b,2041s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Perna\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmitt10.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb><C:/Users/Perna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on Programming-paradigms.pdf (99 pages, 1228072 bytes).
+Output written on Programming-paradigms.pdf (106 pages, 1306908 bytes).
 PDF statistics:
- 2997 PDF objects out of 3580 (max. 8388607)
- 1383 named destinations out of 1440 (max. 500000)
- 1890 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 3465 PDF objects out of 3580 (max. 8388607)
+ 1682 named destinations out of 1728 (max. 500000)
+ 2066 words of extra memory for PDF output out of 10000 (max. 10000000)
 

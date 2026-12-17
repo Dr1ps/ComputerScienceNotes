@@ -1075,6 +1075,24 @@ Ecco un esempio di concatenazione:
   let h = "hello " ;;
   let hw = h ^ "world" ;;
 \end{lstlisting}
+Vediamo adesso l'accesso ad un carattere:
+\begin{lstlisting}[language=OCaml]
+  let s = "ciao" ;;
+  s.[0] ;;
+  String.get s 1 ;;
+\end{lstlisting}
+Vediamo l'estrazione di una sottostringa:
+\begin{lstlisting}[language=OCaml]
+  let s = "passaparola" ;;
+  String.sub [stringa] [indiceIniziale] [lunghezza]
+  String.sub s 0 7 ;;
+\end{lstlisting}
+Adesso vediamo come confrontare due stringhe:
+\begin{lstlisting}
+  let s = "prosciutto" ;;
+  let k = "canale" ;;
+  String.compare s k ;;
+\end{lstlisting}
 \subsection{Funzioni e lambda calcolo}
 In OCaml le funzioni sono \textbf{valori}.\\
 Vediamo come definire una funzione in lambda calcolo:
@@ -1099,13 +1117,11 @@ Vediamo come definire una funzione in lambda calcolo:
 \lambda f.\lambda y.fy
 \]
 \begin{lstlisting}[language=OCaml]
-  fun f -> fun n -> f n + 1 ;;
   (*Restituisce: ('a -> int) -> int -> int*)
+  fun f -> fun n -> f n + 1 ;;
+  (*Applicazione*)
+  (fun f -> fun y -> f y + 1)(fun x -> x)10 ;;
 \end{lstlisting}
-Vediamo adesso anche funzioni di ordine superiore:
-\[
-(\lambda f.\lambda y. fy)(\lambda x.x)10
-\]
 Le funzioni possono anche essere dichiarate con \textbf{let} e essere memorizzate:
 \begin{lstlisting}[language=OCaml]
   let somma = fun x y -> x + y ;;
@@ -1116,9 +1132,6 @@ Addirittura esiste un altra keyword per dichiarare funzioni, ovvero \textbf{func
 \begin{lstlisting}[language=OCaml]
   function x -> x + 1 ;;
 \end{lstlisting}
-\begin{lstlisting}[language=OCaml]
-  (fun f -> fun y -> f y + 1)(fun x -> x)10 ;;
-\end{lstlisting}
 \subsubsection{Applicazione parziale}
 Se abbiamo una funzione:
 \begin{lstlisting}[language=OCaml]
@@ -1128,8 +1141,6 @@ E si applica un solo parametro, ci ritroviamo una nuova funzione:
 \begin{lstlisting}[language=OCaml]
   somma 10 ;; (*Restituisce: somma y = 10 + y*)
 \end{lstlisting}
-\subsubsection{Encoding}
-In realtà esiste una trasformazione formale per convertire le espressioni di lambda calcolo in espressioni OCaml, ecco le regole:
 \subsection{Scope}
 Per dichiarare che un assegnamento vale solo in un'espressione particolare si usa la keyword "in", che fa valere l'assegnamento nell'espressione che la segue:
 \begin{lstlisting}[language=OCaml]
@@ -1145,7 +1156,7 @@ Si può usare con le funzioni:
       in
           (-.b +. sqrt delta) /. (2.*.a) , (-.b -. sqrt delta) /. (2.*.a) ;;
 \end{lstlisting}
-\subsection{Costrutti}
+\subsection{Condizionale}
 Siccome le variabili sono immutabili, è insensato svolgere cicli.\\
 Per svolgere decisioni si usa il costrutto \textbf{if-then-else}:
 \begin{lstlisting}[language=OCaml]
@@ -1159,8 +1170,8 @@ Per realizzare la ricorsione si usa la keyword "rec":
 \end{lstlisting}
 Se non si usa la keyword si crea un errore, altrimenti le chiamate ricorsive non vengono interpretate come tali, bensì come valori \textbf{unbounded}.
 \paragraph{Mutua ricorsione:} queste due funzioni si richiamano a vicenda:
-\begin{lstlisting}
-  let rec parti n =
+\begin{lstlisting}[language=OCaml]
+  let rec pari n =
       match n with
           | 0 -> true
           | x -> dispari (x-1)
@@ -1540,7 +1551,6 @@ In particolare, esiste un'eccezione astratta chiamata \textbf{Failure} che possi
   failwith("Messaggio di errore") ;;
 \end{lstlisting}
 Un'altra eccezione viene sollevata quando \textbf{assert} non viene soddisfatta.
-
 \subsection{Encoding da lambda calcolo a OCaml}
 Ecco le regole sintattiche di trasformazione:
 \[
@@ -1553,7 +1563,298 @@ Ecco le regole sintattiche di trasformazione:
 \end{aligned}
 \]
 In pratica è molto semplice, queste trasformazioni lasciano tutto inalterato e sostituiscono la denotazione con $\lambda$.
+\subsection{Tutti i tipi di OCaml}
+\subsubsection{Tipi base}
+\begin{itemize}
+  \item int: numeri interi
+  \item float: numeri frazionari
+  \item bool: valori di verità
+  \item char: caratteri singoli, valori definiti da ''
+  \item string: stringhe, valori definiti da ""
+  \item unit: usato in casi particolari (simile a void)
+\end{itemize}
+\subsubsection{Dichiarazione}
+\begin{lstlisting}[language=OCaml]
+  let x = 42 ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  val x  : int  = 42
+\end{lstlisting}
+L'interprete informa che ha creato un nuovo binding tra il \textbf{nome "x"} e il \textbf{tipo "int"}, con un valore effettivo "42".
+\subsubsection{Espressione}
+\begin{lstlisting}[language=OCaml]
+  x + 5 ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  - : int = 47
+\end{lstlisting}
+Il simbolo "-" indica l'assenza di creazione di un nuovo binding.\\
+L'interprete indica il tipo del valore restituito dall'espressione.\\
+Questo è uguale con le espressioni logiche:
+\begin{lstlisting}[language=OCaml]
+  x && false ;;
+  x || true ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  - : bool = false
+  - : bool = true
+\end{lstlisting}
+\subsubsection{Conversioni esplicite}
+\begin{lstlisting}[language=OCaml]
+  float_of_int 3 ;;
+  int_of_float 3.0 ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  - : float = 3.
+  - : int  = 3
+\end{lstlisting}
+\subsubsection{Tuple}
+\begin{lstlisting}[language=OCaml]
+  let t = (10,"hello",12.5) ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  val t : int * string * float = (10,"hello",12.5)
+\end{lstlisting}
+La combinazione di tipi è rappresentata dal separatore "*".
+\subsubsection{Funzioni}
+\begin{lstlisting}[language=OCaml]
+  (*Dichiarazione funzione anonima, x e' il parametro (funzione lambda)*)
+  fun x -> x + 1 ;;
 
+  (*Applicazione funzione lambda*)
+  (fun x -> x + 1) 10 ;;
+
+  (*Dichiarazione funzione lambda con piu' parametri*)
+  fun x -> fun y -> x + y ;;
+
+  (*Dichiarazione funzione anonima con parametri polimorfi*)
+  fun f -> fun n -> f n + 1 ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  - : int -> int = <fun>
+  - : int = 11
+  - : int -> int -> int = <fun>
+  - : ('a -> int) -> 'a -> int = <fun>
+\end{lstlisting}
+Per le funzioni normali la situazione è simile:
+\begin{lstlisting}[language=OCaml]
+  (*Dichiarazione funzione, x e' il parametro (funzione lambda)*)
+  let succ = fun x -> x + 1 ;;
+  (*Oppure*)
+  let succ x = x + 1 ;;
+
+  (*Applicazione funzione*)
+  succ 10 ;;
+
+  (*Dichiarazione funzione con piu' parametri*)
+  let somma x y = x + y ;;
+
+  (*Dichiarazione funzione con parametri polimorfi*)
+  let combine f n = f n + 1 ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  val somma : int -> int = <fun>
+  - : int = 11
+  val somma : int -> int -> int = <fun>
+  val combine : ('a -> int) -> 'a -> int = <fun>
+\end{lstlisting}
+Attenzione, se i diversi parametri formali sono passati come tupla, ovvero racchiusi in parentesi e delimitati da virgole, allora si ha 1 parametro solo di tipo tupla.\\
+Per le funzioni fattoriali la storia è la stessa.\\
+\paragraph{ATTENZIONE:} se ci sono piu tipi generici, si iniziano ad usare le altre lettere dell'alfabeto, come b, c, e...\\
+Questo perche le diverse occorrenze di "a'" indicano lo stesso tipo polimorfo.
+\subsubsection{Liste}
+\begin{lstlisting}[language=OCaml]
+  (*Dichiarazione lista*)
+  let numeri = [3; 5; -1] ;;
+
+  (*Lista vuota*)
+  let lista_vuota = [] ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  val numeri : int list = [3; 5; -1]
+  val lista_vuota : 'a list = []
+\end{lstlisting}
+\subsubsection{Record}
+\begin{lstlisting}[language=OCaml]
+  (*Definizione record*)
+  type punto_2d = {x : float; y: float;} ;;
+
+  (*Instanza di record (inferimento di tipo)*)
+  let mario = {nome="Mario"; cognome="Rossi"; eta=45; indirizzo="Via Roma 10"; citta="Pisa"} ;;
+
+  (*Copia di record*)
+  let bianca = { mario with nome = "Bianca"; eta = 13 } ;;
+
+  (*Record mutabile*)
+  type persona = {nome: string; cognome: string; mutable eta: int;}
+
+  (*Istanza record mutabile*)
+  let mario = {nome="mario"; cognome="rossi"; eta=30 } ;;
+\end{lstlisting}
+\begin{lstlisting}
+  type punto_2d = {x : float; y : float;} ;;
+  val mario : persona = {nome = "Mario"; cognome = "Rossi"; eta = 45; indirizzo = "Via Roma 10"; citta = "Pisa"}
+  val bianca : persona = {nome = "Bianca"; cognome = "Rossi"; eta = 13; indirizzo = "Via Roma 10"; citta = "Pisa"}
+  type persona = {nome: string; cognome: string; mutable eta: int;}
+  val mario : persona = {nome = "mario"; cognome = "rossi"; eta = 30}
+\end{lstlisting}
+\subsubsection{Tipi unione}
+\begin{lstlisting}[language=OCaml]
+  (*Dichiarazione tipo unione*)
+   type numero_testo =
+  | Txt of string
+  | Num of int ;;
+
+  (*Istanze*)
+  let x = Txt "34" ;;
+  let y = Num 26 ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  type numero_testo = Txt of string | Num of int
+  val x : numero_testo = Txt "34"
+  val y : numero_testo = Num 26
+\end{lstlisting}
+\subsubsection{Enum}
+\begin{lstlisting}[language=OCaml]
+  type giorno = Lun | Mar | Mer | Gio | Ven | Sab | Dom ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  type giorno = Lun | Mar | Mer | Gio | Ven | Sab | Dom
+\end{lstlisting}
+\subsubsection{Option}
+\begin{lstlisting}[language=OCaml]
+  (*Valore presente*)
+  Some 10 ;;
+
+  (*Valore assente*)
+  None ;;
+
+  (*Assegnazione a variabile*)
+  let x = Some 10 ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  - : int option = Some 10
+  - : a' option = None
+  var x : int option = Some 10
+\end{lstlisting}
+\subsubsection{Array}
+\begin{lstlisting}[language=OCaml]
+   let a = [|3;5;2|] ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  val a : int array = [|3; 5; 2|]
+\end{lstlisting}
+\subsubsection{Unit}
+Questo viene restituito quando non si ha un valore da restituire (simile a void)
+\begin{lstlisting}[language=OCaml]
+  (*Funzione che non restituisce un valore*)
+  print_int 10 ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+   - : unit = ()
+\end{lstlisting}
+\subsubsection{Riferimenti}
+\begin{lstlisting}[language=OCaml]
+  let x = ref 12
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  val x : int ref = {contents = 12}
+\end{lstlisting}
+\subsubsection{Eccezioni}
+\begin{lstlisting}[language=OCaml]
+  exception Lista_vuota ;;
+  exception Stringa_errata of string ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  exception Lista_vuota
+  exception Stringa_errata of string
+\end{lstlisting}
+\subsubsection{Oggetti}
+\begin{lstlisting}
+(* oggetto che realizza uno stack *)
+let s = object
+  (* campo mutabile che contiene la rappresentazione dello stack *)
+  val mutable v = [0; 2] (* Assumiamo per ora inizializzato non vuoto *)
+  (* metodo pop *)
+  method pop =
+    match v with
+    | hd :: tl ->
+      v <- tl;
+      Some hd
+    | [] -> None
+  (* metodo push *)
+  method push hd =
+  v <- hd :: v
+end ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+   val s : < pop : int option; push : int -> unit > = <obj>
+\end{lstlisting}
+\subsubsection{Weak}
+\begin{lstlisting}[language=OCaml]
+  let s = object
+    val mutable v = [] (* lista vuota! *)
+    
+    method pop =
+      match v with
+      | hd :: tl ->
+        v <- tl;
+        Some hd
+      | [] -> None
+    
+    method push hd =
+      v <- hd :: v
+  end ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  val s : < pop : '_weak1 option; push : '_weak1 -> unit > = <obj>
+\end{lstlisting}
+Se ci sono più tipi deboli (weak) allora il numero avanza (2,3,4,...)
+\subsubsection{Polimorfismo oggetti}
+\begin{lstlisting}[language=OCaml]
+  let area sq = sq#width * sq#width ;;
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  val area : < width : int; .. > -> int = <fun>
+\end{lstlisting}
+\subsubsection{Tipi oggetto (non istanze)}
+\begin{lstlisting}[language=OCaml]
+  type square = < area : float; width : int >
+\end{lstlisting}
+\begin{lstlisting}[language=OCaml]
+  type square = < area : float; width : int >
+\end{lstlisting}
+\subsubsection{Classi}
+\begin{lstlisting}
+  class istack = object (* classe per stack di interi *)
+    
+    val mutable v = [0; 2] (* inizializzato non vuoto *)
+    
+    method pop =
+      match v with
+      | hd :: tl ->
+        v <- tl;
+        Some hd
+      | [] -> None
+
+    method push hd =
+      v <- hd :: v
+  
+  end ;;
+
+  (*Istanza*)
+  let s = new istack ;; (* istack alias per il tipo *)
+\end{lstlisting}
+\begin{lstlisting}
+  class istack :
+    object
+      val mutable v : int list
+      method pop : int option
+      method push : int -> unit
+  end
+
+  val s : istack = <obj>
+\end{lstlisting}
 \section{Macchine astratte e interpreti}
 Per eseguire dei programmi scritti in un certo linguaggio, bisogna convertirlo in linguaggio macchina, per farlo esistono 3 approcci:
 \begin{itemize}
@@ -1561,6 +1862,18 @@ Per eseguire dei programmi scritti in un certo linguaggio, bisogna convertirlo i
   \item \textbf{Interpretazione:} usa un procedimento stile fetch-decode-execute, riga per riga.
   \item \textbf{Misto}: si compila e poi si interpreta l'eseguibile (che si chiama \textbf{bytecode}) (Java, Python, Typescript (che viene compilato in JS)).
 \end{itemize}
+\subsubsection{Tipi polimorfi}
+\begin{lstlisting}[language=OCaml]
+  let 'a box = Box of 'a ;;
+  let x = Box of 3 ;;
+\end{lstlisting}
+\begin{lstlisting}
+  type 'a box = Box of 'a
+  val x : int box = Box 3
+\end{lstlisting}
+\subsubsection{Altre cose importanti}
+I due rami di un if (then e else) devono restituire lo stesso tipo.\\
+Lo stesso vale per i diversi rami del pattern matching.
 \subsection{Macchine astratte}
 Una \textbf{macchina astratta} è un sistema virtuale che rappresenta il comportamento di una macchina fisica individuando:
 \begin{itemize}
@@ -2161,8 +2474,9 @@ Adesso, esplicitiamo anche il type checking, collegato alle operazioni primitive
     | ifthenelse of exp * exp * exp   (*Espressione condizionale*)
     | Den of ide                      (*Entita' denotabile (variabile)*)
     | Let of ide * exp * exp          (*Dichiarazione di ide: modifica ambiente*)
-    | Fun of ide * exp                (*Astrazione di funzione (non ricorsiva, singolo parametro)*)
-    | Apply of exp * exp              (*Applicazione di funzione*)
+    | Fun of ide * exp                (*Astrazione di funzione (non ricorsiva, singolo parametro, anonima); ide = nome parametro formale, exp = corpo*)
+    | Apply of exp * exp              (*Applicazione di funzione scoping statico*)
+    | Apply_sd of exp * exp           (*Applicazione di funzione scoping dinamico*)
     | Letrec of ide * ide * exp * exp (*Dichiarazione di funzione ricorsiva (singolo parametro)*)
 \end{lstlisting}
 Nel caso di Letrec("f", "x", fbody, letbody) per esempio:
@@ -2179,6 +2493,7 @@ Nel caso di Letrec("f", "x", fbody, letbody) per esempio:
     | EInt(n) -> Int(n)
     | CstTrue -> Bool(true)
     | CstFalse -> Bool(false)
+    | Den(i) -> s i
     | IsZero(e) -> is_zero(eval e s)
     | Eq(e1, e2) -> int_eq((eval e1 s), (eval e2 s))
     | Sum(e1, e2) -> int_plus ((eval e1 s), (eval e2 s))
@@ -2188,7 +2503,16 @@ Nel caso di Letrec("f", "x", fbody, letbody) per esempio:
     | And(e1, e2) -> bool_and((eval e1 s), (eval e2 s))
     | Or(e1, e2) -> bool_or ((eval e1 s), (eval e2 s))
     | Not(e) -> bool_not((eval e s))
+    | IfThenElse(e1, e2, e3) -> if_then_else((eval e1 s), (eval e2 s), (eval e3 s))
+    | Let (i, e, ebody) -> eval ebody (bind s i (eval e s)) (*Si estende l'ambiente con i = (eval e s) per poi valutare l'espressione ebody nell'ambiente esteso s'*)
+    | Fun(arg, ebody) -> Closure(arg, ebody, s) (*Funzione con scoping statico*)
+    | Apply(eF, eArg) -> apply(ef, eArg)
+    | Fun(arg, ebody) -> Funval(arg, ebody) (*Funzione con scoping dinamico*)
+    | Apply_sd(eF, eArg) -> apply_sd(eF, eArg)
+    | Letrec(f, arg, fbody, letbody) -> letrec(f, arg, fbody, letbody)
 \end{lstlisting}
+Le funzioni e le applicazioni di funzione di scoping statico e dinamico non possono coesistere, un interprete deve usare un preciso scoping.\\
+Inoltre, le funzioni richiamate che includono un utilizzo di "s" (ambiente) in realta dovrebbero essere scritte con \textbf{inlining} oppure dovrebbero far passare anche l'ambiente come parametro (funzioni come ifthenelse, apply...)\\
 Come si vede, il risultato di tale pattern matching può avere tipi diversi, per questo utilizzeremo un tipo variant \textbf{evT}(evaluation type) che li racchiude:
 \begin{lstlisting}[language=OCaml]
   type evT = 
@@ -2196,7 +2520,7 @@ Come si vede, il risultato di tale pattern matching può avere tipi diversi, per
     | Bool of bool
     | UnBound
     | Closure of ide * exp * evT env  (*Astrazione (dichiarazione) di funzione con parametro (ide), corpo(exp) e ambiente al momento della dichiarazione (scoping statico*))
-    | Funval of efun (*stessa cosa ma con scoping dinamico, contiene solo il corpo della funzione dichiarata e il parametro formale*)
+    | Funval of ide * exp (*(ide * exp = efun) stessa cosa ma con scoping dinamico, contiene solo il corpo della funzione dichiarata e il parametro formale*)
     | RecClosure of ide * ide * exp * evT env
 \end{lstlisting}
 Nel caso di scoping dinamico:
@@ -2255,14 +2579,49 @@ Principalmente, si può estendere temporaneamente l'ambiente (all'interno di un 
 \subsection{Valutazione delle espressioni}
 Per valutare un'espressione composta, l'interprete ne valuta le sottoespressioni, e passa i valori ottenuti alle operazioni primitive corrispondenti.\\
 Le operazioni primitive controllano che il tipo sia corretto per poi calcolare il risultato.\\
-Per esempio:
+Vediamo quindi alcune delle funzioni legate all'interprete:
 \begin{lstlisting}
   let is_zero x = match(typecheck(Tint,x), x) with
                   | (true, Int(y)) -> Bool(y=0)
                   | (_,_) -> raise (RuntimeError "Wrong type");;
+  
+  let apply eF eArg = let fclosure = 
+    eval eF s in
+      match fclosure with
+        | Closure(arg, fbody, fDecEnv) ->
+          let aVal = eval eArg s in
+            let aenv = bind fDecEnv arg aVal in
+              eval fbody aenv
+        | RecClosure(f, arg, fbody, fDecEnv) ->
+          let aVal = eval eArg s in
+            let rEnv = bind fDecEnv f fclosure in (*normalmente nell'ambiente di funzione il nome di funzione sarebbe Unbound, per questo si estende con la chiamata ricorsiva*)
+              let aenv = bind rEnv arg aVal in
+                eval fbody aenv
+        | _ -> raise (RuntimeError "Wrong Type")
+
+  let apply_sd eF eArg = 
+    eval eF s in
+      match fval with
+        | Funval (arg, fbody) ->
+          let aVal = eval eArg s in
+          let aenv = bind s arg aVal in
+          eval fbody aenv
+        | _ -> failwith "Non functional value"
+
+  let letrec f arg fbody letbody ->
+    let benv = bind s f (RecClosure(f, arg, fbody, s)) In
+      eval letbody benv
 \end{lstlisting}
 Tutte le operazioni sono implementate secondo la regola della \textbf{valutazione eager}, ovvero che prima di applicare un operatore bisogna aver svolto tutti i sottoalberi.\\
 L'unica operazione che non segue questa tecnica è \textbf{ifthenelse}, in quanto lavora in base alle guardie.
+\begin{lstlisting}
+  let if_then_else e1 e2 e3 = 
+    let g = eval e1 s in 
+      match(typecheck(TBool, g), g) with
+                  | (true, Bool(true)) -> eval e2 s
+                  | (true, Bool(false)) -> eval e3 s
+                  | (_,_) -> raise (RuntimeError "Wrong type") 
+\end{lstlisting}
 \subsection{Funzioni}
 Per completare il linguaggio, introduciamo le funzioni:
 \begin{itemize}
@@ -2406,9 +2765,9 @@ e_f = Fun(arg, e_{body})
 \subsection{Estendere l'interprete}
 Ora che abbiamo finito di creare l'interprete, nel caso volessimo estenderlo con altre cose bisogna seguire il solito metodo:
 \begin{enumerate}
-  \item \textbf{Sintassi astratta:} quali nuovi costruttori servono?
-  \item \textbf{Valori esprimibili:} Occorrono nuovi valori?
-  \item \textbf{Semantica operazionale:} Come si valutano i nuovi costrutti?
+  \item \textbf{Sintassi astratta:} quali nuovi costruttori servono (exp)?
+  \item \textbf{Valori esprimibili:} Occorrono nuovi valori (evT)?
+  \item \textbf{Semantica operazionale:} Come si valutano i nuovi costrutti (semantica)?
   \item \textbf{Interprete:} come modificare eval?
 \end{enumerate}
 

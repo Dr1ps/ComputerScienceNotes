@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797266137.71719 "c:/Users/Perna/OneDrive/Documenti/Desktop/VSCode/ComputerScienceNotes/Year 2/Programming-paradigms/Programming-paradigms.tex" "Programming-paradigms.pdf" "Programming-paradigms" 1797266147.28042 0
+["pdflatex"] 1797512940.16877 "c:/Users/Perna/OneDrive/Documenti/Desktop/VSCode/ComputerScienceNotes/Year 2/Programming-paradigms/Programming-paradigms.tex" "Programming-paradigms.pdf" "Programming-paradigms" 1797512946.58775 0
   "C:/Users/Perna/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1792436047 80909 eab91d9745dd2edfd62a31d53cd5fe15 ""
   "C:/Users/Perna/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk" 1773676418 14064 0755e81df0a3f44f7f1535cca21b2c26 ""
   "C:/Users/Perna/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1773675697 13333849 f127fb83bdd447a9c976cfbfaa462a32 ""
@@ -205,11 +205,11 @@
   "C:/Users/Perna/AppData/Local/Programs/MiKTeX/tex/latex/titlesec/titlesec.sty" 1736608268 48766 87a17a4ef312a39cd43896e34a679a56 ""
   "C:/Users/Perna/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/Perna/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "Programming-paradigms.aux" 1797266146 35352 7a6dd08eb06ed7d4c352ce9823a303fa "pdflatex"
-  "Programming-paradigms.out" 1797266146 37204 35f555448d6e90776d31e37d5f613f56 "pdflatex"
-  "Programming-paradigms.tex" 1797266145 152009 7b869487dd7c11c03f1e1d5d88f90171 ""
-  "Programming-paradigms.toc" 1797266146 22520 f8f25b23f9dc780c4b39b05dc01b97f4 "pdflatex"
-  "c:/Users/Perna/OneDrive/Documenti/Desktop/VSCode/ComputerScienceNotes/Year 2/Programming-paradigms/Programming-paradigms.tex" 1797266145 152009 7b869487dd7c11c03f1e1d5d88f90171 ""
+  "Programming-paradigms.aux" 1797512945 38415 829b38a4b44df09c6c520afffdcdeb87 "pdflatex"
+  "Programming-paradigms.out" 1797512945 40066 8c7051293c618271e0d838b4bbabbd6f "pdflatex"
+  "Programming-paradigms.tex" 1797512931 164028 6e6faa4b36e95adbc0dddbfe33e6fba0 ""
+  "Programming-paradigms.toc" 1797512945 24637 00062e09e60d15585490c3cad6f1b441 "pdflatex"
+  "c:/Users/Perna/OneDrive/Documenti/Desktop/VSCode/ComputerScienceNotes/Year 2/Programming-paradigms/Programming-paradigms.tex" 1797512931 164028 6e6faa4b36e95adbc0dddbfe33e6fba0 ""
   "images/Compilatore.png" 1794690165 196306 f15753767947d9adaeeed9665edb1ff0 ""
   "images/MiniCamlStructure.png" 1795468809 57090 36dd7b49b1833e55e45a3f5ffaf12a87 ""
   "images/ParserTree.png" 1794690165 77763 560df24e40c3d6eb8b858c7a39949f7b ""
